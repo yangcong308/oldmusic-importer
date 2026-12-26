@@ -13,20 +13,20 @@ mkdir -p "$STUB/include/dispatch"
 
 if ! ldconfig -p 2>/dev/null | grep -qi 'libBlocksRuntime'; then
   echo "--- 自建 libBlocksRuntime 替身 ---"
-  cat > "$STUB/blocks.cpp" <<'C'
+  cat > "$STUB/blocks.c" <<'C'
 void *_Block_copy(const void *a) { return (void *)a; }
 void _Block_release(const void *a) { (void)a; }
 void *_NSConcreteStackBlock[32];
 void *_NSConcreteGlobalBlock[32];
 C
-  clang++ -x c++ -shared -fPIC -fblocks "$STUB/blocks.cpp" -o "$STUB/libBlocksRuntime.so" || { echo BLOCKSTUB_FAIL; exit 1; }
+  clang -shared -fPIC -fblocks "$STUB/blocks.c" -o "$STUB/libBlocksRuntime.so" || { echo BLOCKSTUB_FAIL; exit 1; }
 else
   echo "系统已有 libBlocksRuntime"
 fi
 
 if ! ldconfig -p 2>/dev/null | grep -qi 'libdispatch'; then
-  echo "--- 自建 libdispatch 替身（串行，C++ 编译保证符号名匹配）---"
-  cat > "$STUB/dispatch.cpp" <<'C'
+  echo "--- 自建 libdispatch 替身（C 编译 + 头文件 extern \"C\"）---"
+  cat > "$STUB/dispatch.c" <<'C'
 #include <stddef.h>
 typedef void (^dispatch_block_t)(void);
 typedef void (^dispatch_apply_t)(size_t);
@@ -46,9 +46,12 @@ long dispatch_group_wait(void *g, unsigned long long t) { (void)g; (void)t; retu
 void dispatch_retain(void *o) { (void)o; }
 void dispatch_release(void *o) { (void)o; }
 C
-  clang++ -x c++ -shared -fPIC -fblocks "$STUB/dispatch.cpp" -o "$STUB/libdispatch.so" \
+  clang -shared -fPIC -fblocks "$STUB/dispatch.c" -o "$STUB/libdispatch.so" \
     -L"$STUB" -lBlocksRuntime || { echo DISPATCHSTUB_FAIL; exit 1; }
 fi
+
+echo "--- 导出符号抽查 ---"
+nm -D "$STUB/libdispatch.so" 2>/dev/null | grep -E "dispatch_(once|apply|group_async)$" || true
 
 cat > "$STUB/include/dispatch/dispatch.h" <<'H'
 #ifndef _STUB_DISPATCH_H
@@ -61,9 +64,6 @@ typedef void *dispatch_queue_t;
 typedef void *dispatch_queue_global_t;
 typedef void *dispatch_queue_attr_t;
 typedef void *dispatch_group_t;
-#ifdef __cplusplus
-extern "C" {
-#endif
 dispatch_queue_t dispatch_queue_create(const char *label, dispatch_queue_attr_t attr);
 void dispatch_once(dispatch_once_t *pred, dispatch_block_t block);
 void dispatch_once_f(dispatch_once_t *pred, void *ctx, void (*fn)(void *));
@@ -79,9 +79,6 @@ void dispatch_group_leave(dispatch_group_t g);
 long dispatch_group_wait(dispatch_group_t g, unsigned long long t);
 void dispatch_retain(void *o);
 void dispatch_release(void *o);
-#ifdef __cplusplus
-}
-#endif
 #define DISPATCH_QUEUE_SERIAL ((dispatch_queue_attr_t)0)
 #define DISPATCH_QUEUE_CONCURRENT ((dispatch_queue_attr_t)1)
 #define DISPATCH_APPLY_AUTO ((dispatch_queue_t)0)
@@ -103,7 +100,11 @@ echo "--- configure ---"
 ./configure --prefix="$CT/install" --target=arm-apple-darwin \
   --with-llvm-config="$LLVMCFG" > "$ROOT/configure.log" 2>&1
 echo "configure rc=$?"
-[ -f Makefile ] || { echo CONFIGURE_FAILED; tail -20 "$ROOT/configure.log"; exit 1; }
+if [ ! -f Makefile ]; then
+  echo CONFIGURE_FAILED
+  grep -E "Required library|dispatch|error" "$ROOT/configure.log" | tail -10
+  exit 1
+fi
 
 echo "--- make ---"
 make -j"$(nproc)" > "$ROOT/make.log" 2>&1
