@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: build-deb
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -39,7 +43,7 @@ jobs:
           if [ -d sdks/.git ]; then
             ( cd sdks && git sparse-checkout init --cone >> ../dist/clone.log 2>&1 \
               && git sparse-checkout set iPhoneOS9.3.sdk >> ../dist/clone.log 2>&1 \
-              && git checkout main >> ../dist/clone.log 2>&1 \
+              && git checkout >> ../dist/clone.log 2>&1 \
               && echo SPARSE_OK >> ../dist/clone.log ) || echo SPARSE_FAIL >> ../dist/clone.log
           fi
           ls sdks >> dist/clone.log 2>&1
@@ -65,5 +69,15 @@ jobs:
           git config user.email "ci-bot@users.noreply.github.com"
           rm -rf sdks ct dist/cctools.raw.log
           git add -A dist
-          git diff --cached --quiet || git commit -m "ci: build result [skip ci]"
-          (git pull --rebase --autostash && git push) || echo "PUSH_FAILED"
+          git diff --cached --quiet && exit 0
+          git commit -m "ci: build result [skip ci]"
+          for i in 1 2 3; do
+            git fetch -q origin main || true
+            if git rebase -q origin/main; then
+              git push -q origin HEAD:main && { echo PUSH_OK; exit 0; }
+            else
+              git rebase --abort || true
+            fi
+            sleep 3
+          done
+          echo PUSH_FAILED
