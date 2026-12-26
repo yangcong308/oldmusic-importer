@@ -1,6 +1,6 @@
 #!/bin/bash
 # Ubuntu：clang 交叉编目标文件 → cctools-port ld64 链接 armv7 Mach-O → 打 deb
-# trigger: cctools ld64 已建成，修运行时库路径
+# trigger: 用手工 Mach-O libSystem 存根满足 ld64 的 libSystem 强制要求
 
 set -uo pipefail
 mkdir -p dist
@@ -8,7 +8,6 @@ LOG="$PWD/build_raw.log"
 : > "$LOG"
 echo "RUNNING $(date -u +%H:%M:%S)" > dist/status.txt
 
-# 我们自己编的 ld64 运行时依赖替身 libdispatch.so
 if [ -d "$PWD/stub" ]; then
   export LD_LIBRARY_PATH="$PWD/stub:${LD_LIBRARY_PATH:-}"
 fi
@@ -25,9 +24,8 @@ done
 say "SDK = $SDK"
 
 LD="$PWD/ct/install/bin/arm-apple-darwin-ld"
-[ -x "$LD" ] || { ls ct/install/bin >> "$LOG" 2>&1; fail no-ld64; }
+[ -x "$LD" ] || fail no-ld64
 say "LD = $LD"
-"$LD" -v >> "$LOG" 2>&1 || say "ld -v 失败（下面继续试）"
 
 CLANG="$(command -v clang)"
 say "clang: $($CLANG --version | head -1)"
@@ -42,6 +40,10 @@ say "--- 编译目标文件 ---"
 [ -f "$OBJ" ] || fail compile-obj
 say "目标文件 OK: $(ls -l "$OBJ" | awk '{print $5}') 字节"
 
+say "--- 造 libSystem Mach-O 存根 ---"
+python3 stubs/mkdylib.py "$PWD/stubs/libSystem.armv7.dylib" >> "$LOG" 2>&1 || fail mkdylib
+SYSLIB="$PWD/stubs/libSystem.armv7.dylib"
+
 check() {
   if [ -f "$OUT" ] && python3 machoinfo.py "$OUT" >> "$LOG" 2>&1; then
     say "[$1] 链接成功：32-bit ARM Mach-O / iOS"
@@ -54,34 +56,37 @@ check() {
 SYSROOT="-syslibroot $SDK -L$SDK/usr/lib -L$SDK/usr/lib/system"
 
 OK=0
-say "--- A：-platform_version ios 6.1 6.1 ---"
+say "--- A：-dylib_file 挂上手工 libSystem ---"
 # shellcheck disable=SC2086
 "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup $SYSROOT \
+  -dylib_file "/usr/lib/libSystem.B.dylib:$SYSLIB" \
   -o "$OUT" "$OBJ" >> "$LOG" 2>&1
 check "A" && OK=1
 
 if [ "$OK" = 0 ]; then
-  say "--- B：-ios_version_min 6.1 ---"
+  say "--- B：-flat_namespace -undefined suppress ---"
   rm -f "$OUT"
   # shellcheck disable=SC2086
-  "$LD" -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup $SYSROOT \
+  "$LD" -arch armv7 -platform_version ios 6.1 6.1 -flat_namespace -undefined suppress $SYSROOT \
+    -dylib_file "/usr/lib/libSystem.B.dylib:$SYSLIB" \
     -o "$OUT" "$OBJ" >> "$LOG" 2>&1
   check "B" && OK=1
 fi
 
 if [ "$OK" = 0 ]; then
-  say "--- C：+ 显式 -lsqlite3 -lobjc ---"
+  say "--- C：直接把存根当输入文件 ---"
   rm -f "$OUT"
   # shellcheck disable=SC2086
   "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup $SYSROOT \
-    -lsqlite3 -lobjc -o "$OUT" "$OBJ" >> "$LOG" 2>&1
+    -o "$OUT" "$OBJ" "$SYSLIB" >> "$LOG" 2>&1
   check "C" && OK=1
 fi
 
 if [ "$OK" = 0 ]; then
-  say "--- D：不传 syslibroot ---"
+  say "--- D：不带 syslibroot ---"
   rm -f "$OUT"
   "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup \
+    -dylib_file "/usr/lib/libSystem.B.dylib:$SYSLIB" \
     -o "$OUT" "$OBJ" >> "$LOG" 2>&1
   check "D" && OK=1
 fi
