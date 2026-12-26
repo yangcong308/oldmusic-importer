@@ -3,7 +3,7 @@
 + LOG=/home/runner/work/oldmusic-importer/oldmusic-importer/build_raw.log
 + :
 ++ date -u +%H:%M:%S
-+ echo 'RUNNING 08:50:10'
++ echo 'RUNNING 08:56:53'
 + SDK=
 + for cand in iPhoneOS6.1.sdk iPhoneOS7.1.sdk iPhoneOS8.4.sdk iPhoneOS9.3.sdk iPhoneOS10.3.sdk
 + '[' -d sdks/iPhoneOS6.1.sdk ']'
@@ -13,32 +13,16 @@
 + '[' -d sdks/iPhoneOS8.4.sdk ']'
 + for cand in iPhoneOS6.1.sdk iPhoneOS7.1.sdk iPhoneOS8.4.sdk iPhoneOS9.3.sdk iPhoneOS10.3.sdk
 + '[' -d sdks/iPhoneOS9.3.sdk ']'
-+ SDK=/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
-+ break
-+ '[' -n /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk ']'
-+ say 'SDK = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk'
-+ echo '=== SDK = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk'
-+ echo 'SDK = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk'
-SDK = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
-+ LD=
-+ for cand in ct/install/bin/arm-apple-darwin-ld ct/install/bin/ld ct/install/bin/arm-apple-darwin-ld64
-+ '[' -x ct/install/bin/arm-apple-darwin-ld ']'
-+ for cand in ct/install/bin/arm-apple-darwin-ld ct/install/bin/ld ct/install/bin/arm-apple-darwin-ld64
-+ '[' -x ct/install/bin/ld ']'
-+ for cand in ct/install/bin/arm-apple-darwin-ld ct/install/bin/ld ct/install/bin/arm-apple-darwin-ld64
-+ '[' -x ct/install/bin/arm-apple-darwin-ld64 ']'
++ for cand in iPhoneOS6.1.sdk iPhoneOS7.1.sdk iPhoneOS8.4.sdk iPhoneOS9.3.sdk iPhoneOS10.3.sdk
++ '[' -d sdks/iPhoneOS10.3.sdk ']'
 + '[' -n '' ']'
-++ find /home/runner/work/oldmusic-importer/oldmusic-importer/ct -type f -name 'arm-apple-darwin*-ld*' -perm -u+x
-++ head -1
-+ LD=
-+ '[' -n '' ']'
-+ find /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install -maxdepth 3
-+ fail no-ld64
-+ say 失败：no-ld64
-+ echo '=== 失败：no-ld64'
-+ echo 失败：no-ld64
-失败：no-ld64
-+ echo 'FAIL: no-ld64'
++ ls sdks
++ fail no-sdk
++ say 失败：no-sdk
++ echo '=== 失败：no-sdk'
++ echo 失败：no-sdk
+失败：no-sdk
++ echo 'FAIL: no-sdk'
 + exec_tail
 + tail -c 24000 /home/runner/work/oldmusic-importer/oldmusic-importer/build_raw.log
 + exit 1
