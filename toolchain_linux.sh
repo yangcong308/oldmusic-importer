@@ -23,12 +23,12 @@ else
 fi
 
 if ! ldconfig -p 2>/dev/null | grep -qi 'libdispatch'; then
-  echo "--- 自建 libdispatch 替身 ---"
+  echo "--- 自建 libdispatch 替身（串行）---"
   cat > "$STUB/dispatch.c" <<'C'
 #include <stddef.h>
 typedef void (^dispatch_block_t)(void);
 typedef void (^dispatch_apply_t)(size_t);
-
+void *dispatch_queue_create(const char *label, void *attr) { (void)label; (void)attr; return (void *)0; }
 void dispatch_once(long *pred, dispatch_block_t block) { if (!*pred) { *pred = 1; block(); } }
 void dispatch_once_f(long *pred, void *ctx, void (*fn)(void *)) { if (!*pred) { *pred = 1; fn(ctx); } }
 void *dispatch_get_global_queue(long id, unsigned long flags) { (void)id; (void)flags; return (void *)0; }
@@ -48,18 +48,21 @@ C
     -L"$STUB" -lBlocksRuntime || { echo DISPATCHSTUB_FAIL; exit 1; }
 fi
 
-# 头文件：不管系统有没有 libdispatch，头都用自己的，保证宏齐全
 cat > "$STUB/include/dispatch/dispatch.h" <<'H'
 #ifndef _STUB_DISPATCH_H
 #define _STUB_DISPATCH_H
 #include <stddef.h>
+typedef long dispatch_once_t;
 typedef void (^dispatch_block_t)(void);
 typedef void (^dispatch_apply_t)(size_t);
 typedef void *dispatch_queue_t;
+typedef void *dispatch_queue_global_t;
+typedef void *dispatch_queue_attr_t;
 typedef void *dispatch_group_t;
-void dispatch_once(long *pred, dispatch_block_t block);
-void dispatch_once_f(long *pred, void *ctx, void (*fn)(void *));
-dispatch_queue_t dispatch_get_global_queue(long id, unsigned long flags);
+dispatch_queue_t dispatch_queue_create(const char *label, dispatch_queue_attr_t attr);
+void dispatch_once(dispatch_once_t *pred, dispatch_block_t block);
+void dispatch_once_f(dispatch_once_t *pred, void *ctx, void (*fn)(void *));
+dispatch_queue_global_t dispatch_get_global_queue(long id, unsigned long flags);
 dispatch_queue_t dispatch_get_main_queue(void);
 void dispatch_apply(size_t n, dispatch_queue_t q, dispatch_apply_t b);
 void dispatch_async(dispatch_queue_t q, dispatch_block_t b);
@@ -71,35 +74,37 @@ void dispatch_group_leave(dispatch_group_t g);
 long dispatch_group_wait(dispatch_group_t g, unsigned long long t);
 void dispatch_retain(void *o);
 void dispatch_release(void *o);
+#define DISPATCH_QUEUE_SERIAL ((dispatch_queue_attr_t)0)
+#define DISPATCH_QUEUE_CONCURRENT ((dispatch_queue_attr_t)1)
 #define DISPATCH_APPLY_AUTO ((dispatch_queue_t)0)
 #define DISPATCH_TIME_NOW 0ull
 #define DISPATCH_TIME_FOREVER (~0ull)
+#define DISPATCH_QUEUE_PRIORITY_HIGH 2
 #define DISPATCH_QUEUE_PRIORITY_DEFAULT 0
+#define DISPATCH_QUEUE_PRIORITY_LOW (-2)
+#define DISPATCH_QUEUE_PRIORITY_BACKGROUND (-32768)
 #endif
 H
 
 export LDFLAGS="-L$STUB ${LDFLAGS:-}"
 export CPPFLAGS="-I$STUB/include ${CPPFLAGS:-}"
 
-cd "$CT/cctools" || { echo NO_CCTOOLS_DIR; ls -la "$CT" 2>/dev/null; exit 1; }
+cd "$CT/cctools" || { echo NO_CCTOOLS_DIR; exit 1; }
 
 echo "--- configure ---"
-./configure \
-  --prefix="$CT/install" \
-  --target=arm-apple-darwin \
-  --with-llvm-config="$LLVMCFG" \
-  --disable-dependency-tracking \
-  2>&1 | tail -25
-
+./configure --prefix="$CT/install" --target=arm-apple-darwin \
+  --with-llvm-config="$LLVMCFG" --disable-dependency-tracking 2>&1 | tail -12
 [ -f Makefile ] || { echo CONFIGURE_FAILED; exit 1; }
 
 echo "--- make ---"
-make -j"$(nproc)" 2>&1 | grep -E "error|Error|warning: unused|ld64|install-binPROGRAMS" | tail -40
-make -j"$(nproc)" 2>&1 | tail -30
+make -j"$(nproc)" > "$PWD/../make.log" 2>&1
 echo "make rc=$?"
+grep -E "error:|Error [0-9]" "$PWD/../make.log" | head -25
 
 echo "--- install ---"
-make install 2>&1 | tail -10
+make install > "$PWD/../install.log" 2>&1
+echo "install rc=$?"
+grep -E "error:|Error [0-9]" "$PWD/../install.log" | head -10
 
 echo "--- 找 ld ---"
-ls -l "$CT/install/bin" 2>&1 | grep -E "ld|ld64" || echo NO_LD_IN_BIN
+ls -l "$CT/install/bin" 2>/dev/null | grep -E "-ld($|-)" || echo NO_LD_IN_BIN
