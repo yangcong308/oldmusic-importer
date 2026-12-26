@@ -23,20 +23,17 @@ jobs:
         run: |
           mkdir -p dist
           : > dist/apt.log
-          (sudo apt-get update -qq >> dist/apt.log 2>&1 && sudo apt-get install -y -qq \
-             clang llvm zlib1g-dev libssl-dev libxml2-dev uuid-dev \
-             libblocksruntime-dev libdispatch-dev \
-             make cmake autoconf automake libtool python3 git curl \
-             >> dist/apt.log 2>&1 && echo APT_OK >> dist/apt.log) || true
-          sudo apt-get install -y -qq libblocksruntime-dev >> dist/apt.log 2>&1 && echo BLOCKS_OK >> dist/apt.log || echo BLOCKS_FAIL >> dist/apt.log
-          { command -v clang; clang --version | head -1; ls /usr/bin/llvm-config* 2>/dev/null; ls /usr/lib/x86_64-linux-gnu/libBlocksRuntime* 2>/dev/null; } >> dist/apt.log 2>&1
+          sudo apt-get update -qq >> dist/apt.log 2>&1 || true
+          for pkg in clang llvm zlib1g-dev libssl-dev libxml2-dev uuid-dev libblocksruntime-dev make cmake autoconf automake libtool python3 git curl; do
+            sudo apt-get install -y -qq "$pkg" >> dist/apt.log 2>&1 && echo "PKG_OK $pkg" >> dist/apt.log || echo "PKG_FAIL $pkg" >> dist/apt.log
+          done
+          { command -v clang; clang --version | head -1; ls /usr/bin/llvm-config* 2>/dev/null; ldconfig -p | grep -i blocksruntime; } >> dist/apt.log 2>&1
 
       - name: 取 SDK 与 cctools-port
         continue-on-error: true
         run: |
           mkdir -p dist
           : > dist/clone.log
-          set -x
           git clone --depth 1 --filter=blob:none --no-checkout \
             https://github.com/theos/sdks.git sdks >> dist/clone.log 2>&1 && echo CLONE_SDK_OK >> dist/clone.log || echo CLONE_SDK_FAIL >> dist/clone.log
           if [ -d sdks/.git ]; then
