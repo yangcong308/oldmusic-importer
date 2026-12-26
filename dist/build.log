@@ -1,1 +1,3 @@
-=== 失败：no-sdk
+=== SDK = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
+find: ‘/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install’: No such file or directory
+=== 失败：no-ld64

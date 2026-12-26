@@ -1,3 +1,18 @@
+--- cctools-port ---
+Cloning into 'ct'...
+ct 顶层：
+README.md
+TOOLS.md
+cctools
+package.sh
+tools
+usage_examples
+--- theos/sdks ---
 Cloning into 'sdks'...
-CLONE_SDK_OK
-error: pathspec 'main' did not match any file(s) known to git
+Your branch is up to date with 'origin/master'.
+sdks 顶层：
+LICENSE.md
+README.md
+iPhoneOS9.3.sdk
+sdks 内 .sdk ：
+sdks/iPhoneOS9.3.sdk
