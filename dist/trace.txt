@@ -1,9 +1,9 @@
 + set -uo pipefail
 + mkdir -p dist
-+ LOG=/Users/runner/work/oldmusic-importer/oldmusic-importer/build_raw.log
++ LOG=/home/runner/work/oldmusic-importer/oldmusic-importer/build_raw.log
 + :
 ++ date -u +%H:%M:%S
-+ echo 'RUNNING 08:08:22'
++ echo 'RUNNING 08:30:01'
 + SDK=
 + for cand in iPhoneOS6.1.sdk iPhoneOS7.1.sdk iPhoneOS8.4.sdk iPhoneOS9.3.sdk iPhoneOS10.3.sdk
 + '[' -d sdks/iPhoneOS6.1.sdk ']'
@@ -13,203 +13,100 @@
 + '[' -d sdks/iPhoneOS8.4.sdk ']'
 + for cand in iPhoneOS6.1.sdk iPhoneOS7.1.sdk iPhoneOS8.4.sdk iPhoneOS9.3.sdk iPhoneOS10.3.sdk
 + '[' -d sdks/iPhoneOS9.3.sdk ']'
-+ SDK=/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
++ SDK=/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
 + break
-+ '[' -z /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk ']'
-+ say 'SDK = /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk'
-+ echo '=== SDK = /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk'
-+ echo 'SDK = /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk'
-SDK = /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
-+ LAUNCH=/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/liblaunch.dylib
-+ '[' '!' -e /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/liblaunch.dylib ']'
-+ mkdir -p /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system
-+ cat
-+ say '已补 liblaunch 空存根'
-+ echo '=== 已补 liblaunch 空存根'
-+ echo '已补 liblaunch 空存根'
-已补 liblaunch 空存根
-++ xcrun --find clang
-+ XC_CLANG=/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
-++ brew --prefix llvm
-+ LLVM_PREFIX=/opt/homebrew/opt/llvm
-+ LLVM_CLANG=/opt/homebrew/opt/llvm/bin/clang
-+ say 'Xcode clang: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang'
-+ echo '=== Xcode clang: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang'
-+ echo 'Xcode clang: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang'
-Xcode clang: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
-+ '[' -x /opt/homebrew/opt/llvm/bin/clang ']'
-+ say 'LLVM clang: /opt/homebrew/opt/llvm/bin/clang'
-+ echo '=== LLVM clang: /opt/homebrew/opt/llvm/bin/clang'
-+ echo 'LLVM clang: /opt/homebrew/opt/llvm/bin/clang'
-LLVM clang: /opt/homebrew/opt/llvm/bin/clang
++ '[' -n /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk ']'
++ say 'SDK(headers) = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk'
++ echo '=== SDK(headers) = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk'
++ echo 'SDK(headers) = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk'
+SDK(headers) = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
+++ command -v clang
++ CLANG=/usr/bin/clang
++ '[' -n /usr/bin/clang ']'
++ say 'clang: /usr/bin/clang'
++ echo '=== clang: /usr/bin/clang'
++ echo 'clang: /usr/bin/clang'
+clang: /usr/bin/clang
++ /usr/bin/clang --version
+++ command -v ld64.lld
++ LD64=/usr/bin/ld64.lld
++ '[' -z /usr/bin/ld64.lld ']'
++ '[' -n /usr/bin/ld64.lld ']'
++ say 'ld64.lld: /usr/bin/ld64.lld'
++ echo '=== ld64.lld: /usr/bin/ld64.lld'
++ echo 'ld64.lld: /usr/bin/ld64.lld'
+ld64.lld: /usr/bin/ld64.lld
++ STUBS='/home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd'
++ COMMON='-isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c'
++ OUT=/home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
 + OK=0
-+ '[' -x /opt/homebrew/opt/llvm/bin/clang ']'
-+ try_build lld+纯C /opt/homebrew/opt/llvm/bin/clang main_c.c '-fuse-ld=lld -lsqlite3 -lobjc'
-+ local tag=lld+纯C cc=/opt/homebrew/opt/llvm/bin/clang src=main_c.c 'libs=-fuse-ld=lld -lsqlite3 -lobjc' flags
-+ for flags in '"-arch armv7 -miphoneos-version-min=6.1"' '"-arch armv7 -mios-version-min=6.1.0"' '"-target armv7-apple-ios6.1.0"'
-+ say '[lld+纯C] -arch armv7 -miphoneos-version-min=6.1'
-+ echo '=== [lld+纯C] -arch armv7 -miphoneos-version-min=6.1'
-+ echo '[lld+纯C] -arch armv7 -miphoneos-version-min=6.1'
-[lld+纯C] -arch armv7 -miphoneos-version-min=6.1
-+ rm -f oldmusicimport
-+ /opt/homebrew/opt/llvm/bin/clang -arch armv7 -miphoneos-version-min=6.1 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -fuse-ld=lld -lsqlite3 -lobjc -o oldmusicimport
-+ say '[lld+纯C] 失败'
-+ echo '=== [lld+纯C] 失败'
-+ echo '[lld+纯C] 失败'
-[lld+纯C] 失败
-+ for flags in '"-arch armv7 -miphoneos-version-min=6.1"' '"-arch armv7 -mios-version-min=6.1.0"' '"-target armv7-apple-ios6.1.0"'
-+ say '[lld+纯C] -arch armv7 -mios-version-min=6.1.0'
-+ echo '=== [lld+纯C] -arch armv7 -mios-version-min=6.1.0'
-+ echo '[lld+纯C] -arch armv7 -mios-version-min=6.1.0'
-[lld+纯C] -arch armv7 -mios-version-min=6.1.0
-+ rm -f oldmusicimport
-+ /opt/homebrew/opt/llvm/bin/clang -arch armv7 -mios-version-min=6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -fuse-ld=lld -lsqlite3 -lobjc -o oldmusicimport
-+ say '[lld+纯C] 失败'
-+ echo '=== [lld+纯C] 失败'
-+ echo '[lld+纯C] 失败'
-[lld+纯C] 失败
-+ for flags in '"-arch armv7 -miphoneos-version-min=6.1"' '"-arch armv7 -mios-version-min=6.1.0"' '"-target armv7-apple-ios6.1.0"'
-+ say '[lld+纯C] -target armv7-apple-ios6.1.0'
-+ echo '=== [lld+纯C] -target armv7-apple-ios6.1.0'
-+ echo '[lld+纯C] -target armv7-apple-ios6.1.0'
-[lld+纯C] -target armv7-apple-ios6.1.0
-+ rm -f oldmusicimport
-+ /opt/homebrew/opt/llvm/bin/clang -target armv7-apple-ios6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -fuse-ld=lld -lsqlite3 -lobjc -o oldmusicimport
-+ say '[lld+纯C] 失败'
-+ echo '=== [lld+纯C] 失败'
-+ echo '[lld+纯C] 失败'
-[lld+纯C] 失败
++ '[' -n /usr/bin/ld64.lld ']'
++ try lld+stubs+target /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
++ local tag=lld+stubs+target
++ shift
++ say '[lld+stubs+target] /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport'
++ echo '=== [lld+stubs+target] /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport'
++ echo '[lld+stubs+target] /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport'
+[lld+stubs+target] /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
++ rm -f /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
++ /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
++ say '[lld+stubs+target] 失败'
++ echo '=== [lld+stubs+target] 失败'
++ echo '[lld+stubs+target] 失败'
+[lld+stubs+target] 失败
 + return 1
 + '[' 0 = 0 ']'
-+ try_build lld+Foundation /opt/homebrew/opt/llvm/bin/clang main.m '-fuse-ld=lld -framework Foundation -lsqlite3'
-+ local tag=lld+Foundation cc=/opt/homebrew/opt/llvm/bin/clang src=main.m 'libs=-fuse-ld=lld -framework Foundation -lsqlite3' flags
-+ for flags in '"-arch armv7 -miphoneos-version-min=6.1"' '"-arch armv7 -mios-version-min=6.1.0"' '"-target armv7-apple-ios6.1.0"'
-+ say '[lld+Foundation] -arch armv7 -miphoneos-version-min=6.1'
-+ echo '=== [lld+Foundation] -arch armv7 -miphoneos-version-min=6.1'
-+ echo '[lld+Foundation] -arch armv7 -miphoneos-version-min=6.1'
-[lld+Foundation] -arch armv7 -miphoneos-version-min=6.1
-+ rm -f oldmusicimport
-+ /opt/homebrew/opt/llvm/bin/clang -arch armv7 -miphoneos-version-min=6.1 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main.m -fuse-ld=lld -framework Foundation -lsqlite3 -o oldmusicimport
-+ say '[lld+Foundation] 失败'
-+ echo '=== [lld+Foundation] 失败'
-+ echo '[lld+Foundation] 失败'
-[lld+Foundation] 失败
-+ for flags in '"-arch armv7 -miphoneos-version-min=6.1"' '"-arch armv7 -mios-version-min=6.1.0"' '"-target armv7-apple-ios6.1.0"'
-+ say '[lld+Foundation] -arch armv7 -mios-version-min=6.1.0'
-+ echo '=== [lld+Foundation] -arch armv7 -mios-version-min=6.1.0'
-+ echo '[lld+Foundation] -arch armv7 -mios-version-min=6.1.0'
-[lld+Foundation] -arch armv7 -mios-version-min=6.1.0
-+ rm -f oldmusicimport
-+ /opt/homebrew/opt/llvm/bin/clang -arch armv7 -mios-version-min=6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main.m -fuse-ld=lld -framework Foundation -lsqlite3 -o oldmusicimport
-+ say '[lld+Foundation] 失败'
-+ echo '=== [lld+Foundation] 失败'
-+ echo '[lld+Foundation] 失败'
-[lld+Foundation] 失败
-+ for flags in '"-arch armv7 -miphoneos-version-min=6.1"' '"-arch armv7 -mios-version-min=6.1.0"' '"-target armv7-apple-ios6.1.0"'
-+ say '[lld+Foundation] -target armv7-apple-ios6.1.0'
-+ echo '=== [lld+Foundation] -target armv7-apple-ios6.1.0'
-+ echo '[lld+Foundation] -target armv7-apple-ios6.1.0'
-[lld+Foundation] -target armv7-apple-ios6.1.0
-+ rm -f oldmusicimport
-+ /opt/homebrew/opt/llvm/bin/clang -target armv7-apple-ios6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main.m -fuse-ld=lld -framework Foundation -lsqlite3 -o oldmusicimport
-+ say '[lld+Foundation] 失败'
-+ echo '=== [lld+Foundation] 失败'
-+ echo '[lld+Foundation] 失败'
-[lld+Foundation] 失败
++ try lld+stubs+minflag /usr/bin/clang -arch armv7 -miphoneos-version-min=6.1 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
++ local tag=lld+stubs+minflag
++ shift
++ say '[lld+stubs+minflag] /usr/bin/clang -arch armv7 -miphoneos-version-min=6.1 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport'
++ echo '=== [lld+stubs+minflag] /usr/bin/clang -arch armv7 -miphoneos-version-min=6.1 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport'
++ echo '[lld+stubs+minflag] /usr/bin/clang -arch armv7 -miphoneos-version-min=6.1 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport'
+[lld+stubs+minflag] /usr/bin/clang -arch armv7 -miphoneos-version-min=6.1 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
++ rm -f /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
++ /usr/bin/clang -arch armv7 -miphoneos-version-min=6.1 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
++ say '[lld+stubs+minflag] 失败'
++ echo '=== [lld+stubs+minflag] 失败'
++ echo '[lld+stubs+minflag] 失败'
+[lld+stubs+minflag] 失败
 + return 1
 + '[' 0 = 0 ']'
-+ try_build ld-prime+纯C /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang main_c.c '-lsqlite3 -lobjc'
-+ local tag=ld-prime+纯C cc=/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang src=main_c.c 'libs=-lsqlite3 -lobjc' flags
-+ for flags in '"-arch armv7 -miphoneos-version-min=6.1"' '"-arch armv7 -mios-version-min=6.1.0"' '"-target armv7-apple-ios6.1.0"'
-+ say '[ld-prime+纯C] -arch armv7 -miphoneos-version-min=6.1'
-+ echo '=== [ld-prime+纯C] -arch armv7 -miphoneos-version-min=6.1'
-+ echo '[ld-prime+纯C] -arch armv7 -miphoneos-version-min=6.1'
-[ld-prime+纯C] -arch armv7 -miphoneos-version-min=6.1
-+ rm -f oldmusicimport
-+ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch armv7 -miphoneos-version-min=6.1 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -lsqlite3 -lobjc -o oldmusicimport
-+ file oldmusicimport
-+ grep -q armv7
-+ say '[ld-prime+纯C] 产物不是 armv7'
-+ echo '=== [ld-prime+纯C] 产物不是 armv7'
-+ echo '[ld-prime+纯C] 产物不是 armv7'
-[ld-prime+纯C] 产物不是 armv7
-+ for flags in '"-arch armv7 -miphoneos-version-min=6.1"' '"-arch armv7 -mios-version-min=6.1.0"' '"-target armv7-apple-ios6.1.0"'
-+ say '[ld-prime+纯C] -arch armv7 -mios-version-min=6.1.0'
-+ echo '=== [ld-prime+纯C] -arch armv7 -mios-version-min=6.1.0'
-+ echo '[ld-prime+纯C] -arch armv7 -mios-version-min=6.1.0'
-[ld-prime+纯C] -arch armv7 -mios-version-min=6.1.0
-+ rm -f oldmusicimport
-+ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch armv7 -mios-version-min=6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -lsqlite3 -lobjc -o oldmusicimport
-+ file oldmusicimport
-+ grep -q armv7
-+ say '[ld-prime+纯C] 产物不是 armv7'
-+ echo '=== [ld-prime+纯C] 产物不是 armv7'
-+ echo '[ld-prime+纯C] 产物不是 armv7'
-[ld-prime+纯C] 产物不是 armv7
-+ for flags in '"-arch armv7 -miphoneos-version-min=6.1"' '"-arch armv7 -mios-version-min=6.1.0"' '"-target armv7-apple-ios6.1.0"'
-+ say '[ld-prime+纯C] -target armv7-apple-ios6.1.0'
-+ echo '=== [ld-prime+纯C] -target armv7-apple-ios6.1.0'
-+ echo '[ld-prime+纯C] -target armv7-apple-ios6.1.0'
-[ld-prime+纯C] -target armv7-apple-ios6.1.0
-+ rm -f oldmusicimport
-+ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -target armv7-apple-ios6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -lsqlite3 -lobjc -o oldmusicimport
-+ file oldmusicimport
-+ grep -q armv7
-+ say '[ld-prime+纯C] 产物不是 armv7'
-+ echo '=== [ld-prime+纯C] 产物不是 armv7'
-+ echo '[ld-prime+纯C] 产物不是 armv7'
-[ld-prime+纯C] 产物不是 armv7
++ try lld+stubs+nostart /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -nostartfiles -Wl,-e,_main -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
++ local tag=lld+stubs+nostart
++ shift
++ say '[lld+stubs+nostart] /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -nostartfiles -Wl,-e,_main -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport'
++ echo '=== [lld+stubs+nostart] /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -nostartfiles -Wl,-e,_main -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport'
++ echo '[lld+stubs+nostart] /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -nostartfiles -Wl,-e,_main -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport'
+[lld+stubs+nostart] /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -nostartfiles -Wl,-e,_main -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
++ rm -f /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
++ /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -nostartfiles -Wl,-e,_main -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
++ say '[lld+stubs+nostart] 失败'
++ echo '=== [lld+stubs+nostart] 失败'
++ echo '[lld+stubs+nostart] 失败'
+[lld+stubs+nostart] 失败
 + return 1
 + '[' 0 = 0 ']'
-+ try_build ld-prime+Foundation /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang main.m '-framework Foundation -lsqlite3'
-+ local tag=ld-prime+Foundation cc=/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang src=main.m 'libs=-framework Foundation -lsqlite3' flags
-+ for flags in '"-arch armv7 -miphoneos-version-min=6.1"' '"-arch armv7 -mios-version-min=6.1.0"' '"-target armv7-apple-ios6.1.0"'
-+ say '[ld-prime+Foundation] -arch armv7 -miphoneos-version-min=6.1'
-+ echo '=== [ld-prime+Foundation] -arch armv7 -miphoneos-version-min=6.1'
-+ echo '[ld-prime+Foundation] -arch armv7 -miphoneos-version-min=6.1'
-[ld-prime+Foundation] -arch armv7 -miphoneos-version-min=6.1
-+ rm -f oldmusicimport
-+ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch armv7 -miphoneos-version-min=6.1 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main.m -framework Foundation -lsqlite3 -o oldmusicimport
-+ file oldmusicimport
-+ grep -q armv7
-+ say '[ld-prime+Foundation] 产物不是 armv7'
-+ echo '=== [ld-prime+Foundation] 产物不是 armv7'
-+ echo '[ld-prime+Foundation] 产物不是 armv7'
-[ld-prime+Foundation] 产物不是 armv7
-+ for flags in '"-arch armv7 -miphoneos-version-min=6.1"' '"-arch armv7 -mios-version-min=6.1.0"' '"-target armv7-apple-ios6.1.0"'
-+ say '[ld-prime+Foundation] -arch armv7 -mios-version-min=6.1.0'
-+ echo '=== [ld-prime+Foundation] -arch armv7 -mios-version-min=6.1.0'
-+ echo '[ld-prime+Foundation] -arch armv7 -mios-version-min=6.1.0'
-[ld-prime+Foundation] -arch armv7 -mios-version-min=6.1.0
-+ rm -f oldmusicimport
-+ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch armv7 -mios-version-min=6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main.m -framework Foundation -lsqlite3 -o oldmusicimport
-+ file oldmusicimport
-+ grep -q armv7
-+ say '[ld-prime+Foundation] 产物不是 armv7'
-+ echo '=== [ld-prime+Foundation] 产物不是 armv7'
-+ echo '[ld-prime+Foundation] 产物不是 armv7'
-[ld-prime+Foundation] 产物不是 armv7
-+ for flags in '"-arch armv7 -miphoneos-version-min=6.1"' '"-arch armv7 -mios-version-min=6.1.0"' '"-target armv7-apple-ios6.1.0"'
-+ say '[ld-prime+Foundation] -target armv7-apple-ios6.1.0'
-+ echo '=== [ld-prime+Foundation] -target armv7-apple-ios6.1.0'
-+ echo '[ld-prime+Foundation] -target armv7-apple-ios6.1.0'
-[ld-prime+Foundation] -target armv7-apple-ios6.1.0
-+ rm -f oldmusicimport
-+ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -target armv7-apple-ios6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main.m -framework Foundation -lsqlite3 -o oldmusicimport
-+ file oldmusicimport
-+ grep -q armv7
-+ say '[ld-prime+Foundation] 产物不是 armv7'
-+ echo '=== [ld-prime+Foundation] 产物不是 armv7'
-+ echo '[ld-prime+Foundation] 产物不是 armv7'
-[ld-prime+Foundation] 产物不是 armv7
++ try lld+SDKlibs /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -lsqlite3 -lobjc -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
++ local tag=lld+SDKlibs
++ shift
++ say '[lld+SDKlibs] /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -lsqlite3 -lobjc -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport'
++ echo '=== [lld+SDKlibs] /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -lsqlite3 -lobjc -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport'
++ echo '[lld+SDKlibs] /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -lsqlite3 -lobjc -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport'
+[lld+SDKlibs] /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -lsqlite3 -lobjc -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
++ rm -f /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
++ /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -lsqlite3 -lobjc -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
++ say '[lld+SDKlibs] 失败'
++ echo '=== [lld+SDKlibs] 失败'
++ echo '[lld+SDKlibs] 失败'
+[lld+SDKlibs] 失败
 + return 1
-+ '[' 0 '!=' 1 ']'
++ '[' 0 = 1 ']'
 + fail compile
-+ say $'失败�\232compile'
++ say 失败：compile
 + echo '=== 失败：compile'
-+ echo $'失败�\232compile'
++ echo 失败：compile
 失败：compile
 + echo 'FAIL: compile'
 + exec_tail
-+ tail -c 24000 /Users/runner/work/oldmusic-importer/oldmusic-importer/build_raw.log
++ tail -c 24000 /home/runner/work/oldmusic-importer/oldmusic-importer/build_raw.log
 + exit 1
