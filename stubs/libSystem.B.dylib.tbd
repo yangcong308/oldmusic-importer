@@ -1,0 +1,17 @@
+--- !tapi-tbd-v2
+archs:           [ armv7 ]
+uuids:           [ 'armv7: 00000000-0000-0000-0000-000000000000' ]
+install-name:    '/usr/lib/libSystem.B.dylib'
+current-version: 125
+compatibility-version: 1
+exports:
+  - archs:           [ armv7 ]
+    symbols:         [ _printf, _vprintf, _sprintf, _snprintf, _fflush, _setvbuf,
+                       _open, _read, _write, _close, _lseek, _mkdir, _access, _stat,
+                       _sleep, _usleep, _geteuid, _getuid, _exit, _abort,
+                       _dlopen, _dlsym, _dlerror, _dlclose,
+                       _malloc, _calloc, _realloc, _free,
+                       _memcpy, _memset, _memmove, _memcmp, _strlen, _strcpy, _strncpy,
+                       _strrchr, _strcmp, _strerror,
+                       _arc4random, _arc4random_uniform, _sysctlbyname ]
+...

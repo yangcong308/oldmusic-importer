@@ -1,10 +1,10 @@
 //
-//  oldmusicimport (纯 C 版) — 把 MP3 登记进 iOS 原生「音乐」App
+//  oldmusicimport — 把 MP3 登记进 iOS 原生「音乐」App
 //  iPhone 4S / iOS 6.1.3 / armv7
 //
-//  不用 Foundation、不用 NSFileManager：文件操作用 POSIX，字符串/数组用
-//  objc_msgSend 直接创建。链接期只依赖 libSystem / libobjc / libsqlite3，
-//  避开新链接器对老 SDK 里 Foundation .tbd 的兼容问题。
+//  不用 Foundation 头文件、不用 NSFileManager：文件操作走 POSIX，
+//  字符串/数组用 objc_msgSend 直接创建；Foundation 与 MediaLibrary 均用 dlopen 显式加载。
+//  链接期只需 stubs/ 里 3 个手写符号存根，不依赖苹果 SDK 的 .tbd。
 //
 
 #include <stdio.h>
@@ -14,15 +14,15 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <sys/stat.h>
-#include <dirent.h>
 #include <dlfcn.h>
 #include <sqlite3.h>
 #include <objc/runtime.h>
 #include <objc/message.h>
 
-static const char *kDBPath    = "/var/mobile/Media/iTunes_Control/iTunes/MediaLibrary.sqlitedb";
-static const char *kMusicRoot = "/var/mobile/Media/iTunes_Control/Music";
-static const char *kMLPath    = "/System/Library/PrivateFrameworks/MediaLibrary.framework/MediaLibrary";
+static const char *kDBPath     = "/var/mobile/Media/iTunes_Control/iTunes/MediaLibrary.sqlitedb";
+static const char *kMusicRoot  = "/var/mobile/Media/iTunes_Control/Music";
+static const char *kMLPath     = "/System/Library/PrivateFrameworks/MediaLibrary.framework/MediaLibrary";
+static const char *kFoundation = "/System/Library/Frameworks/Foundation.framework/Foundation";
 
 static void P(const char *fmt, ...) {
     va_list ap; va_start(ap, fmt);
@@ -32,10 +32,15 @@ static void P(const char *fmt, ...) {
     va_end(ap);
 }
 
-/* ---- objc_msgSend 包装 ---- */
 static id msg0(id o, const char *s) { return ((id (*)(id, SEL))objc_msgSend)(o, sel_registerName(s)); }
 static id msg1(id o, const char *s, id a) { return ((id (*)(id, SEL, id))objc_msgSend)(o, sel_registerName(s), a); }
 static id msg2(id o, const char *s, id a, id b) { return ((id (*)(id, SEL, id, id))objc_msgSend)(o, sel_registerName(s), a, b); }
+
+static void *loadFW(const char *path) {
+    void *h = dlopen(path, RTLD_NOW | RTLD_GLOBAL);
+    if (!h) P("[ERR] dlopen 失败 %s: %s", path, dlerror());
+    return h;
+}
 
 static long long dbCount(void) {
     sqlite3 *db = NULL;
@@ -55,7 +60,7 @@ static long long dbCount(void) {
 }
 
 static int mkdirs(const char *path) {
-    char tmp[1024];
+    char tmp[1100];
     snprintf(tmp, sizeof(tmp), "%s", path);
     size_t len = strlen(tmp);
     for (size_t i = 1; i < len; i++) {
@@ -91,13 +96,12 @@ static int copyFile(const char *src, const char *dst) {
     return n < 0 ? -4 : 0;
 }
 
-/* 在 Music/F00..F49 里挑一个不存在的 4 字符文件名 */
 static int uniqueDestPath(const char *src, char *out, size_t outlen) {
     const char *dot = strrchr(src, '.');
     const char *ext = dot ? dot + 1 : "mp3";
     static const char cs[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     for (int d = 0; d < 50; d++) {
-        char dir[1024];
+        char dir[1050];
         snprintf(dir, sizeof(dir), "%s/F%02d", kMusicRoot, d);
         if (mkdirs(dir) != 0) continue;
         for (int t = 0; t < 2000; t++) {
@@ -111,13 +115,6 @@ static int uniqueDestPath(const char *src, char *out, size_t outlen) {
     return -1;
 }
 
-/* ---- 私有框架 ---- */
-static void *loadMediaLibrary(void) {
-    void *h = dlopen(kMLPath, RTLD_NOW | RTLD_GLOBAL);
-    if (!h) P("[ERR] dlopen 失败: %s", dlerror());
-    return h;
-}
-
 static const char *kAddSels[] = {
     "addFilePaths:options:", "addFilePaths:",
     "addFilePath:options:", "addFilePath:", NULL
@@ -129,6 +126,12 @@ static id makeLibrary(void) {
     id lib = msg0(msg0(cls, "alloc"), "initWithOptions:");
     if (!lib) lib = msg0(msg0(cls, "alloc"), "init");
     return lib;
+}
+
+static id makeString(const char *s) {
+    id NSString = (id)objc_getClass("NSString");
+    if (!NSString) { P("[ERR] NSString 类不可用（Foundation 没加载？）"); return NULL; }
+    return msg1(NSString, "stringWithUTF8String:", (id)s);
 }
 
 static const char *callImport(id lib, id paths) {
@@ -162,10 +165,12 @@ static const char *callImport(id lib, id paths) {
 }
 
 static void probe(void) {
-    void *h = loadMediaLibrary();
-    P("[INFO] dlopen = %s", h ? "OK" : "FAIL");
+    loadFW(kFoundation);
+    void *h = loadFW(kMLPath);
+    P("[INFO] MediaLibrary dlopen = %s", h ? "OK" : "FAIL");
     id cls = (id)objc_getClass("MLMediaLibrary");
     P("[INFO] MLMediaLibrary = %s", cls ? "found" : "NOT FOUND");
+    P("[INFO] NSString 可用 = %s", objc_getClass("NSString") ? "YES" : "no");
     if (!cls) return;
     id lib = makeLibrary();
     P("[INFO] init -> %s", lib ? "OK" : "nil");
@@ -188,7 +193,6 @@ static void probe(void) {
     free(ms);
 }
 
-/* ---- 主流程 ---- */
 static int doImport(int argc, char **argv) {
     if (geteuid() != 0) { P("[ERR] 需要 root 运行"); return 2; }
     for (int i = 0; i < argc; i++) {
@@ -196,9 +200,14 @@ static int doImport(int argc, char **argv) {
     }
     if (!fileExists(kDBPath)) { P("[ERR] 找不到媒体库: %s", kDBPath); return 4; }
 
-    id pool = msg0(msg0((id)objc_getClass("NSAutoreleasePool"), "alloc"), "init");
-    id NSString = (id)objc_getClass("NSString");
-    id arr = msg0(msg0((id)objc_getClass("NSMutableArray"), "alloc"), "init");
+    loadFW(kFoundation);
+
+    id pool = NULL;
+    id poolCls = (id)objc_getClass("NSAutoreleasePool");
+    if (poolCls) pool = msg0(msg0(poolCls, "alloc"), "init");
+    id arrCls = (id)objc_getClass("NSMutableArray");
+    if (!arrCls) { P("[ERR] NSMutableArray 不可用"); return 10; }
+    id arr = msg0(msg0(arrCls, "alloc"), "init");
 
     long long before = dbCount();
     P("[INFO] 导入前媒体库条目数 = %lld", before);
@@ -212,12 +221,12 @@ static int doImport(int argc, char **argv) {
         int rc = copyFile(argv[i], dest);
         if (rc != 0) { P("[ERR] 复制失败 %s -> %s (rc=%d)", argv[i], dest, rc); return 6; }
         P("[OK] 已复制 %s -> %s", argv[i], dest);
-        id s = msg1(NSString, "stringWithUTF8String:", (id)dest);
+        id s = makeString(dest);
         if (s) { msg1(arr, "addObject:", s); okCount++; }
     }
     P("[INFO] 待登记文件数 = %d", okCount);
 
-    if (!loadMediaLibrary()) return 7;
+    if (!loadFW(kMLPath)) return 7;
     id lib = makeLibrary();
     const char *used = callImport(lib, arr);
     if (!used) { P("[ERR] 私有导入 API 不可用，请先跑 oldmusicimport --probe"); return 8; }
@@ -231,7 +240,7 @@ static int doImport(int argc, char **argv) {
     }
     P("[INFO] 导入后媒体库条目数 = %lld（变化 %+lld）", after, after - before);
 
-    msg0(pool, "drain");
+    if (pool) msg0(pool, "drain");
 
     if (after > before) {
         P("[RESULT] SUCCESS 已登记 %d 个文件，新增 %lld 条", okCount, after - before);
@@ -243,10 +252,7 @@ static int doImport(int argc, char **argv) {
 
 int main(int argc, char *argv[]) {
     setvbuf(stdout, NULL, _IOLBF, 0);
-    if (argc < 2) {
-        P("用法: oldmusicimport [--probe|--status|<mp3 路径> ...]");
-        return 1;
-    }
+    if (argc < 2) { P("用法: oldmusicimport [--probe|--status|<mp3 路径> ...]"); return 1; }
     if (!strcmp(argv[1], "--probe"))  { probe(); return 0; }
     if (!strcmp(argv[1], "--status")) { P("[INFO] 媒体库条目数 = %lld", dbCount()); return 0; }
     if (!strcmp(argv[1], "--help"))   { P("用法: oldmusicimport [--probe|--status|<mp3 路径> ...]"); return 0; }

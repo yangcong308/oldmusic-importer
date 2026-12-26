@@ -1,0 +1,15 @@
+--- !tapi-tbd-v2
+archs:           [ armv7 ]
+uuids:           [ 'armv7: 00000000-0000-0000-0000-000000000000' ]
+install-name:    '/usr/lib/libobjc.A.dylib'
+current-version: 228
+compatibility-version: 1
+exports:
+  - archs:           [ armv7 ]
+    symbols:         [ _objc_msgSend, _objc_msgSendSuper, _objc_msgSend_stret,
+                       _objc_getClass, _objc_getMetaClass, _objc_lookUpClass,
+                       _class_getName, _class_copyMethodList, _class_getInstanceMethod,
+                       _method_getName, _method_getTypeEncoding, _sel_registerName,
+                       _sel_getName, _sel_getUid, _object_getClass,
+                       _objc_autoreleasePoolPush, _objc_autoreleasePoolPop ]
+...
