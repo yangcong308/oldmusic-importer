@@ -1,19 +1,26 @@
 === SDK = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
 === LD = /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld
-/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld: error while loading shared libraries: libdispatch.so: cannot open shared object file: No such file or directory
+@(#)PROGRAM:ld  PROJECT:ld64-957.1
+BUILD 10:03:21 Dec 26 2026
+configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em riscv32 (tvOS)
+LTO support using: LLVM version 21.1.8 (static support for 30, runtime is 30)
 === clang: Ubuntu clang version 21.1.8 (6ubuntu1)
-=== --- 编译目标文件（-target 隐含 arch，不再传 -arch 给 clang）---
+=== --- 编译目标文件 ---
 === 目标文件 OK: 12436 字节
-=== --- A：-platform_version ios 6.1 6.1 + dynamic_lookup + syslibroot/-L ---
-/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld: error while loading shared libraries: libdispatch.so: cannot open shared object file: No such file or directory
+=== --- A：-platform_version ios 6.1 6.1 ---
+ld: warning: -undefined dynamic_lookup is deprecated on iOS
+ld: dynamic executables or dylibs must link with libSystem.dylib for architecture armv7
 === [A] 链接未产出合格二进制
-=== --- B：-ios_version_min 6.1 + dynamic_lookup + syslibroot/-L ---
-/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld: error while loading shared libraries: libdispatch.so: cannot open shared object file: No such file or directory
+=== --- B：-ios_version_min 6.1 ---
+ld: warning: -undefined dynamic_lookup is deprecated on iOS
+ld: dynamic executables or dylibs must link with libSystem.dylib for architecture armv7
 === [B] 链接未产出合格二进制
-=== --- C：+ 显式 -l 库 ---
-/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld: error while loading shared libraries: libdispatch.so: cannot open shared object file: No such file or directory
+=== --- C：+ 显式 -lsqlite3 -lobjc ---
+ld: library not found for -lsqlite3
 === [C] 链接未产出合格二进制
-=== --- D：手写存根 ---
-/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld: error while loading shared libraries: libdispatch.so: cannot open shared object file: No such file or directory
+=== --- D：不传 syslibroot ---
+ld: warning: directory not found for option '-F/System/Library/Frameworks/'
+ld: warning: -undefined dynamic_lookup is deprecated on iOS
+ld: dynamic executables or dylibs must link with libSystem.dylib for architecture armv7
 === [D] 链接未产出合格二进制
 === 失败：link

@@ -3,7 +3,10 @@
 + LOG=/home/runner/work/oldmusic-importer/oldmusic-importer/build_raw.log
 + :
 ++ date -u +%H:%M:%S
-+ echo 'RUNNING 09:58:54'
++ echo 'RUNNING 10:03:43'
++ '[' -d /home/runner/work/oldmusic-importer/oldmusic-importer/stub ']'
++ export LD_LIBRARY_PATH=/home/runner/work/oldmusic-importer/oldmusic-importer/stub:
++ LD_LIBRARY_PATH=/home/runner/work/oldmusic-importer/oldmusic-importer/stub:
 + SDK=
 + for cand in iPhoneOS6.1.sdk iPhoneOS7.1.sdk iPhoneOS8.4.sdk iPhoneOS9.3.sdk iPhoneOS10.3.sdk
 + '[' -d sdks/iPhoneOS6.1.sdk ']'
@@ -20,13 +23,8 @@
 + echo '=== SDK = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk'
 + echo 'SDK = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk'
 SDK = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
-+ LD=
-+ for cand in ct/install/bin/arm-apple-darwin-ld ct/install/bin/ld ct/install/bin/arm-apple-darwin-ld64
-+ '[' -x ct/install/bin/arm-apple-darwin-ld ']'
 + LD=/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld
-+ break
-+ '[' -n /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld ']'
-+ '[' -n /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld ']'
++ '[' -x /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld ']'
 + say 'LD = /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld'
 + echo '=== LD = /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld'
 + echo 'LD = /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld'
@@ -43,12 +41,11 @@ clang: Ubuntu clang version 21.1.8 (6ubuntu1)
 + OBJ=/home/runner/work/oldmusic-importer/oldmusic-importer/main.o
 + OUT=/home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
 + rm -f /home/runner/work/oldmusic-importer/oldmusic-importer/main.o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
-+ say '--- 编译目标文件（-target 隐含 arch，不再传 -arch 给 clang）---'
-+ echo '=== --- 编译目标文件（-target 隐含 arch，不再传 -arch 给 clang）---'
-+ echo '--- 编译目标文件（-target 隐含 arch，不再传 -arch 给 clang）---'
---- 编译目标文件（-target 隐含 arch，不再传 -arch 给 clang）---
++ say '--- 编译目标文件 ---'
++ echo '=== --- 编译目标文件 ---'
++ echo '--- 编译目标文件 ---'
+--- 编译目标文件 ---
 + /usr/bin/clang -target armv7-apple-ios6.1.0 -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -fno-objc-arc -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h -c main_c.c -o /home/runner/work/oldmusic-importer/oldmusic-importer/main.o
-+ '[' '!' -f /home/runner/work/oldmusic-importer/oldmusic-importer/main.o ']'
 + '[' -f /home/runner/work/oldmusic-importer/oldmusic-importer/main.o ']'
 ++ ls -l /home/runner/work/oldmusic-importer/oldmusic-importer/main.o
 ++ awk '{print $5}'
@@ -58,10 +55,10 @@ clang: Ubuntu clang version 21.1.8 (6ubuntu1)
 目标文件 OK: 12436 字节
 + SYSROOT='-syslibroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system'
 + OK=0
-+ say '--- A：-platform_version ios 6.1 6.1 + dynamic_lookup + syslibroot/-L ---'
-+ echo '=== --- A：-platform_version ios 6.1 6.1 + dynamic_lookup + syslibroot/-L ---'
-+ echo '--- A：-platform_version ios 6.1 6.1 + dynamic_lookup + syslibroot/-L ---'
---- A：-platform_version ios 6.1 6.1 + dynamic_lookup + syslibroot/-L ---
++ say '--- A：-platform_version ios 6.1 6.1 ---'
++ echo '=== --- A：-platform_version ios 6.1 6.1 ---'
++ echo '--- A：-platform_version ios 6.1 6.1 ---'
+--- A：-platform_version ios 6.1 6.1 ---
 + /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup -syslibroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport /home/runner/work/oldmusic-importer/oldmusic-importer/main.o
 + check A
 + '[' -f /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport ']'
@@ -71,10 +68,10 @@ clang: Ubuntu clang version 21.1.8 (6ubuntu1)
 [A] 链接未产出合格二进制
 + return 1
 + '[' 0 = 0 ']'
-+ say '--- B：-ios_version_min 6.1 + dynamic_lookup + syslibroot/-L ---'
-+ echo '=== --- B：-ios_version_min 6.1 + dynamic_lookup + syslibroot/-L ---'
-+ echo '--- B：-ios_version_min 6.1 + dynamic_lookup + syslibroot/-L ---'
---- B：-ios_version_min 6.1 + dynamic_lookup + syslibroot/-L ---
++ say '--- B：-ios_version_min 6.1 ---'
++ echo '=== --- B：-ios_version_min 6.1 ---'
++ echo '--- B：-ios_version_min 6.1 ---'
+--- B：-ios_version_min 6.1 ---
 + rm -f /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
 + /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup -syslibroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport /home/runner/work/oldmusic-importer/oldmusic-importer/main.o
 + check B
@@ -85,10 +82,10 @@ clang: Ubuntu clang version 21.1.8 (6ubuntu1)
 [B] 链接未产出合格二进制
 + return 1
 + '[' 0 = 0 ']'
-+ say '--- C：+ 显式 -l 库 ---'
-+ echo '=== --- C：+ 显式 -l 库 ---'
-+ echo '--- C：+ 显式 -l 库 ---'
---- C：+ 显式 -l 库 ---
++ say '--- C：+ 显式 -lsqlite3 -lobjc ---'
++ echo '=== --- C：+ 显式 -lsqlite3 -lobjc ---'
++ echo '--- C：+ 显式 -lsqlite3 -lobjc ---'
+--- C：+ 显式 -lsqlite3 -lobjc ---
 + rm -f /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
 + /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup -syslibroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system -lsqlite3 -lobjc -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport /home/runner/work/oldmusic-importer/oldmusic-importer/main.o
 + check C
@@ -99,12 +96,12 @@ clang: Ubuntu clang version 21.1.8 (6ubuntu1)
 [C] 链接未产出合格二进制
 + return 1
 + '[' 0 = 0 ']'
-+ say '--- D：手写存根 ---'
-+ echo '=== --- D：手写存根 ---'
-+ echo '--- D：手写存根 ---'
---- D：手写存根 ---
++ say '--- D：不传 syslibroot ---'
++ echo '=== --- D：不传 syslibroot ---'
++ echo '--- D：不传 syslibroot ---'
+--- D：不传 syslibroot ---
 + rm -f /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
-+ /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup -syslibroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system stubs/libSystem.B.dylib.tbd stubs/libobjc.A.dylib.tbd stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport /home/runner/work/oldmusic-importer/oldmusic-importer/main.o
++ /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport /home/runner/work/oldmusic-importer/oldmusic-importer/main.o
 + check D
 + '[' -f /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport ']'
 + say '[D] 链接未产出合格二进制'
