@@ -25,7 +25,7 @@ else
 fi
 
 if ! ldconfig -p 2>/dev/null | grep -qi 'libdispatch'; then
-  echo "--- 自建 libdispatch 替身（C 编译 + 头文件 extern \"C\"）---"
+  echo "--- 自建 libdispatch 替身（C 编译，头文件用 extern C 引）---"
   cat > "$STUB/dispatch.c" <<'C'
 #include <stddef.h>
 typedef void (^dispatch_block_t)(void);
@@ -51,7 +51,7 @@ C
 fi
 
 echo "--- 导出符号抽查 ---"
-nm -D "$STUB/libdispatch.so" 2>/dev/null | grep -E "dispatch_(once|apply|group_async)$" || true
+nm -D "$STUB/libdispatch.so" 2>/dev/null | grep -E " T dispatch_(once|apply|group_async)$" || true
 
 cat > "$STUB/include/dispatch/dispatch.h" <<'H'
 #ifndef _STUB_DISPATCH_H
@@ -64,6 +64,9 @@ typedef void *dispatch_queue_t;
 typedef void *dispatch_queue_global_t;
 typedef void *dispatch_queue_attr_t;
 typedef void *dispatch_group_t;
+#ifdef __cplusplus
+extern "C" {
+#endif
 dispatch_queue_t dispatch_queue_create(const char *label, dispatch_queue_attr_t attr);
 void dispatch_once(dispatch_once_t *pred, dispatch_block_t block);
 void dispatch_once_f(dispatch_once_t *pred, void *ctx, void (*fn)(void *));
@@ -79,6 +82,9 @@ void dispatch_group_leave(dispatch_group_t g);
 long dispatch_group_wait(dispatch_group_t g, unsigned long long t);
 void dispatch_retain(void *o);
 void dispatch_release(void *o);
+#ifdef __cplusplus
+}
+#endif
 #define DISPATCH_QUEUE_SERIAL ((dispatch_queue_attr_t)0)
 #define DISPATCH_QUEUE_CONCURRENT ((dispatch_queue_attr_t)1)
 #define DISPATCH_APPLY_AUTO ((dispatch_queue_t)0)
