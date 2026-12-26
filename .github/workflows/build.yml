@@ -13,12 +13,15 @@ permissions:
 jobs:
   build:
     runs-on: macos-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
 
-      - name: 取 iOS 6.1 SDK
+      - name: 取 iOS SDK
         run: git clone --depth 1 https://github.com/theos/sdks.git sdks
+
+      - name: 安装 LLVM 链接器（备选）
+        run: brew install llvm || true
 
       - name: 编译并打包
         run: bash ci.sh || true
