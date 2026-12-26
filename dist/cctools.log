@@ -2,40 +2,32 @@ llvm-config = /usr/bin/llvm-config
 系统已有 libBlocksRuntime
 --- 自建 libdispatch 替身（串行）---
 --- configure ---
-config.status: creating efitools/Makefile
-config.status: creating ld64/Makefile
-config.status: creating ld64/doc/man/Makefile
-config.status: creating ld64/src/Makefile
-config.status: creating ld64/src/3rd/Makefile
-config.status: creating ld64/src/mach_o/Makefile
-config.status: creating ld64/src/ld/Makefile
-config.status: creating ld64/src/ld/parsers/Makefile
-config.status: creating ld64/src/ld/passes/Makefile
-config.status: creating ld64/src/other/Makefile
-config.status: executing libtool commands
-configure: WARNING: unrecognized options: --disable-dependency-tracking
+configure rc=0
 --- make ---
 make rc=2
+--- 链接错误摘要 ---
+/usr/bin/x86_64-linux-gnu-ld.bfd: ../../../ld64/src/ld/passes/.libs/libPasses.a(libPasses_la-code_dedup.o):code_dedup.cpp:(.text+0x626): more undefined references to `dispatch_apply(unsigned long, void*, void ( block_pointer)(unsigned long))' follow
+/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xb967): undefined reference to `dispatch_get_global_queue(long, unsigned long)'
+/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xb9f6): undefined reference to `dispatch_group_async(void*, void*, void ( block_pointer)())'
+/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xba53): undefined reference to `dispatch_group_async(void*, void*, void ( block_pointer)())'
+/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xba62): undefined reference to `dispatch_group_wait(void*, unsigned long long)'
+/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xbc26): undefined reference to `dispatch_group_async(void*, void*, void ( block_pointer)())'
+/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xbc94): undefined reference to `dispatch_group_async(void*, void*, void ( block_pointer)())'
+/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xbcf3): undefined reference to `dispatch_group_async(void*, void*, void ( block_pointer)())'
+/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xbd48): undefined reference to `dispatch_group_async(void*, void*, void ( block_pointer)())'
+/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xbd96): undefined reference to `dispatch_group_async(void*, void*, void ( block_pointer)())'
+/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xbe37): undefined reference to `dispatch_release(void*)'
+/usr/bin/x86_64-linux-gnu-ld.bfd: ld-OutputFile.o:OutputFile.cpp:(.text+0xbddb): more undefined references to `dispatch_group_async(void*, void*, void ( block_pointer)())' follow
+InputFiles.cpp:(.text+0x45a7): undefined reference to `dispatch_apply(unsigned long, void*, void ( block_pointer)(unsigned long))'
+OutputFile.cpp:(.text+0x185ba): undefined reference to `dispatch_apply(unsigned long, void*, void ( block_pointer)(unsigned long))'
+OutputFile.cpp:(.text+0x1b5ca): undefined reference to `dispatch_apply(unsigned long, void*, void ( block_pointer)(unsigned long))'
+OutputFile.cpp:(.text+0xb958): undefined reference to `dispatch_group_create()'
+OutputFile.cpp:(.text+0xbe2f): undefined reference to `dispatch_group_wait(void*, unsigned long long)'
+Resolver.cpp:(.text+0x59f2): undefined reference to `dispatch_apply(unsigned long, void*, void ( block_pointer)(unsigned long))'
 clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-make[4]: *** [Makefile:557: ld] Error 1
-make[3]: *** [Makefile:681: all-recursive] Error 1
-make[2]: *** [Makefile:388: all-recursive] Error 1
-make[1]: *** [Makefile:389: all-recursive] Error 1
-make: *** [Makefile:431: all-recursive] Error 1
+order.cpp:(.text+0x369f): undefined reference to `dispatch_apply(unsigned long, void*, void ( block_pointer)(unsigned long))'
+order.cpp:(.text+0x3b4b): undefined reference to `dispatch_apply(unsigned long, void*, void ( block_pointer)(unsigned long))'
 --- install ---
-install rc=2
-clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-make[4]: *** [Makefile:557: ld] Error 1
-make[3]: *** [Makefile:681: install-recursive] Error 1
-make[2]: *** [Makefile:388: install-recursive] Error 1
-make[1]: *** [Makefile:389: install-recursive] Error 1
-make: *** [Makefile:431: install-recursive] Error 1
 --- 找 ld ---
-grep: invalid argument ‘($|-)’ for ‘--directories’
-Valid arguments are:
-  - ‘read’
-  - ‘recurse’
-  - ‘skip’
-Usage: grep [OPTION]... PATTERNS [FILE]...
-Try 'grep --help' for more information.
+grep: character class syntax is [[:space:]], not [:space:]
 NO_LD_IN_BIN
