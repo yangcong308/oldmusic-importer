@@ -9,7 +9,6 @@ echo "llvm-config = $LLVMCFG"
 STUB="$PWD/stub"
 mkdir -p "$STUB/include/dispatch"
 
-# --- libBlocksRuntime 替身（configure 只探 _Block_release）---
 if ! ldconfig -p 2>/dev/null | grep -qi 'libBlocksRuntime'; then
   echo "--- 自建 libBlocksRuntime 替身 ---"
   cat > "$STUB/blocks.c" <<'C'
@@ -23,7 +22,6 @@ else
   echo "系统已有 libBlocksRuntime"
 fi
 
-# --- libdispatch 替身（configure 探 dispatch_once；ld64 用它做并行，串行实现即可）---
 if ! ldconfig -p 2>/dev/null | grep -qi 'libdispatch'; then
   echo "--- 自建 libdispatch 替身 ---"
   cat > "$STUB/dispatch.c" <<'C'
@@ -48,37 +46,40 @@ void dispatch_release(void *o) { (void)o; }
 C
   clang -shared -fPIC -fblocks "$STUB/dispatch.c" -o "$STUB/libdispatch.so" \
     -L"$STUB" -lBlocksRuntime || { echo DISPATCHSTUB_FAIL; exit 1; }
-  cat > "$STUB/include/dispatch/dispatch.h" <<'H'
+fi
+
+# 头文件：不管系统有没有 libdispatch，头都用自己的，保证宏齐全
+cat > "$STUB/include/dispatch/dispatch.h" <<'H'
 #ifndef _STUB_DISPATCH_H
 #define _STUB_DISPATCH_H
 #include <stddef.h>
 typedef void (^dispatch_block_t)(void);
 typedef void (^dispatch_apply_t)(size_t);
+typedef void *dispatch_queue_t;
+typedef void *dispatch_group_t;
 void dispatch_once(long *pred, dispatch_block_t block);
 void dispatch_once_f(long *pred, void *ctx, void (*fn)(void *));
-void *dispatch_get_global_queue(long id, unsigned long flags);
-void *dispatch_get_main_queue(void);
-void dispatch_apply(size_t n, void *q, dispatch_apply_t b);
-void dispatch_async(void *q, dispatch_block_t b);
-void dispatch_sync(void *q, dispatch_block_t b);
-void *dispatch_group_create(void);
-void dispatch_group_async(void *g, void *q, dispatch_block_t b);
-void dispatch_group_enter(void *g);
-void dispatch_group_leave(void *g);
-long dispatch_group_wait(void *g, unsigned long long t);
+dispatch_queue_t dispatch_get_global_queue(long id, unsigned long flags);
+dispatch_queue_t dispatch_get_main_queue(void);
+void dispatch_apply(size_t n, dispatch_queue_t q, dispatch_apply_t b);
+void dispatch_async(dispatch_queue_t q, dispatch_block_t b);
+void dispatch_sync(dispatch_queue_t q, dispatch_block_t b);
+dispatch_group_t dispatch_group_create(void);
+void dispatch_group_async(dispatch_group_t g, dispatch_queue_t q, dispatch_block_t b);
+void dispatch_group_enter(dispatch_group_t g);
+void dispatch_group_leave(dispatch_group_t g);
+long dispatch_group_wait(dispatch_group_t g, unsigned long long t);
 void dispatch_retain(void *o);
 void dispatch_release(void *o);
+#define DISPATCH_APPLY_AUTO ((dispatch_queue_t)0)
+#define DISPATCH_TIME_NOW 0ull
 #define DISPATCH_TIME_FOREVER (~0ull)
 #define DISPATCH_QUEUE_PRIORITY_DEFAULT 0
 #endif
 H
-else
-  echo "系统已有 libdispatch"
-fi
 
 export LDFLAGS="-L$STUB ${LDFLAGS:-}"
 export CPPFLAGS="-I$STUB/include ${CPPFLAGS:-}"
-echo "stub 目录："; ls -l "$STUB" | head
 
 cd "$CT/cctools" || { echo NO_CCTOOLS_DIR; ls -la "$CT" 2>/dev/null; exit 1; }
 
@@ -88,15 +89,17 @@ echo "--- configure ---"
   --target=arm-apple-darwin \
   --with-llvm-config="$LLVMCFG" \
   --disable-dependency-tracking \
-  2>&1 | tail -30
+  2>&1 | tail -25
 
-echo "--- 检查 Makefile ---"
 [ -f Makefile ] || { echo CONFIGURE_FAILED; exit 1; }
 
 echo "--- make ---"
-make -j"$(nproc)" 2>&1 | tail -160
-echo "--- install ---"
-make install 2>&1 | tail -20
+make -j"$(nproc)" 2>&1 | grep -E "error|Error|warning: unused|ld64|install-binPROGRAMS" | tail -40
+make -j"$(nproc)" 2>&1 | tail -30
+echo "make rc=$?"
 
-echo "--- bin 目录 ---"
-ls -l "$CT/install/bin" 2>&1 | head -30
+echo "--- install ---"
+make install 2>&1 | tail -10
+
+echo "--- 找 ld ---"
+ls -l "$CT/install/bin" 2>&1 | grep -E "ld|ld64" || echo NO_LD_IN_BIN
