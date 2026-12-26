@@ -13,20 +13,20 @@ mkdir -p "$STUB/include/dispatch"
 
 if ! ldconfig -p 2>/dev/null | grep -qi 'libBlocksRuntime'; then
   echo "--- 自建 libBlocksRuntime 替身 ---"
-  cat > "$STUB/blocks.c" <<'C'
+  cat > "$STUB/blocks.cpp" <<'C'
 void *_Block_copy(const void *a) { return (void *)a; }
 void _Block_release(const void *a) { (void)a; }
 void *_NSConcreteStackBlock[32];
 void *_NSConcreteGlobalBlock[32];
 C
-  clang -shared -fPIC "$STUB/blocks.c" -o "$STUB/libBlocksRuntime.so" || { echo BLOCKSTUB_FAIL; exit 1; }
+  clang++ -x c++ -shared -fPIC -fblocks "$STUB/blocks.cpp" -o "$STUB/libBlocksRuntime.so" || { echo BLOCKSTUB_FAIL; exit 1; }
 else
   echo "系统已有 libBlocksRuntime"
 fi
 
 if ! ldconfig -p 2>/dev/null | grep -qi 'libdispatch'; then
-  echo "--- 自建 libdispatch 替身（串行）---"
-  cat > "$STUB/dispatch.c" <<'C'
+  echo "--- 自建 libdispatch 替身（串行，C++ 编译保证符号名匹配）---"
+  cat > "$STUB/dispatch.cpp" <<'C'
 #include <stddef.h>
 typedef void (^dispatch_block_t)(void);
 typedef void (^dispatch_apply_t)(size_t);
@@ -46,7 +46,7 @@ long dispatch_group_wait(void *g, unsigned long long t) { (void)g; (void)t; retu
 void dispatch_retain(void *o) { (void)o; }
 void dispatch_release(void *o) { (void)o; }
 C
-  clang -shared -fPIC -fblocks "$STUB/dispatch.c" -o "$STUB/libdispatch.so" \
+  clang++ -x c++ -shared -fPIC -fblocks "$STUB/dispatch.cpp" -o "$STUB/libdispatch.so" \
     -L"$STUB" -lBlocksRuntime || { echo DISPATCHSTUB_FAIL; exit 1; }
 fi
 
@@ -61,6 +61,9 @@ typedef void *dispatch_queue_t;
 typedef void *dispatch_queue_global_t;
 typedef void *dispatch_queue_attr_t;
 typedef void *dispatch_group_t;
+#ifdef __cplusplus
+extern "C" {
+#endif
 dispatch_queue_t dispatch_queue_create(const char *label, dispatch_queue_attr_t attr);
 void dispatch_once(dispatch_once_t *pred, dispatch_block_t block);
 void dispatch_once_f(dispatch_once_t *pred, void *ctx, void (*fn)(void *));
@@ -76,6 +79,9 @@ void dispatch_group_leave(dispatch_group_t g);
 long dispatch_group_wait(dispatch_group_t g, unsigned long long t);
 void dispatch_retain(void *o);
 void dispatch_release(void *o);
+#ifdef __cplusplus
+}
+#endif
 #define DISPATCH_QUEUE_SERIAL ((dispatch_queue_attr_t)0)
 #define DISPATCH_QUEUE_CONCURRENT ((dispatch_queue_attr_t)1)
 #define DISPATCH_APPLY_AUTO ((dispatch_queue_t)0)
@@ -102,12 +108,15 @@ echo "configure rc=$?"
 echo "--- make ---"
 make -j"$(nproc)" > "$ROOT/make.log" 2>&1
 echo "make rc=$?"
-echo "--- 链接错误摘要 ---"
-grep -E "undefined reference|ld returned|error:" "$ROOT/make.log" | sort -u | head -40
-tail -c 12000 "$ROOT/make.log" > "$ROOT/dist/make.log"
+grep -E "undefined reference|error:" "$ROOT/make.log" | sort -u | head -20
+tail -c 8000 "$ROOT/make.log" > "$ROOT/dist/make.log"
 
 echo "--- install ---"
 make install > "$ROOT/install.log" 2>&1
 
-echo "--- 找 ld ---"
-ls -l "$CT/install/bin" 2>/dev/null | grep -E "[:space:]arm-apple-darwin-ld$" || ls "$CT/install/bin" 2>/dev/null | grep -x "arm-apple-darwin-ld" || echo NO_LD_IN_BIN
+if [ -f "$CT/install/bin/arm-apple-darwin-ld" ]; then
+  echo "LD_OK=$CT/install/bin/arm-apple-darwin-ld"
+  "$CT/install/bin/arm-apple-darwin-ld" -v 2>&1 | head -3
+else
+  echo NO_LD_IN_BIN
+fi
