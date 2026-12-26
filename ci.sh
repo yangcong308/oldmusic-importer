@@ -1,12 +1,17 @@
 #!/bin/bash
 # Ubuntu：clang 交叉编目标文件 → cctools-port ld64 链接 armv7 Mach-O → 打 deb
-# trigger: cctools-port 路线 retry-2（平台版本 + syslibroot/-L）
+# trigger: cctools ld64 已建成，修运行时库路径
 
 set -uo pipefail
 mkdir -p dist
 LOG="$PWD/build_raw.log"
 : > "$LOG"
 echo "RUNNING $(date -u +%H:%M:%S)" > dist/status.txt
+
+# 我们自己编的 ld64 运行时依赖替身 libdispatch.so
+if [ -d "$PWD/stub" ]; then
+  export LD_LIBRARY_PATH="$PWD/stub:${LD_LIBRARY_PATH:-}"
+fi
 
 say() { echo "=== $*" >> "$LOG"; echo "$*" >&2; }
 exec_tail() { tail -c 24000 "$LOG" > dist/build.log 2>/dev/null || cp "$LOG" dist/build.log; }
@@ -19,13 +24,10 @@ done
 [ -n "$SDK" ] || { ls sdks >> "$LOG" 2>&1; fail no-sdk; }
 say "SDK = $SDK"
 
-LD=""
-for cand in ct/install/bin/arm-apple-darwin-ld ct/install/bin/ld ct/install/bin/arm-apple-darwin-ld64; do
-  [ -x "$cand" ] && { LD="$PWD/$cand"; break; }
-done
-[ -n "$LD" ] || LD="$(find "$PWD/ct" -type f -name 'arm-apple-darwin*-ld*' -perm -u+x 2>/dev/null | head -1)"
-[ -n "$LD" ] || { find "$PWD/ct/install" -maxdepth 3 >> "$LOG" 2>&1; fail no-ld64; }
-say "LD = $LD"; "$LD" -v >> "$LOG" 2>&1
+LD="$PWD/ct/install/bin/arm-apple-darwin-ld"
+[ -x "$LD" ] || { ls ct/install/bin >> "$LOG" 2>&1; fail no-ld64; }
+say "LD = $LD"
+"$LD" -v >> "$LOG" 2>&1 || say "ld -v 失败（下面继续试）"
 
 CLANG="$(command -v clang)"
 say "clang: $($CLANG --version | head -1)"
@@ -33,16 +35,10 @@ say "clang: $($CLANG --version | head -1)"
 OBJ="$PWD/main.o"; OUT="$PWD/oldmusicimport"
 rm -f "$OBJ" "$OUT"
 
-say "--- 编译目标文件（-target 隐含 arch，不再传 -arch 给 clang）---"
+say "--- 编译目标文件 ---"
 "$CLANG" -target armv7-apple-ios6.1.0 -isysroot "$SDK" \
   -fno-stack-protector -fno-objc-arc -O2 -Wall -include "$PWD/compat.h" \
   -c main_c.c -o "$OBJ" >> "$LOG" 2>&1
-if [ ! -f "$OBJ" ]; then
-  say "主程序编译失败，试 Foundation 版"
-  "$CLANG" -target armv7-apple-ios6.1.0 -isysroot "$SDK" \
-    -fno-stack-protector -fno-objc-arc -O2 -Wall -include "$PWD/compat.h" \
-    -c main.m -o "$OBJ" >> "$LOG" 2>&1
-fi
 [ -f "$OBJ" ] || fail compile-obj
 say "目标文件 OK: $(ls -l "$OBJ" | awk '{print $5}') 字节"
 
@@ -58,14 +54,14 @@ check() {
 SYSROOT="-syslibroot $SDK -L$SDK/usr/lib -L$SDK/usr/lib/system"
 
 OK=0
-say "--- A：-platform_version ios 6.1 6.1 + dynamic_lookup + syslibroot/-L ---"
+say "--- A：-platform_version ios 6.1 6.1 ---"
 # shellcheck disable=SC2086
 "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup $SYSROOT \
   -o "$OUT" "$OBJ" >> "$LOG" 2>&1
 check "A" && OK=1
 
 if [ "$OK" = 0 ]; then
-  say "--- B：-ios_version_min 6.1 + dynamic_lookup + syslibroot/-L ---"
+  say "--- B：-ios_version_min 6.1 ---"
   rm -f "$OUT"
   # shellcheck disable=SC2086
   "$LD" -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup $SYSROOT \
@@ -74,7 +70,7 @@ if [ "$OK" = 0 ]; then
 fi
 
 if [ "$OK" = 0 ]; then
-  say "--- C：+ 显式 -l 库 ---"
+  say "--- C：+ 显式 -lsqlite3 -lobjc ---"
   rm -f "$OUT"
   # shellcheck disable=SC2086
   "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup $SYSROOT \
@@ -83,11 +79,9 @@ if [ "$OK" = 0 ]; then
 fi
 
 if [ "$OK" = 0 ]; then
-  say "--- D：手写存根 ---"
+  say "--- D：不传 syslibroot ---"
   rm -f "$OUT"
-  # shellcheck disable=SC2086
-  "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup $SYSROOT \
-    stubs/libSystem.B.dylib.tbd stubs/libobjc.A.dylib.tbd stubs/libsqlite3.dylib.tbd \
+  "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup \
     -o "$OUT" "$OBJ" >> "$LOG" 2>&1
   check "D" && OK=1
 fi
@@ -119,7 +113,6 @@ say "deb 大小 = $SIZE 字节"
   echo "deb_bytes=$SIZE"
   echo "sha256=$(cat dist/oldmusicimport.deb.sha256)"
   echo "sdk=$(basename "$SDK")"
-  echo "ld=$LD"
   echo "finished=$(date -u +%H:%M:%S)"
 } > dist/status.txt
 
