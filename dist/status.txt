@@ -1,1 +1,1 @@
-FAIL: no-ld64
+FAIL: link
