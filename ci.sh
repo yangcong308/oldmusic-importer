@@ -1,6 +1,6 @@
 #!/bin/bash
 # Ubuntu：clang 交叉编目标文件 → cctools-port ld64 链接 armv7 Mach-O → 打 deb
-# trigger: 带 crt1.o 链接，让 ld64 写入入口点（LC_UNIXTHREAD/LC_MAIN）
+# 关键经验：必须把手工 libSystem.dylib “当作输入文件”传进去，ld64 才认为链接了 libSystem
 
 set -uo pipefail
 mkdir -p dist
@@ -43,9 +43,8 @@ say "目标文件 OK: $(ls -l "$OBJ" | awk '{print $5}') 字节"
 say "--- 造 libSystem Mach-O 存根 ---"
 python3 stubs/mkdylib.py "$PWD/stubs/libSystem.armv7.dylib" >> "$LOG" 2>&1 || fail mkdylib
 SYSLIB="$PWD/stubs/libSystem.armv7.dylib"
-
 CRT="$SDK/usr/lib/crt1.o"
-say "CRT = $CRT"; ls -l "$CRT" >> "$LOG" 2>&1
+say "CRT 存在: $( [ -f "$CRT" ] && echo yes || echo no )"
 
 check() {
   if [ -f "$OUT" ] && python3 machoinfo.py "$OUT" >> "$LOG" 2>&1; then
@@ -57,39 +56,43 @@ check() {
 }
 
 SYSROOT="-syslibroot $SDK -L$SDK/usr/lib -L$SDK/usr/lib/system"
-DYLIBFILE="-dylib_file /usr/lib/libSystem.B.dylib:$SYSLIB"
 
 OK=0
-say "--- A：crt1.o + libSystem 存根 ---"
+say "--- A：crt1.o + 存根作输入 + syslibroot ---"
 # shellcheck disable=SC2086
-"$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup $SYSROOT $DYLIBFILE \
-  -o "$OUT" "$CRT" "$OBJ" >> "$LOG" 2>&1
+"$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup $SYSROOT \
+  -o "$OUT" "$CRT" "$OBJ" "$SYSLIB" >> "$LOG" 2>&1
 check "A" && OK=1
 
 if [ "$OK" = 0 ]; then
-  say "--- B：crt1.o + 不传 syslibroot ---"
+  say "--- B：存根作输入 + -e _main（无 crt）---"
   rm -f "$OUT"
-  "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup $DYLIBFILE \
-    -o "$OUT" "$CRT" "$OBJ" >> "$LOG" 2>&1
+  # shellcheck disable=SC2086
+  "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup $SYSROOT \
+    -e _main -o "$OUT" "$OBJ" "$SYSLIB" >> "$LOG" 2>&1
   check "B" && OK=1
 fi
 
 if [ "$OK" = 0 ]; then
-  say "--- C：不传 crt1.o，显式 -e _main ---"
+  say "--- C：crt1.o + 存根，不传 syslibroot ---"
   rm -f "$OUT"
-  # shellcheck disable=SC2086
-  "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup $SYSROOT $DYLIBFILE \
-    -e _main -o "$OUT" "$OBJ" >> "$LOG" 2>&1
+  "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup \
+    -o "$OUT" "$CRT" "$OBJ" "$SYSLIB" >> "$LOG" 2>&1
   check "C" && OK=1
 fi
 
 if [ "$OK" = 0 ]; then
-  say "--- D：crt1.o + ios_version_min ---"
+  say "--- D：crt1.o + 存根 + ios_version_min ---"
   rm -f "$OUT"
   # shellcheck disable=SC2086
-  "$LD" -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup $SYSROOT $DYLIBFILE \
-    -o "$OUT" "$CRT" "$OBJ" >> "$LOG" 2>&1
+  "$LD" -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup $SYSROOT \
+    -o "$OUT" "$CRT" "$OBJ" "$SYSLIB" >> "$LOG" 2>&1
   check "D" && OK=1
+fi
+
+if [ "$OK" = 0 ] && [ -x "$PWD/ct/install/bin/arm-apple-darwin-otool" ]; then
+  say "--- 诊断：crt1.o 头与符号 ---"
+  "$PWD/ct/install/bin/arm-apple-darwin-otool" -h "$CRT" >> "$LOG" 2>&1
 fi
 
 [ "$OK" = 1 ] || fail link
