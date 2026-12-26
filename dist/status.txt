@@ -1,1 +1,1 @@
-FAIL: no-sdk
+FAIL: compile

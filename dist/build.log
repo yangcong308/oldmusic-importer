@@ -1,0 +1,79 @@
+=== SDK = /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
+=== clang = /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+=== 尝试 #1: -arch armv7 -miphoneos-version-min=6.1
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libsqlite3.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libSystem.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/System/Library/Frameworks//Foundation.framework/Foundation.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/System/Library/Frameworks//CoreFoundation.framework/CoreFoundation.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libextension.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libobjc.A.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcache.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcommonCrypto.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcompiler_rt.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcopyfile.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcorecrypto.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libdispatch.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libdyld.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libkeymgr.tbd) built for iOS Simulator
+ld: file not found: /usr/lib/system/liblaunch.dylib for architecture armv7
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+=== 尝试 #1 失败
+=== 尝试 #2: -arch armv7 -mios-version-min=6.1.0
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libsqlite3.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libSystem.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/System/Library/Frameworks//Foundation.framework/Foundation.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/System/Library/Frameworks//CoreFoundation.framework/CoreFoundation.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libextension.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libobjc.A.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcache.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcommonCrypto.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcompiler_rt.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcopyfile.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcorecrypto.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libdispatch.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libdyld.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libkeymgr.tbd) built for iOS Simulator
+ld: file not found: /usr/lib/system/liblaunch.dylib for architecture armv7
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+=== 尝试 #2 失败
+=== 尝试 #3: -target armv7-apple-ios6.1.0
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libSystem.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libsqlite3.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/System/Library/Frameworks//Foundation.framework/Foundation.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/System/Library/Frameworks//CoreFoundation.framework/CoreFoundation.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libextension.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libobjc.A.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcache.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcommonCrypto.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcompiler_rt.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcopyfile.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcorecrypto.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libdispatch.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libdyld.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libkeymgr.tbd) built for iOS Simulator
+ld: file not found: /usr/lib/system/liblaunch.dylib for architecture armv7
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+=== 尝试 #3 失败
+=== 尝试 #4: -arch armv7 -miphoneos-version-min=7.0
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libsqlite3.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libSystem.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/System/Library/Frameworks//Foundation.framework/Foundation.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/System/Library/Frameworks//CoreFoundation.framework/CoreFoundation.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libextension.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libobjc.A.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcache.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcommonCrypto.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcompiler_rt.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcopyfile.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libcorecrypto.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libdispatch.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libdyld.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libkeymgr.tbd) built for iOS Simulator
+ld: file not found: /usr/lib/system/liblaunch.dylib for architecture armv7
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+=== 尝试 #4 失败
+=== 全部编译尝试失败
