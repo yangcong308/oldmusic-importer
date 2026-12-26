@@ -1,6 +1,6 @@
 #!/bin/bash
-# GitHub Actions (ubuntu runner)：用 clang + ld64.lld 交叉编 armv7 / iOS 6.1 的 oldmusicimport
-# 链接只依赖 stubs/ 里手写的 3 个符号存根，不碰苹果 SDK 的 .tbd
+# ubuntu runner：clang 交叉编 armv7 / iOS 6.1。
+# 链接器依次试 ld64.lld（lld-14，已移除 32 位）、ld64.lld-13（仍支持 armv7）。
 
 set -uo pipefail
 mkdir -p dist
@@ -12,7 +12,6 @@ say() { echo "=== $*" >> "$LOG"; echo "$*" >&2; }
 exec_tail() { tail -c 24000 "$LOG" > dist/build.log 2>/dev/null || cp "$LOG" dist/build.log; }
 fail() { say "失败：$1"; echo "FAIL: $1" > dist/status.txt; exec_tail; exit 1; }
 
-# ---------- 1. 找 SDK（只用它的头文件） ----------
 SDK=""
 for cand in iPhoneOS6.1.sdk iPhoneOS7.1.sdk iPhoneOS8.4.sdk iPhoneOS9.3.sdk iPhoneOS10.3.sdk; do
   if [ -d "sdks/$cand" ]; then SDK="$PWD/sdks/$cand"; break; fi
@@ -20,59 +19,47 @@ done
 [ -n "$SDK" ] || { ls sdks >> "$LOG" 2>&1; fail no-sdk; }
 say "SDK(headers) = $SDK"
 
-# ---------- 2. 工具链 ----------
 CLANG="$(command -v clang || true)"
 [ -n "$CLANG" ] || fail no-clang
-say "clang: $CLANG"
-"$CLANG" --version >> "$LOG" 2>&1
+say "clang: $($CLANG --version | head -1)"
 
-LD64="$(command -v ld64.lld || true)"
-if [ -z "$LD64" ]; then
-  say "缺 ld64.lld，尝试安装"
-  (sudo apt-get install -y lld >> "$LOG" 2>&1) || say "apt 安装 lld 失败"
-  LD64="$(command -v ld64.lld || true)"
+# 准备备选链接器
+if ! command -v ld64.lld-13 >/dev/null 2>&1; then
+  say "安装 lld-13"
+  (sudo apt-get install -y lld-13 >> "$LOG" 2>&1) || say "lld-13 安装失败"
 fi
-if [ -n "$LD64" ]; then say "ld64.lld: $LD64"; else say "ld64.lld: 不可用"; fi
+for L in /usr/bin/ld64.lld-13 /usr/bin/ld64.lld-12 /usr/bin/ld64.lld /usr/bin/ld64.lld-11; do
+  [ -x "$L" ] && say "可用链接器: $L"
+done
 
-# ---------- 3. 编译 ----------
 STUBS="$PWD/stubs/libSystem.B.dylib.tbd $PWD/stubs/libobjc.A.dylib.tbd $PWD/stubs/libsqlite3.dylib.tbd"
 COMMON="-isysroot $SDK -fno-stack-protector -O2 -Wall -include $PWD/compat.h main_c.c"
 OUT="$PWD/oldmusicimport"
 
-try() {   # $1=标签  $2..=参数
-  local tag="$1"; shift
-  say "[$tag] $*"
+attempt() {  # $1=标签 $2=链接器 $3=额外参数
+  local tag="$1" ld="$2" extra="$3"
+  say "[$tag] ld=$ld extra=$extra"
   rm -f "$OUT"
-  if "$@" >> "$LOG" 2>&1 && [ -f "$OUT" ]; then
-    if python3 machoinfo.py "$OUT" >> "$LOG" 2>&1; then
-      say "[$tag] 成功：32-bit ARM Mach-O / iOS"
+  # shellcheck disable=SC2086
+  if "$CLANG" -target armv7-apple-ios6.1.0 -fuse-ld="$ld" $extra $COMMON $STUBS -o "$OUT" >> "$LOG" 2>&1 \
+     || "$CLANG" -target armv7-apple-ios6.1.0 -fuse-ld="$ld" $extra $COMMON -lsqlite3 -lobjc -o "$OUT" >> "$LOG" 2>&1; then
+    if [ -f "$OUT" ] && python3 machoinfo.py "$OUT" >> "$LOG" 2>&1; then
+      say "[$tag] 成功"
       return 0
     fi
-    say "[$tag] 产物不合格"
-  else
-    say "[$tag] 失败"
   fi
+  say "[$tag] 失败"
   return 1
 }
 
 OK=0
-if [ -n "$LD64" ]; then
-  # shellcheck disable=SC2086
-  try "lld+stubs+target" "$CLANG" -target armv7-apple-ios6.1.0 -fuse-ld=lld $COMMON $STUBS -o "$OUT" && OK=1
-  if [ "$OK" = 0 ]; then
-    try "lld+stubs+minflag" "$CLANG" -arch armv7 -miphoneos-version-min=6.1 -fuse-ld=lld $COMMON $STUBS -o "$OUT" && OK=1
-  fi
-  if [ "$OK" = 0 ]; then
-    try "lld+stubs+nostart" "$CLANG" -target armv7-apple-ios6.1.0 -fuse-ld=lld -nostartfiles -Wl,-e,_main $COMMON $STUBS -o "$OUT" && OK=1
-  fi
-  if [ "$OK" = 0 ]; then
-    try "lld+SDKlibs" "$CLANG" -target armv7-apple-ios6.1.0 -fuse-ld=lld $COMMON -lsqlite3 -lobjc -o "$OUT" && OK=1
-  fi
-fi
+for L in /usr/bin/ld64.lld-13 /usr/bin/ld64.lld-12 /usr/bin/ld64.lld-11 /usr/bin/ld64.lld; do
+  [ -x "$L" ] || continue
+  if attempt "stubs" "$L" ""; then OK=1; break; fi
+done
 
 [ "$OK" = 1 ] || fail compile
 
-# ---------- 4. 证据 + 打包 ----------
 say "产物信息："
 python3 machoinfo.py "$OUT" >> "$LOG" 2>&1
 python3 machoinfo.py "$OUT" > dist/binary-info.txt 2>&1
