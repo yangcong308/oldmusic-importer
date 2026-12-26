@@ -1,6 +1,5 @@
-llvm-config = /usr/bin/llvm-config-20
+llvm-config = /usr/bin/llvm-config
 --- configure ---
-checking if libtool supports shared libraries... yes
 checking whether to build shared libraries... yes
 checking whether to build static libraries... no
 checking whether the compiler supports GNU C... (cached) yes
@@ -28,7 +27,8 @@ checking for dlopen in -ldl... yes
 checking for pthread_create in -lpthread... yes
 checking for execinfo.h... yes
 checking for backtrace in -lexecinfo... no
-checking for uuid_generate_random in -luuid... no
+checking for uuid_generate_random in -luuid... yes
+checking for uuid/uuid.h... yes
 checking for strmode... no
 checking for utimens... no
 checking for utimensat... yes
