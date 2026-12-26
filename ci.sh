@@ -1,7 +1,6 @@
 #!/bin/bash
-# GitHub Actions：编 armv7 / 部署目标 iOS 6.1 的 oldmusicimport，并打成 deb
-# 已验证能链接成功的组合：clang + SDK 9.3 的 .tbd + compat.h（替掉被丢弃的 strcmp）
-# trigger: 2026-12-26 retry-2
+# Ubuntu：clang 交叉编目标文件 → cctools-port ld64 链接 armv7 Mach-O → 打 deb
+# trigger: cctools-port 路线 retry-1
 
 set -uo pipefail
 mkdir -p dist
@@ -15,75 +14,79 @@ fail() { say "失败：$1"; echo "FAIL: $1" > dist/status.txt; exec_tail; exit 1
 
 SDK=""
 for cand in iPhoneOS6.1.sdk iPhoneOS7.1.sdk iPhoneOS8.4.sdk iPhoneOS9.3.sdk iPhoneOS10.3.sdk; do
-  if [ -d "sdks/$cand" ]; then SDK="$PWD/sdks/$cand"; break; fi
+  [ -d "sdks/$cand" ] && { SDK="$PWD/sdks/$cand"; break; }
 done
 [ -n "$SDK" ] || { ls sdks >> "$LOG" 2>&1; fail no-sdk; }
 say "SDK = $SDK"
 
-LAUNCH="$SDK/usr/lib/system/liblaunch.dylib"
-if [ ! -e "$LAUNCH" ]; then
-  mkdir -p "$SDK/usr/lib/system" 2>/dev/null
-  cat > "$LAUNCH" <<'TBD'
---- !tapi-tbd-v2
-archs:           [ armv7 ]
-uuids:           [ 'armv7: 00000000-0000-0000-0000-000000000000' ]
-platform:        ios
-install-name:    '/usr/lib/system/liblaunch.dylib'
-current-version: 1
-compatibility-version: 1
-exports:
-  - archs:           [ armv7 ]
-    symbols:         [ ]
-...
-TBD
-  say "已补 liblaunch 空存根"
+LD=""
+for cand in ct/install/bin/arm-apple-darwin-ld ct/install/bin/ld ct/install/bin/arm-apple-darwin-ld64; do
+  [ -x "$cand" ] && { LD="$PWD/$cand"; break; }
+done
+if [ -z "$LD" ]; then
+  LD="$(find "$PWD/ct" -type f -name 'arm-apple-darwin*-ld*' -perm -u+x 2>/dev/null | head -1)"
 fi
+[ -n "$LD" ] || { find "$PWD/ct/install" -maxdepth 3 >> "$LOG" 2>&1; ls ct/install/bin >> "$LOG" 2>&1; fail no-ld64; }
+say "LD = $LD"; "$LD" -v >> "$LOG" 2>&1
 
-CLANG="$(command -v clang || xcrun --find clang)"
+CLANG="$(command -v clang)"
 say "clang: $($CLANG --version | head -1)"
 
-OUT="$PWD/oldmusicimport"
-COMMON="-isysroot $SDK -fno-stack-protector -O2 -include $PWD/compat.h"
+OBJ="$PWD/main.o"; OUT="$PWD/oldmusicimport"
+rm -f "$OBJ" "$OUT"
+
+say "--- 编译目标文件 ---"
+"$CLANG" -target armv7-apple-ios6.1.0 -isysroot "$SDK" \
+  -fno-stack-protector -fno-objc-arc -O2 -Wall -include "$PWD/compat.h" \
+  -c main_c.c -o "$OBJ" >> "$LOG" 2>&1
+if [ ! -f "$OBJ" ]; then
+  say "主程序编译失败，试 Foundation 版"
+  "$CLANG" -target armv7-apple-ios6.1.0 -isysroot "$SDK" \
+    -fno-stack-protector -fno-objc-arc -O2 -Wall -include "$PWD/compat.h" \
+    -c main.m -o "$OBJ" >> "$LOG" 2>&1
+fi
+[ -f "$OBJ" ] || fail compile-obj
+say "目标文件 OK: $(ls -l "$OBJ" | awk '{print $5}') 字节"
 
 check() {
   if [ -f "$OUT" ] && python3 machoinfo.py "$OUT" >> "$LOG" 2>&1; then
-    say "[$1] 成功：32-bit ARM Mach-O / iOS"
+    say "[$1] 链接成功：32-bit ARM Mach-O / iOS"
     return 0
   fi
-  say "[$1] 未产出合格二进制"
+  say "[$1] 链接未产出合格二进制"
   return 1
 }
 
 OK=0
-say "--- A：纯 C + SDK 库 ---"
-rm -f "$OUT"
-"$CLANG" -arch armv7 -miphoneos-version-min=6.1 $COMMON main_c.c -lsqlite3 -lobjc -o "$OUT" 2>&1 | grep -v "built for iOS Simulator" >> "$LOG"
+say "--- 链接 A：-ios_version_min + dynamic_lookup ---"
+"$LD" -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup -o "$OUT" "$OBJ" >> "$LOG" 2>&1
 check "A" && OK=1
 
 if [ "$OK" = 0 ]; then
-  say "--- B：纯 C + target triple ---"
+  say "--- 链接 B：-platform_version ---"
   rm -f "$OUT"
-  "$CLANG" -target armv7-apple-ios6.1.0 $COMMON main_c.c -lsqlite3 -lobjc -o "$OUT" 2>&1 | grep -v "built for iOS Simulator" >> "$LOG"
+  "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup -o "$OUT" "$OBJ" >> "$LOG" 2>&1
   check "B" && OK=1
 fi
 
 if [ "$OK" = 0 ]; then
-  say "--- C：纯 C + 手写存根 ---"
+  say "--- 链接 C：带 SDK 库（需 tapi）---"
   rm -f "$OUT"
-  "$CLANG" -arch armv7 -miphoneos-version-min=6.1 $COMMON main_c.c \
-    stubs/libSystem.B.dylib.tbd stubs/libobjc.A.dylib.tbd stubs/libsqlite3.dylib.tbd \
-    -o "$OUT" >> "$LOG" 2>&1
+  "$LD" -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup \
+    -L"$SDK/usr/lib" -lsqlite3 -lobjc -o "$OUT" "$OBJ" >> "$LOG" 2>&1
   check "C" && OK=1
 fi
 
 if [ "$OK" = 0 ]; then
-  say "--- D：Foundation 版 ---"
+  say "--- 链接 D：手写存根 + 显式 undefined ---"
   rm -f "$OUT"
-  "$CLANG" -arch armv7 -miphoneos-version-min=6.1 $COMMON -fno-objc-arc main.m -framework Foundation -lsqlite3 -o "$OUT" 2>&1 | grep -v "built for iOS Simulator" >> "$LOG"
+  "$LD" -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup \
+    stubs/libSystem.B.dylib.tbd stubs/libobjc.A.dylib.tbd stubs/libsqlite3.dylib.tbd \
+    -o "$OUT" "$OBJ" >> "$LOG" 2>&1
   check "D" && OK=1
 fi
 
-[ "$OK" = 1 ] || fail compile
+[ "$OK" = 1 ] || fail link
 
 say "产物信息："
 python3 machoinfo.py "$OUT" >> "$LOG" 2>&1
@@ -110,6 +113,7 @@ say "deb 大小 = $SIZE 字节"
   echo "deb_bytes=$SIZE"
   echo "sha256=$(cat dist/oldmusicimport.deb.sha256)"
   echo "sdk=$(basename "$SDK")"
+  echo "ld=$LD"
   echo "finished=$(date -u +%H:%M:%S)"
 } > dist/status.txt
 

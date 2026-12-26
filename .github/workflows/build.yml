@@ -12,30 +12,47 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-14
-    timeout-minutes: 40
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
         continue-on-error: true
 
-      - name: 取 iOS SDK
+      - name: 装依赖
         continue-on-error: true
         run: |
           mkdir -p dist
-          (git clone --depth 1 https://github.com/theos/sdks.git sdks > dist/clone.log 2>&1 && echo CLONE_OK >> dist/clone.log) || echo CLONE_FAIL >> dist/clone.log
+          (sudo apt-get update -qq && sudo apt-get install -y -qq \
+             clang llvm zlib1g-dev libssl-dev libdispatch-dev make cmake python3 git curl \
+             > dist/apt.log 2>&1 && echo APT_OK >> dist/apt.log) || echo APT_FAIL >> dist/apt.log
+          { command -v clang; clang --version | head -1; ls /usr/bin/llvm-config* 2>/dev/null; } >> dist/apt.log 2>&1
 
-      - name: 编译并打包
+      - name: 取 SDK 与 cctools-port
         continue-on-error: true
         run: |
           mkdir -p dist
-          bash -x ci.sh 2> dist/trace.txt || echo "CI_EXIT=$?" >> dist/trace.txt
+          (git clone --depth 1 https://github.com/theos/sdks.git sdks > dist/clone.log 2>&1 && echo CLONE_SDK_OK >> dist/clone.log) || echo CLONE_SDK_FAIL >> dist/clone.log
+          (git clone --depth 1 https://github.com/tpoechtrager/cctools-port.git ct > dist/clone.log 2>&1 && echo CLONE_CT_OK >> dist/clone.log) || echo CLONE_CT_FAIL >> dist/clone.log
+
+      - name: 编 cctools-port 的 ld64
+        continue-on-error: true
+        run: |
+          mkdir -p dist
+          bash toolchain_linux.sh > dist/cctools.log 2>&1 || echo "CT_EXIT=$?" >> dist/cctools.log
+          tail -c 20000 dist/cctools.log > dist/cctools.tail.log; mv dist/cctools.tail.log dist/cctools.log
+
+      - name: 编译 + 链接 + 打包
+        continue-on-error: true
+        run: |
+          mkdir -p dist
+          bash -x ci.sh > dist/trace.txt 2>&1 || echo "CI_EXIT=$?" >> dist/trace.txt
 
       - name: 提交构建结果到 dist/
         if: always()
         run: |
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
-          rm -rf sdks
+          rm -rf sdks ct
           git add -A dist
           git diff --cached --quiet || git commit -m "ci: build result [skip ci]"
           (git pull --rebase --autostash && git push) || echo "PUSH_FAILED"
