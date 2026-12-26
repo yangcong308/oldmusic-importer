@@ -1,3 +1,33 @@
+name: build-deb
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "dist/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        continue-on-error: true
+
+      - name: 装依赖
+        continue-on-error: true
+        run: |
+          mkdir -p dist
+          (sudo apt-get update -qq > dist/apt.log 2>&1 && sudo apt-get install -y -qq \
+             clang llvm llvm-20 zlib1g-dev libssl-dev libxml2-dev uuid-dev \
+             make cmake autoconf automake libtool python3 git curl \
+             >> dist/apt.log 2>&1 && echo APT_OK >> dist/apt.log) || echo APT_FAIL >> dist/apt.log
+          { command -v clang; clang --version | head -1; ls /usr/bin/llvm-config* 2>/dev/null; } >> dist/apt.log 2>&1
+
       - name: 取 SDK 与 cctools-port
         continue-on-error: true
         run: |
@@ -7,5 +37,31 @@
               https://github.com/theos/sdks.git sdks 2>> dist/clone.log && \
             cd sdks && git sparse-checkout set iPhoneOS9.3.sdk && git checkout >> ../dist/clone.log 2>&1 && \
             cd .. && echo CLONE_SDK_OK >> dist/clone.log) || echo CLONE_SDK_FAIL >> dist/clone.log
-          [ -d sdks/iPhoneOS9.3.sdk ] || { rm -rf sdks; (git clone --depth 1 https://github.com/theos/sdks.git sdks >> dist/clone.log 2>&1 && echo CLONE_SDK_FULL_OK >> dist/clone.log) || echo CLONE_SDK_FULL_FAIL >> dist/clone.log; }
+          if [ ! -d sdks/iPhoneOS9.3.sdk ]; then
+            rm -rf sdks
+            (git clone --depth 1 https://github.com/theos/sdks.git sdks >> dist/clone.log 2>&1 && echo CLONE_SDK_FULL_OK >> dist/clone.log) || echo CLONE_SDK_FULL_FAIL >> dist/clone.log
+          fi
           (git clone --depth 1 https://github.com/tpoechtrager/cctools-port.git ct >> dist/clone.log 2>&1 && echo CLONE_CT_OK >> dist/clone.log) || echo CLONE_CT_FAIL >> dist/clone.log
+
+      - name: 编 cctools-port 的 ld64
+        continue-on-error: true
+        run: |
+          mkdir -p dist
+          bash toolchain_linux.sh > dist/cctools.log 2>&1 || echo "CT_EXIT=$?" >> dist/cctools.log
+          tail -c 20000 dist/cctools.log > dist/cctools.tail.log; mv dist/cctools.tail.log dist/cctools.log
+
+      - name: 编译 + 链接 + 打包
+        continue-on-error: true
+        run: |
+          mkdir -p dist
+          bash -x ci.sh > dist/trace.txt 2>&1 || echo "CI_EXIT=$?" >> dist/trace.txt
+
+      - name: 提交构建结果到 dist/
+        if: always()
+        run: |
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          rm -rf sdks ct
+          git add -A dist
+          git diff --cached --quiet || git commit -m "ci: build result [skip ci]"
+          (git pull --rebase --autostash && git push) || echo "PUSH_FAILED"
