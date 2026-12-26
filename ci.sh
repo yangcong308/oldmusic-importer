@@ -55,7 +55,8 @@ try_build() {   # $1=标签 $2=clang $3=源码 $4=链接参数
   for flags in "-arch armv7 -miphoneos-version-min=6.1" "-arch armv7 -mios-version-min=6.1.0" "-target armv7-apple-ios6.1.0"; do
     say "[$tag] $flags"
     rm -f oldmusicimport
-    if "$cc" $flags -isysroot "$SDK" -fno-objc-arc -O2 -Wall "$src" $libs -o oldmusicimport >> "$LOG" 2>&1; then
+    if "$cc" $flags -isysroot "$SDK" -fno-objc-arc -O2 -Wall -include "$PWD/compat.h" \
+         "$src" $libs -o oldmusicimport >> "$LOG" 2>&1; then
       if file oldmusicimport | grep -q armv7; then say "[$tag] 成功"; return 0; fi
       say "[$tag] 产物不是 armv7"
     else
