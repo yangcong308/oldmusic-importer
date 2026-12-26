@@ -1,12 +1,14 @@
 #!/bin/bash
 # 在 Ubuntu 上从源码编 cctools-port 的 ld64（保留 armv7 Mach-O 支持）
 set -uo pipefail
-CT="$PWD/ct"
+ROOT="$PWD"
+CT="$ROOT/ct"
+mkdir -p "$ROOT/dist"
 LLVMCFG="$(command -v llvm-config || ls /usr/bin/llvm-config-* 2>/dev/null | head -1)"
 echo "llvm-config = $LLVMCFG"
 [ -n "$LLVMCFG" ] || { echo NO_LLVM_CONFIG; exit 1; }
 
-STUB="$PWD/stub"
+STUB="$ROOT/stub"
 mkdir -p "$STUB/include/dispatch"
 
 if ! ldconfig -p 2>/dev/null | grep -qi 'libBlocksRuntime'; then
@@ -93,18 +95,19 @@ cd "$CT/cctools" || { echo NO_CCTOOLS_DIR; exit 1; }
 
 echo "--- configure ---"
 ./configure --prefix="$CT/install" --target=arm-apple-darwin \
-  --with-llvm-config="$LLVMCFG" --disable-dependency-tracking 2>&1 | tail -12
-[ -f Makefile ] || { echo CONFIGURE_FAILED; exit 1; }
+  --with-llvm-config="$LLVMCFG" > "$ROOT/configure.log" 2>&1
+echo "configure rc=$?"
+[ -f Makefile ] || { echo CONFIGURE_FAILED; tail -20 "$ROOT/configure.log"; exit 1; }
 
 echo "--- make ---"
-make -j"$(nproc)" > "$PWD/../make.log" 2>&1
+make -j"$(nproc)" > "$ROOT/make.log" 2>&1
 echo "make rc=$?"
-grep -E "error:|Error [0-9]" "$PWD/../make.log" | head -25
+echo "--- 链接错误摘要 ---"
+grep -E "undefined reference|ld returned|error:" "$ROOT/make.log" | sort -u | head -40
+tail -c 12000 "$ROOT/make.log" > "$ROOT/dist/make.log"
 
 echo "--- install ---"
-make install > "$PWD/../install.log" 2>&1
-echo "install rc=$?"
-grep -E "error:|Error [0-9]" "$PWD/../install.log" | head -10
+make install > "$ROOT/install.log" 2>&1
 
 echo "--- 找 ld ---"
-ls -l "$CT/install/bin" 2>/dev/null | grep -E "-ld($|-)" || echo NO_LD_IN_BIN
+ls -l "$CT/install/bin" 2>/dev/null | grep -E "[:space:]arm-apple-darwin-ld$" || ls "$CT/install/bin" 2>/dev/null | grep -x "arm-apple-darwin-ld" || echo NO_LD_IN_BIN
