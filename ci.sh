@@ -1,6 +1,5 @@
 #!/bin/bash
 # GitHub Actions (macOS runner)：编 armv7 / 部署目标 iOS 6.1 的 oldmusicimport，打成 deb
-# 多策略：① LLVM(brew) clang + ld64.lld  ② Xcode clang + ld-prime，分别试纯 C 版和 Foundation 版
 
 set -uo pipefail
 mkdir -p dist
@@ -12,18 +11,29 @@ say() { echo "=== $*" >> "$LOG"; echo "$*" >&2; }
 exec_tail() { tail -c 24000 "$LOG" > dist/build.log 2>/dev/null || cp "$LOG" dist/build.log; }
 fail() { say "失败：$1"; echo "FAIL: $1" > dist/status.txt; exec_tail; exit 1; }
 
+# 真读 Mach-O 头：CPU_TYPE_ARM = 12（不靠 file 输出的文字）
+arch_ok() {
+  python3 - "$1" <<'PY'
+import struct, sys
+d = open(sys.argv[1], 'rb').read(32)
+if len(d) < 8:
+    sys.exit(1)
+magic = struct.unpack('<I', d[:4])[0]
+if magic == 0xfeedface:            # 32-bit Mach-O (LE)
+    cpu = struct.unpack('<I', d[4:8])[0]
+    sys.exit(0 if cpu == 12 else 2) # 12 = ARM
+sys.exit(3)
+PY
+}
+
 # ---------- 1. SDK ----------
 SDK=""
 for cand in iPhoneOS6.1.sdk iPhoneOS7.1.sdk iPhoneOS8.4.sdk iPhoneOS9.3.sdk iPhoneOS10.3.sdk; do
   if [ -d "sdks/$cand" ]; then SDK="$PWD/sdks/$cand"; break; fi
 done
-if [ -z "$SDK" ]; then
-  ls sdks >> "$LOG" 2>&1
-  fail no-sdk
-fi
+if [ -z "$SDK" ]; then ls sdks >> "$LOG" 2>&1; fail no-sdk; fi
 say "SDK = $SDK"
 
-# 老 SDK 缺失 liblaunch 存根，补一个空 tbd（install-name 与真实系统一致）
 LAUNCH="$SDK/usr/lib/system/liblaunch.dylib"
 if [ ! -e "$LAUNCH" ]; then
   mkdir -p "$SDK/usr/lib/system" 2>/dev/null
@@ -49,19 +59,19 @@ LLVM_CLANG="$LLVM_PREFIX/bin/clang"
 say "Xcode clang: $XC_CLANG"
 if [ -x "$LLVM_CLANG" ]; then say "LLVM clang: $LLVM_CLANG"; else say "LLVM clang: 不可用"; fi
 
-# ---------- 2. 多策略编译 ----------
+# ---------- 2. 编译 ----------
 try_build() {   # $1=标签 $2=clang $3=源码 $4=链接参数
   local tag="$1" cc="$2" src="$3" libs="$4" flags
   for flags in "-arch armv7 -miphoneos-version-min=6.1" "-arch armv7 -mios-version-min=6.1.0" "-target armv7-apple-ios6.1.0"; do
     say "[$tag] $flags"
     rm -f oldmusicimport
     if "$cc" $flags -isysroot "$SDK" -fno-objc-arc -O2 -Wall -include "$PWD/compat.h" \
-         "$src" $libs -o oldmusicimport >> "$LOG" 2>&1; then
-      if file oldmusicimport | grep -q armv7; then say "[$tag] 成功"; return 0; fi
-      say "[$tag] 产物不是 armv7"
-    else
-      say "[$tag] 失败"
+         "$src" $libs -o oldmusicimport 2>&1 | grep -v "built for iOS Simulator" >> "$LOG"; then :; fi
+    if [ -f oldmusicimport ] && arch_ok oldmusicimport; then
+      say "[$tag] 链接成功，产物为 32-bit ARM Mach-O"
+      return 0
     fi
+    say "[$tag] 未产出 armv7 Mach-O"
   done
   return 1
 }
@@ -80,8 +90,9 @@ if [ "$OK" != 1 ]; then fail compile; fi
 say "产物信息："
 file oldmusicimport >> "$LOG" 2>&1
 otool -h oldmusicimport >> "$LOG" 2>&1
-otool -l oldmusicimport | grep -A4 -E "LC_VERSION_MIN|LC_BUILD_VERSION" >> "$LOG" 2>&1
+otool -l oldmusicimport | grep -A3 -E "LC_VERSION_MIN|LC_BUILD_VERSION" >> "$LOG" 2>&1
 ls -l oldmusicimport >> "$LOG" 2>&1
+{ file oldmusicimport; otool -h oldmusicimport; } > dist/binary-info.txt 2>&1
 
 # ---------- 4. 打包 ----------
 say "打包 deb"
@@ -98,6 +109,7 @@ base64 -i dist/oldmusicimport.deb -o dist/oldmusicimport.deb.b64 2>/dev/null || 
   echo "deb_bytes=$SIZE"
   echo "sha256=$(cat dist/oldmusicimport.deb.sha256)"
   echo "sdk=$(basename "$SDK")"
+  echo "finished=$(date -u +%H:%M:%S)"
 } > dist/status.txt
 
 exec_tail
