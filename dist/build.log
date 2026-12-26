@@ -1,26 +1,37 @@
 === SDK = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
 === LD = /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld
-@(#)PROGRAM:ld  PROJECT:ld64-957.1
-BUILD 10:03:21 Dec 26 2026
-configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em riscv32 (tvOS)
-LTO support using: LLVM version 21.1.8 (static support for 30, runtime is 30)
 === clang: Ubuntu clang version 21.1.8 (6ubuntu1)
 === --- 编译目标文件 ---
 === 目标文件 OK: 12436 字节
-=== --- A：-platform_version ios 6.1 6.1 ---
+=== --- 造 libSystem Mach-O 存根 ---
+wrote /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.armv7.dylib (4352 bytes)
+=== --- A：-dylib_file 挂上手工 libSystem ---
 ld: warning: -undefined dynamic_lookup is deprecated on iOS
 ld: dynamic executables or dylibs must link with libSystem.dylib for architecture armv7
 === [A] 链接未产出合格二进制
-=== --- B：-ios_version_min 6.1 ---
-ld: warning: -undefined dynamic_lookup is deprecated on iOS
+=== --- B：-flat_namespace -undefined suppress ---
+ld: warning: -flat_namespace is deprecated on iOS
 ld: dynamic executables or dylibs must link with libSystem.dylib for architecture armv7
 === [B] 链接未产出合格二进制
-=== --- C：+ 显式 -lsqlite3 -lobjc ---
-ld: library not found for -lsqlite3
-=== [C] 链接未产出合格二进制
-=== --- D：不传 syslibroot ---
-ld: warning: directory not found for option '-F/System/Library/Frameworks/'
+=== --- C：直接把存根当输入文件 ---
 ld: warning: -undefined dynamic_lookup is deprecated on iOS
-ld: dynamic executables or dylibs must link with libSystem.dylib for architecture armv7
-=== [D] 链接未产出合格二进制
-=== 失败：link
+magic          : feedface (32-bit Mach-O)
+cputype        : 12 (arm)
+cpusubtype     : 9
+filetype       : 2
+LC_VERSION_MIN_IPHONEOS: 6.1.0 (sdk 6.1)
+dylib          : /usr/lib/libSystem.B.dylib
+VERDICT        : OK 32-bit ARM iOS 二进制
+=== [C] 链接成功：32-bit ARM Mach-O / iOS
+=== 产物信息：
+magic          : feedface (32-bit Mach-O)
+cputype        : 12 (arm)
+cpusubtype     : 9
+filetype       : 2
+LC_VERSION_MIN_IPHONEOS: 6.1.0 (sdk 6.1)
+dylib          : /usr/lib/libSystem.B.dylib
+VERDICT        : OK 32-bit ARM iOS 二进制
+-rwxr-xr-x 1 runner runner 51168 Dec 26 10:14 /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
+=== 打包 deb
+wrote dist/oldmusicimport.deb (5634 bytes)
+=== deb 大小 = 5634 字节

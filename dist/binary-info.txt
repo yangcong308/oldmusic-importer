@@ -1,0 +1,7 @@
+magic          : feedface (32-bit Mach-O)
+cputype        : 12 (arm)
+cpusubtype     : 9
+filetype       : 2
+LC_VERSION_MIN_IPHONEOS: 6.1.0 (sdk 6.1)
+dylib          : /usr/lib/libSystem.B.dylib
+VERDICT        : OK 32-bit ARM iOS 二进制

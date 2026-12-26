@@ -1,1 +1,6 @@
-FAIL: link
+OK
+commit=852b2ba821ecb3c1db46a182634adc62067fdfc5
+deb_bytes=5634
+sha256=58098c053d3518ee91dab7adb1d07a7c1d05b50cc35c5973d52fdcb961e9b674
+sdk=iPhoneOS9.3.sdk
+finished=10:14:18
