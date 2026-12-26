@@ -25,9 +25,10 @@ jobs:
       - name: 装依赖
         continue-on-error: true
         run: |
+          set +e
           mkdir -p dist
           : > dist/apt.log
-          sudo apt-get update -qq >> dist/apt.log 2>&1 || true
+          sudo apt-get update -qq >> dist/apt.log 2>&1
           for pkg in clang llvm zlib1g-dev libssl-dev libxml2-dev uuid-dev libblocksruntime-dev make cmake autoconf automake libtool python3 git curl; do
             sudo apt-get install -y -qq "$pkg" >> dist/apt.log 2>&1 && echo "PKG_OK $pkg" >> dist/apt.log || echo "PKG_FAIL $pkg" >> dist/apt.log
           done
@@ -36,22 +37,28 @@ jobs:
       - name: 取 SDK 与 cctools-port
         continue-on-error: true
         run: |
+          set +e
           mkdir -p dist
           : > dist/clone.log
-          git clone --depth 1 --filter=blob:none --no-checkout \
-            https://github.com/theos/sdks.git sdks >> dist/clone.log 2>&1 && echo CLONE_SDK_OK >> dist/clone.log || echo CLONE_SDK_FAIL >> dist/clone.log
+          echo "--- cctools-port ---" >> dist/clone.log
+          git clone --depth 1 https://github.com/tpoechtrager/cctools-port.git ct >> dist/clone.log 2>&1
+          echo "ct 顶层：" >> dist/clone.log; ls ct >> dist/clone.log 2>&1
+          echo "--- theos/sdks ---" >> dist/clone.log
+          git clone --depth 1 --filter=blob:none --no-checkout https://github.com/theos/sdks.git sdks >> dist/clone.log 2>&1
           if [ -d sdks/.git ]; then
-            ( cd sdks && git sparse-checkout init --cone >> ../dist/clone.log 2>&1 \
-              && git sparse-checkout set iPhoneOS9.3.sdk >> ../dist/clone.log 2>&1 \
-              && git checkout >> ../dist/clone.log 2>&1 \
-              && echo SPARSE_OK >> ../dist/clone.log ) || echo SPARSE_FAIL >> ../dist/clone.log
+            cd sdks
+            git sparse-checkout init --cone >> ../dist/clone.log 2>&1
+            git sparse-checkout set iPhoneOS9.3.sdk >> ../dist/clone.log 2>&1
+            git checkout >> ../dist/clone.log 2>&1
+            cd ..
           fi
-          ls sdks >> dist/clone.log 2>&1
-          git clone --depth 1 https://github.com/tpoechtrager/cctools-port.git ct >> dist/clone.log 2>&1 && echo CLONE_CT_OK >> dist/clone.log || echo CLONE_CT_FAIL >> dist/clone.log
+          echo "sdks 顶层：" >> dist/clone.log; ls sdks >> dist/clone.log 2>&1
+          echo "sdks 内 .sdk ：" >> dist/clone.log; ls -d sdks/*.sdk >> dist/clone.log 2>&1
 
       - name: 编 cctools-port 的 ld64
         continue-on-error: true
         run: |
+          set +e
           mkdir -p dist
           bash toolchain_linux.sh > dist/cctools.raw.log 2>&1 || echo "CT_EXIT=$?" >> dist/cctools.raw.log
           tail -c 20000 dist/cctools.raw.log > dist/cctools.log
@@ -59,12 +66,14 @@ jobs:
       - name: 编译 + 链接 + 打包
         continue-on-error: true
         run: |
+          set +e
           mkdir -p dist
           bash -x ci.sh > dist/trace.txt 2>&1 || echo "CI_EXIT=$?" >> dist/trace.txt
 
       - name: 提交构建结果到 dist/
         if: always()
         run: |
+          set +e
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
           rm -rf sdks ct dist/cctools.raw.log
