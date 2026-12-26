@@ -1,6 +1,6 @@
 #!/bin/bash
 # Ubuntu：clang 交叉编目标文件 → cctools-port ld64 链接 armv7 Mach-O → 打 deb
-# trigger: cctools-port 路线 retry-1
+# trigger: cctools-port 路线 retry-2（平台版本 + syslibroot/-L）
 
 set -uo pipefail
 mkdir -p dist
@@ -23,10 +23,8 @@ LD=""
 for cand in ct/install/bin/arm-apple-darwin-ld ct/install/bin/ld ct/install/bin/arm-apple-darwin-ld64; do
   [ -x "$cand" ] && { LD="$PWD/$cand"; break; }
 done
-if [ -z "$LD" ]; then
-  LD="$(find "$PWD/ct" -type f -name 'arm-apple-darwin*-ld*' -perm -u+x 2>/dev/null | head -1)"
-fi
-[ -n "$LD" ] || { find "$PWD/ct/install" -maxdepth 3 >> "$LOG" 2>&1; ls ct/install/bin >> "$LOG" 2>&1; fail no-ld64; }
+[ -n "$LD" ] || LD="$(find "$PWD/ct" -type f -name 'arm-apple-darwin*-ld*' -perm -u+x 2>/dev/null | head -1)"
+[ -n "$LD" ] || { find "$PWD/ct/install" -maxdepth 3 >> "$LOG" 2>&1; fail no-ld64; }
 say "LD = $LD"; "$LD" -v >> "$LOG" 2>&1
 
 CLANG="$(command -v clang)"
@@ -35,7 +33,7 @@ say "clang: $($CLANG --version | head -1)"
 OBJ="$PWD/main.o"; OUT="$PWD/oldmusicimport"
 rm -f "$OBJ" "$OUT"
 
-say "--- 编译目标文件 ---"
+say "--- 编译目标文件（-target 隐含 arch，不再传 -arch 给 clang）---"
 "$CLANG" -target armv7-apple-ios6.1.0 -isysroot "$SDK" \
   -fno-stack-protector -fno-objc-arc -O2 -Wall -include "$PWD/compat.h" \
   -c main_c.c -o "$OBJ" >> "$LOG" 2>&1
@@ -57,30 +55,38 @@ check() {
   return 1
 }
 
+SYSROOT="-syslibroot $SDK -L$SDK/usr/lib -L$SDK/usr/lib/system"
+
 OK=0
-say "--- 链接 A：-ios_version_min + dynamic_lookup ---"
-"$LD" -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup -o "$OUT" "$OBJ" >> "$LOG" 2>&1
+say "--- A：-platform_version ios 6.1 6.1 + dynamic_lookup + syslibroot/-L ---"
+# shellcheck disable=SC2086
+"$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup $SYSROOT \
+  -o "$OUT" "$OBJ" >> "$LOG" 2>&1
 check "A" && OK=1
 
 if [ "$OK" = 0 ]; then
-  say "--- 链接 B：-platform_version ---"
+  say "--- B：-ios_version_min 6.1 + dynamic_lookup + syslibroot/-L ---"
   rm -f "$OUT"
-  "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup -o "$OUT" "$OBJ" >> "$LOG" 2>&1
+  # shellcheck disable=SC2086
+  "$LD" -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup $SYSROOT \
+    -o "$OUT" "$OBJ" >> "$LOG" 2>&1
   check "B" && OK=1
 fi
 
 if [ "$OK" = 0 ]; then
-  say "--- 链接 C：带 SDK 库（需 tapi）---"
+  say "--- C：+ 显式 -l 库 ---"
   rm -f "$OUT"
-  "$LD" -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup \
-    -L"$SDK/usr/lib" -lsqlite3 -lobjc -o "$OUT" "$OBJ" >> "$LOG" 2>&1
+  # shellcheck disable=SC2086
+  "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup $SYSROOT \
+    -lsqlite3 -lobjc -o "$OUT" "$OBJ" >> "$LOG" 2>&1
   check "C" && OK=1
 fi
 
 if [ "$OK" = 0 ]; then
-  say "--- 链接 D：手写存根 + 显式 undefined ---"
+  say "--- D：手写存根 ---"
   rm -f "$OUT"
-  "$LD" -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup \
+  # shellcheck disable=SC2086
+  "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup $SYSROOT \
     stubs/libSystem.B.dylib.tbd stubs/libobjc.A.dylib.tbd stubs/libsqlite3.dylib.tbd \
     -o "$OUT" "$OBJ" >> "$LOG" 2>&1
   check "D" && OK=1
