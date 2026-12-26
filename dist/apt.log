@@ -67,104 +67,3 @@ No containers need to be restarted.
 No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
-PKG_OK uuid-dev
-Selecting previously unselected package libblocksruntime0.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 215054 files and directories currently installed.)
-Preparing to unpack .../libblocksruntime0_0.4.1-1.1build2_amd64v3.deb ...
-Unpacking libblocksruntime0 (0.4.1-1.1build2) ...
-Selecting previously unselected package libblocksruntime-dev.
-Preparing to unpack .../libblocksruntime-dev_0.4.1-1.1build2_amd64v3.deb ...
-Unpacking libblocksruntime-dev (0.4.1-1.1build2) ...
-Setting up libblocksruntime0 (0.4.1-1.1build2) ...
-Setting up libblocksruntime-dev (0.4.1-1.1build2) ...
-Processing triggers for libc-bin (2.43-2ubuntu2.8) ...
-
-Running kernel seems to be up-to-date.
-
-Restarting services...
-
-Service restarts being deferred:
- systemctl restart hosted-compute-agent.service
-
-No containers need to be restarted.
-
-No user sessions are running outdated binaries.
-
-No VM guests are running outdated hypervisor (qemu) binaries on this host.
-PKG_OK libblocksruntime-dev
-PKG_OK make
-Selecting previously unselected package cmake-data.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 215066 files and directories currently installed.)
-Preparing to unpack .../cmake-data_4.2.3-2ubuntu2_all.deb ...
-Unpacking cmake-data (4.2.3-2ubuntu2) ...
-Selecting previously unselected package libjsoncpp26:amd64.
-Preparing to unpack .../libjsoncpp26_1.9.6-5_amd64v3.deb ...
-Unpacking libjsoncpp26:amd64 (1.9.6-5) ...
-Selecting previously unselected package librhash1:amd64.
-Preparing to unpack .../librhash1_1.4.6-1.1_amd64v3.deb ...
-Unpacking librhash1:amd64 (1.4.6-1.1) ...
-Selecting previously unselected package cmake.
-Preparing to unpack .../cmake_4.2.3-2ubuntu2_amd64v3.deb ...
-Unpacking cmake (4.2.3-2ubuntu2) ...
-Setting up libjsoncpp26:amd64 (1.9.6-5) ...
-Setting up cmake-data (4.2.3-2ubuntu2) ...
-Setting up librhash1:amd64 (1.4.6-1.1) ...
-Setting up cmake (4.2.3-2ubuntu2) ...
-Processing triggers for man-db (2.13.1-1build1) ...
-Not building database; man-db/auto-update is not 'true'.
-Processing triggers for libc-bin (2.43-2ubuntu2.8) ...
-
-Running kernel seems to be up-to-date.
-
-Restarting services...
-
-Service restarts being deferred:
- systemctl restart hosted-compute-agent.service
-
-No containers need to be restarted.
-
-No user sessions are running outdated binaries.
-
-No VM guests are running outdated hypervisor (qemu) binaries on this host.
-PKG_OK cmake
-PKG_OK autoconf
-PKG_OK automake
-PKG_OK libtool
-PKG_OK python3
-PKG_OK git
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 219177 files and directories currently installed.)
-Preparing to unpack .../curl_8.18.0-1ubuntu2.9_amd64v3.deb ...
-Unpacking curl (8.18.0-1ubuntu2.9) over (8.18.0-1ubuntu2.8) ...
-Preparing to unpack .../libcurl4t64_8.18.0-1ubuntu2.9_amd64v3.deb ...
-Unpacking libcurl4t64:amd64 (8.18.0-1ubuntu2.9) over (8.18.0-1ubuntu2.8) ...
-Preparing to unpack .../libcurl3t64-gnutls_8.18.0-1ubuntu2.9_amd64v3.deb ...
-Unpacking libcurl3t64-gnutls:amd64 (8.18.0-1ubuntu2.9) over (8.18.0-1ubuntu2.8) ...
-Setting up libcurl4t64:amd64 (8.18.0-1ubuntu2.9) ...
-Setting up libcurl3t64-gnutls:amd64 (8.18.0-1ubuntu2.9) ...
-Setting up curl (8.18.0-1ubuntu2.9) ...
-Processing triggers for man-db (2.13.1-1build1) ...
-Not building database; man-db/auto-update is not 'true'.
-Processing triggers for libc-bin (2.43-2ubuntu2.8) ...
-
-Running kernel seems to be up-to-date.
-
-Restarting services...
- systemctl restart packagekit.service php8.5-fpm.service
-
-Service restarts being deferred:
- systemctl restart hosted-compute-agent.service
-
-No containers need to be restarted.
-
-No user sessions are running outdated binaries.
-
-No VM guests are running outdated hypervisor (qemu) binaries on this host.
-PKG_OK curl
-/usr/bin/clang
-Ubuntu clang version 21.1.8 (6ubuntu1)
-/usr/bin/llvm-config
-/usr/bin/llvm-config-20
-/usr/bin/llvm-config-21
-/usr/bin/llvm-config-22
-	libBlocksRuntime.so.0 (libc6,x86-64) => /usr/lib/x86_64-linux-gnu/libBlocksRuntime.so.0
-	libBlocksRuntime.so (libc6,x86-64) => /usr/lib/x86_64-linux-gnu/libBlocksRuntime.so
