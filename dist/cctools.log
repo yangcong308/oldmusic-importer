@@ -1,33 +1,27 @@
 llvm-config = /usr/bin/llvm-config
 系统已有 libBlocksRuntime
---- 自建 libdispatch 替身（串行）---
+--- 自建 libdispatch 替身（串行，C++ 编译保证符号名匹配）---
 --- configure ---
-configure rc=0
---- make ---
-make rc=2
---- 链接错误摘要 ---
-/usr/bin/x86_64-linux-gnu-ld.bfd: ../../../ld64/src/ld/passes/.libs/libPasses.a(libPasses_la-code_dedup.o):code_dedup.cpp:(.text+0x626): more undefined references to `dispatch_apply(unsigned long, void*, void ( block_pointer)(unsigned long))' follow
-/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xb967): undefined reference to `dispatch_get_global_queue(long, unsigned long)'
-/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xb9f6): undefined reference to `dispatch_group_async(void*, void*, void ( block_pointer)())'
-/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xba53): undefined reference to `dispatch_group_async(void*, void*, void ( block_pointer)())'
-/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xba62): undefined reference to `dispatch_group_wait(void*, unsigned long long)'
-/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xbc26): undefined reference to `dispatch_group_async(void*, void*, void ( block_pointer)())'
-/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xbc94): undefined reference to `dispatch_group_async(void*, void*, void ( block_pointer)())'
-/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xbcf3): undefined reference to `dispatch_group_async(void*, void*, void ( block_pointer)())'
-/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xbd48): undefined reference to `dispatch_group_async(void*, void*, void ( block_pointer)())'
-/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xbd96): undefined reference to `dispatch_group_async(void*, void*, void ( block_pointer)())'
-/usr/bin/x86_64-linux-gnu-ld.bfd: OutputFile.cpp:(.text+0xbe37): undefined reference to `dispatch_release(void*)'
-/usr/bin/x86_64-linux-gnu-ld.bfd: ld-OutputFile.o:OutputFile.cpp:(.text+0xbddb): more undefined references to `dispatch_group_async(void*, void*, void ( block_pointer)())' follow
-InputFiles.cpp:(.text+0x45a7): undefined reference to `dispatch_apply(unsigned long, void*, void ( block_pointer)(unsigned long))'
-OutputFile.cpp:(.text+0x185ba): undefined reference to `dispatch_apply(unsigned long, void*, void ( block_pointer)(unsigned long))'
-OutputFile.cpp:(.text+0x1b5ca): undefined reference to `dispatch_apply(unsigned long, void*, void ( block_pointer)(unsigned long))'
-OutputFile.cpp:(.text+0xb958): undefined reference to `dispatch_group_create()'
-OutputFile.cpp:(.text+0xbe2f): undefined reference to `dispatch_group_wait(void*, unsigned long long)'
-Resolver.cpp:(.text+0x59f2): undefined reference to `dispatch_apply(unsigned long, void*, void ( block_pointer)(unsigned long))'
-clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-order.cpp:(.text+0x369f): undefined reference to `dispatch_apply(unsigned long, void*, void ( block_pointer)(unsigned long))'
-order.cpp:(.text+0x3b4b): undefined reference to `dispatch_apply(unsigned long, void*, void ( block_pointer)(unsigned long))'
---- install ---
---- 找 ld ---
-grep: character class syntax is [[:space:]], not [:space:]
-NO_LD_IN_BIN
+configure rc=1
+CONFIGURE_FAILED
+checking for reallocf in -lc... no
+checking for reallocf in -lbsd... no
+checking for clock_gettime... yes
+checking for write64... no
+checking for __cxa_demangle in -lc++abi... no
+checking for __cxa_demangle in -lc++... no
+checking for __cxa_demangle in -lsupc++... yes
+checking for __gcc_personality_v0 in -lgcc... yes
+checking whether clang supports -Wno-shift-negative-value... yes
+checking whether clang supports -Wno-misleading-indentation... yes
+checking whether clang supports -Wno-gnu-folding-constant... yes
+checking whether clang supports -Wno-unused-but-set-variable... yes
+checking whether clang supports -Wno-deprecated-non-prototype... yes
+checking whether clang supports -Wno-vla-cxx-extension... yes
+checking whether ld supports -rpath,<path>,--enable-new-dtags... yes
+checking for lto_get_version in -lLTO... yes
+checking for _Block_release in -lBlocksRuntime... yes
+checking for dispatch_once in -ldispatch... no
+checking for dispatch_once in -lc... no
+Required library libdispatch not installed
+CT_EXIT=1

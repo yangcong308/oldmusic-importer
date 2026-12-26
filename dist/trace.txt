@@ -3,7 +3,7 @@
 + LOG=/home/runner/work/oldmusic-importer/oldmusic-importer/build_raw.log
 + :
 ++ date -u +%H:%M:%S
-+ echo 'RUNNING 09:39:07'
++ echo 'RUNNING 09:48:15'
 + SDK=
 + for cand in iPhoneOS6.1.sdk iPhoneOS7.1.sdk iPhoneOS8.4.sdk iPhoneOS9.3.sdk iPhoneOS10.3.sdk
 + '[' -d sdks/iPhoneOS6.1.sdk ']'
