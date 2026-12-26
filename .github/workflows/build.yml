@@ -12,29 +12,23 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    runs-on: macos-14
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        continue-on-error: true
 
-      - name: 装工具链
+      - name: 取 iOS SDK
         continue-on-error: true
         run: |
           mkdir -p dist
-          (sudo apt-get update -qq && sudo apt-get install -y clang lld lld-13) > dist/toolchain.log 2>&1 && echo TOOLCHAIN_OK >> dist/toolchain.log || echo TOOLCHAIN_FAIL >> dist/toolchain.log
-          (clang --version; ls -l /usr/bin/ld64.lld*) >> dist/toolchain.log 2>&1 || true
-
-      - name: 取 iOS SDK（仅头文件）
-        continue-on-error: true
-        run: |
-          mkdir -p dist
-          git clone --depth 1 https://github.com/theos/sdks.git sdks > dist/clone.log 2>&1 && echo CLONE_OK >> dist/clone.log || echo CLONE_FAIL >> dist/clone.log
+          (git clone --depth 1 https://github.com/theos/sdks.git sdks > dist/clone.log 2>&1 && echo CLONE_OK >> dist/clone.log) || echo CLONE_FAIL >> dist/clone.log
 
       - name: 编译并打包
         continue-on-error: true
         run: |
           mkdir -p dist
-          bash -x ci.sh 2> dist/trace.txt || true
+          bash -x ci.sh 2> dist/trace.txt || echo "CI_EXIT=$?" >> dist/trace.txt
 
       - name: 提交构建结果到 dist/
         if: always()
@@ -44,4 +38,4 @@ jobs:
           rm -rf sdks
           git add -A dist
           git diff --cached --quiet || git commit -m "ci: build result [skip ci]"
-          git push || echo "PUSH_FAILED"
+          (git pull --rebase --autostash && git push) || echo "PUSH_FAILED"
