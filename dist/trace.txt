@@ -3,7 +3,7 @@
 + LOG=/home/runner/work/oldmusic-importer/oldmusic-importer/build_raw.log
 + :
 ++ date -u +%H:%M:%S
-+ echo 'RUNNING 10:14:18'
++ echo 'RUNNING 10:19:28'
 + '[' -d /home/runner/work/oldmusic-importer/oldmusic-importer/stub ']'
 + export LD_LIBRARY_PATH=/home/runner/work/oldmusic-importer/oldmusic-importer/stub:
 + LD_LIBRARY_PATH=/home/runner/work/oldmusic-importer/oldmusic-importer/stub:
@@ -58,84 +58,77 @@ clang: Ubuntu clang version 21.1.8 (6ubuntu1)
 --- 造 libSystem Mach-O 存根 ---
 + python3 stubs/mkdylib.py /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.armv7.dylib
 + SYSLIB=/home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.armv7.dylib
++ CRT=/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/crt1.o
++ say 'CRT = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/crt1.o'
++ echo '=== CRT = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/crt1.o'
++ echo 'CRT = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/crt1.o'
+CRT = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/crt1.o
++ ls -l /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/crt1.o
 + SYSROOT='-syslibroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system'
++ DYLIBFILE='-dylib_file /usr/lib/libSystem.B.dylib:/home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.armv7.dylib'
 + OK=0
-+ say '--- A：-dylib_file 挂上手工 libSystem ---'
-+ echo '=== --- A：-dylib_file 挂上手工 libSystem ---'
-+ echo '--- A：-dylib_file 挂上手工 libSystem ---'
---- A：-dylib_file 挂上手工 libSystem ---
-+ /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup -syslibroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system -dylib_file /usr/lib/libSystem.B.dylib:/home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.armv7.dylib -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport /home/runner/work/oldmusic-importer/oldmusic-importer/main.o
++ say '--- A：crt1.o + libSystem 存根 ---'
++ echo '=== --- A：crt1.o + libSystem 存根 ---'
++ echo '--- A：crt1.o + libSystem 存根 ---'
+--- A：crt1.o + libSystem 存根 ---
++ /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup -syslibroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system -dylib_file /usr/lib/libSystem.B.dylib:/home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.armv7.dylib -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/crt1.o /home/runner/work/oldmusic-importer/oldmusic-importer/main.o
 + check A
 + '[' -f /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport ']'
-+ say '[A] 链接未产出合格二进制'
-+ echo '=== [A] 链接未产出合格二进制'
-+ echo '[A] 链接未产出合格二进制'
-[A] 链接未产出合格二进制
++ say '[A] 链接未产出可执行二进制'
++ echo '=== [A] 链接未产出可执行二进制'
++ echo '[A] 链接未产出可执行二进制'
+[A] 链接未产出可执行二进制
 + return 1
 + '[' 0 = 0 ']'
-+ say '--- B：-flat_namespace -undefined suppress ---'
-+ echo '=== --- B：-flat_namespace -undefined suppress ---'
-+ echo '--- B：-flat_namespace -undefined suppress ---'
---- B：-flat_namespace -undefined suppress ---
++ say '--- B：crt1.o + 不传 syslibroot ---'
++ echo '=== --- B：crt1.o + 不传 syslibroot ---'
++ echo '--- B：crt1.o + 不传 syslibroot ---'
+--- B：crt1.o + 不传 syslibroot ---
 + rm -f /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
-+ /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld -arch armv7 -platform_version ios 6.1 6.1 -flat_namespace -undefined suppress -syslibroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system -dylib_file /usr/lib/libSystem.B.dylib:/home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.armv7.dylib -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport /home/runner/work/oldmusic-importer/oldmusic-importer/main.o
++ /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup -dylib_file /usr/lib/libSystem.B.dylib:/home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.armv7.dylib -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/crt1.o /home/runner/work/oldmusic-importer/oldmusic-importer/main.o
 + check B
 + '[' -f /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport ']'
-+ say '[B] 链接未产出合格二进制'
-+ echo '=== [B] 链接未产出合格二进制'
-+ echo '[B] 链接未产出合格二进制'
-[B] 链接未产出合格二进制
++ say '[B] 链接未产出可执行二进制'
++ echo '=== [B] 链接未产出可执行二进制'
++ echo '[B] 链接未产出可执行二进制'
+[B] 链接未产出可执行二进制
 + return 1
 + '[' 0 = 0 ']'
-+ say '--- C：直接把存根当输入文件 ---'
-+ echo '=== --- C：直接把存根当输入文件 ---'
-+ echo '--- C：直接把存根当输入文件 ---'
---- C：直接把存根当输入文件 ---
++ say '--- C：不传 crt1.o，显式 -e _main ---'
++ echo '=== --- C：不传 crt1.o，显式 -e _main ---'
++ echo '--- C：不传 crt1.o，显式 -e _main ---'
+--- C：不传 crt1.o，显式 -e _main ---
 + rm -f /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
-+ /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup -syslibroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport /home/runner/work/oldmusic-importer/oldmusic-importer/main.o /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.armv7.dylib
++ /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup -syslibroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system -dylib_file /usr/lib/libSystem.B.dylib:/home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.armv7.dylib -e _main -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport /home/runner/work/oldmusic-importer/oldmusic-importer/main.o
 + check C
 + '[' -f /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport ']'
-+ python3 machoinfo.py /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
-+ say '[C] 链接成功：32-bit ARM Mach-O / iOS'
-+ echo '=== [C] 链接成功：32-bit ARM Mach-O / iOS'
-+ echo '[C] 链接成功：32-bit ARM Mach-O / iOS'
-[C] 链接成功：32-bit ARM Mach-O / iOS
-+ return 0
-+ OK=1
-+ '[' 1 = 0 ']'
-+ '[' 1 = 1 ']'
-+ say 产物信息：
-+ echo '=== 产物信息：'
-+ echo 产物信息：
-产物信息：
-+ python3 machoinfo.py /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
-+ python3 machoinfo.py /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
-+ ls -l /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
-+ say '打包 deb'
-+ echo '=== 打包 deb'
-+ echo '打包 deb'
-打包 deb
-+ python3 makedeb.py oldmusicimport dist/oldmusicimport.deb
-+ python3 -
-+ python3 -
-++ python3 -c 'import os;print(os.path.getsize('\''dist/oldmusicimport.deb'\''))'
-+ SIZE=5634
-+ say 'deb 大小 = 5634 字节'
-+ echo '=== deb 大小 = 5634 字节'
-+ echo 'deb 大小 = 5634 字节'
-deb 大小 = 5634 字节
-+ echo OK
-+ echo commit=852b2ba821ecb3c1db46a182634adc62067fdfc5
-+ echo deb_bytes=5634
-++ cat dist/oldmusicimport.deb.sha256
-+ echo sha256=58098c053d3518ee91dab7adb1d07a7c1d05b50cc35c5973d52fdcb961e9b674
-++ basename /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
-+ echo sdk=iPhoneOS9.3.sdk
-++ date -u +%H:%M:%S
-+ echo finished=10:14:18
++ say '[C] 链接未产出可执行二进制'
++ echo '=== [C] 链接未产出可执行二进制'
++ echo '[C] 链接未产出可执行二进制'
+[C] 链接未产出可执行二进制
++ return 1
++ '[' 0 = 0 ']'
++ say '--- D：crt1.o + ios_version_min ---'
++ echo '=== --- D：crt1.o + ios_version_min ---'
++ echo '--- D：crt1.o + ios_version_min ---'
+--- D：crt1.o + ios_version_min ---
++ rm -f /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
++ /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup -syslibroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system -dylib_file /usr/lib/libSystem.B.dylib:/home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.armv7.dylib -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/crt1.o /home/runner/work/oldmusic-importer/oldmusic-importer/main.o
++ check D
++ '[' -f /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport ']'
++ say '[D] 链接未产出可执行二进制'
++ echo '=== [D] 链接未产出可执行二进制'
++ echo '[D] 链接未产出可执行二进制'
+[D] 链接未产出可执行二进制
++ return 1
++ '[' 0 = 1 ']'
++ fail link
++ say 失败：link
++ echo '=== 失败：link'
++ echo 失败：link
+失败：link
++ echo 'FAIL: link'
 + exec_tail
 + tail -c 24000 /home/runner/work/oldmusic-importer/oldmusic-importer/build_raw.log
-+ say 完成
-+ echo '=== 完成'
-+ echo 完成
-完成
++ exit 1
+CI_EXIT=1
