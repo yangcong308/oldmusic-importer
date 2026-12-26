@@ -5,23 +5,63 @@
 === 目标文件 OK: 12436 字节
 === --- 造 libSystem Mach-O 存根 ---
 wrote /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.armv7.dylib (4352 bytes)
-=== CRT = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/crt1.o
--rw-r--r-- 1 runner runner 33908 Dec 26 10:18 /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/crt1.o
-=== --- A：crt1.o + libSystem 存根 ---
+=== CRT 存在: yes
+=== --- A：crt1.o + 存根作输入 + syslibroot ---
 ld: warning: -undefined dynamic_lookup is deprecated on iOS
-ld: dynamic executables or dylibs must link with libSystem.dylib for architecture armv7
+magic          : feedface (32-bit Mach-O)
+cputype        : 12 (arm)
+cpusubtype     : 9
+filetype       : 2
+ncmds          : 16
+LC_VERSION_MIN_IPHONEOS: 6.1.0 (sdk 6.1)
+dylib          : /usr/lib/libSystem.B.dylib
+entry          : 缺失（不可执行）
+VERDICT        : 不符合要求
 === [A] 链接未产出可执行二进制
-=== --- B：crt1.o + 不传 syslibroot ---
+=== --- B：存根作输入 + -e _main（无 crt）---
+ld: warning: -undefined dynamic_lookup is deprecated on iOS
+magic          : feedface (32-bit Mach-O)
+cputype        : 12 (arm)
+cpusubtype     : 9
+filetype       : 2
+ncmds          : 16
+LC_VERSION_MIN_IPHONEOS: 6.1.0 (sdk 6.1)
+dylib          : /usr/lib/libSystem.B.dylib
+entry          : 缺失（不可执行）
+VERDICT        : 不符合要求
+=== [B] 链接未产出可执行二进制
+=== --- C：crt1.o + 存根，不传 syslibroot ---
 ld: warning: directory not found for option '-F/System/Library/Frameworks/'
 ld: warning: -undefined dynamic_lookup is deprecated on iOS
-ld: dynamic executables or dylibs must link with libSystem.dylib for architecture armv7
-=== [B] 链接未产出可执行二进制
-=== --- C：不传 crt1.o，显式 -e _main ---
-ld: warning: -undefined dynamic_lookup is deprecated on iOS
-ld: dynamic executables or dylibs must link with libSystem.dylib for architecture armv7
+magic          : feedface (32-bit Mach-O)
+cputype        : 12 (arm)
+cpusubtype     : 9
+filetype       : 2
+ncmds          : 16
+LC_VERSION_MIN_IPHONEOS: 6.1.0 (sdk 6.1)
+dylib          : /usr/lib/libSystem.B.dylib
+entry          : 缺失（不可执行）
+VERDICT        : 不符合要求
 === [C] 链接未产出可执行二进制
-=== --- D：crt1.o + ios_version_min ---
+=== --- D：crt1.o + 存根 + ios_version_min ---
 ld: warning: -undefined dynamic_lookup is deprecated on iOS
-ld: dynamic executables or dylibs must link with libSystem.dylib for architecture armv7
+magic          : feedface (32-bit Mach-O)
+cputype        : 12 (arm)
+cpusubtype     : 9
+filetype       : 2
+ncmds          : 16
+LC_VERSION_MIN_IPHONEOS: 6.1.0 (sdk 9.3)
+dylib          : /usr/lib/libSystem.B.dylib
+entry          : 缺失（不可执行）
+VERDICT        : 不符合要求
 === [D] 链接未产出可执行二进制
+=== --- 诊断：crt1.o 头与符号 ---
+/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/crt1.o (architecture armv7):
+Mach header
+      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags
+ 0xfeedface      12          9  0x00           1     4        516 0x00002000
+/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/crt1.o (architecture armv7s):
+Mach header
+      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags
+ 0xfeedface      12         11  0x00           1     4        516 0x00002000
 === 失败：link
