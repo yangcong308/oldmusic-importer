@@ -3,7 +3,7 @@
 + LOG=/Users/runner/work/oldmusic-importer/oldmusic-importer/build_raw.log
 + :
 ++ date -u +%H:%M:%S
-+ echo 'RUNNING 08:05:46'
++ echo 'RUNNING 08:08:22'
 + SDK=
 + for cand in iPhoneOS6.1.sdk iPhoneOS7.1.sdk iPhoneOS8.4.sdk iPhoneOS9.3.sdk iPhoneOS10.3.sdk
 + '[' -d sdks/iPhoneOS6.1.sdk ']'
@@ -52,7 +52,7 @@ LLVM clang: /opt/homebrew/opt/llvm/bin/clang
 + echo '[lld+纯C] -arch armv7 -miphoneos-version-min=6.1'
 [lld+纯C] -arch armv7 -miphoneos-version-min=6.1
 + rm -f oldmusicimport
-+ /opt/homebrew/opt/llvm/bin/clang -arch armv7 -miphoneos-version-min=6.1 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall main_c.c -fuse-ld=lld -lsqlite3 -lobjc -o oldmusicimport
++ /opt/homebrew/opt/llvm/bin/clang -arch armv7 -miphoneos-version-min=6.1 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -fuse-ld=lld -lsqlite3 -lobjc -o oldmusicimport
 + say '[lld+纯C] 失败'
 + echo '=== [lld+纯C] 失败'
 + echo '[lld+纯C] 失败'
@@ -63,7 +63,7 @@ LLVM clang: /opt/homebrew/opt/llvm/bin/clang
 + echo '[lld+纯C] -arch armv7 -mios-version-min=6.1.0'
 [lld+纯C] -arch armv7 -mios-version-min=6.1.0
 + rm -f oldmusicimport
-+ /opt/homebrew/opt/llvm/bin/clang -arch armv7 -mios-version-min=6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall main_c.c -fuse-ld=lld -lsqlite3 -lobjc -o oldmusicimport
++ /opt/homebrew/opt/llvm/bin/clang -arch armv7 -mios-version-min=6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -fuse-ld=lld -lsqlite3 -lobjc -o oldmusicimport
 + say '[lld+纯C] 失败'
 + echo '=== [lld+纯C] 失败'
 + echo '[lld+纯C] 失败'
@@ -74,7 +74,7 @@ LLVM clang: /opt/homebrew/opt/llvm/bin/clang
 + echo '[lld+纯C] -target armv7-apple-ios6.1.0'
 [lld+纯C] -target armv7-apple-ios6.1.0
 + rm -f oldmusicimport
-+ /opt/homebrew/opt/llvm/bin/clang -target armv7-apple-ios6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall main_c.c -fuse-ld=lld -lsqlite3 -lobjc -o oldmusicimport
++ /opt/homebrew/opt/llvm/bin/clang -target armv7-apple-ios6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -fuse-ld=lld -lsqlite3 -lobjc -o oldmusicimport
 + say '[lld+纯C] 失败'
 + echo '=== [lld+纯C] 失败'
 + echo '[lld+纯C] 失败'
@@ -89,7 +89,7 @@ LLVM clang: /opt/homebrew/opt/llvm/bin/clang
 + echo '[lld+Foundation] -arch armv7 -miphoneos-version-min=6.1'
 [lld+Foundation] -arch armv7 -miphoneos-version-min=6.1
 + rm -f oldmusicimport
-+ /opt/homebrew/opt/llvm/bin/clang -arch armv7 -miphoneos-version-min=6.1 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall main.m -fuse-ld=lld -framework Foundation -lsqlite3 -o oldmusicimport
++ /opt/homebrew/opt/llvm/bin/clang -arch armv7 -miphoneos-version-min=6.1 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main.m -fuse-ld=lld -framework Foundation -lsqlite3 -o oldmusicimport
 + say '[lld+Foundation] 失败'
 + echo '=== [lld+Foundation] 失败'
 + echo '[lld+Foundation] 失败'
@@ -100,7 +100,7 @@ LLVM clang: /opt/homebrew/opt/llvm/bin/clang
 + echo '[lld+Foundation] -arch armv7 -mios-version-min=6.1.0'
 [lld+Foundation] -arch armv7 -mios-version-min=6.1.0
 + rm -f oldmusicimport
-+ /opt/homebrew/opt/llvm/bin/clang -arch armv7 -mios-version-min=6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall main.m -fuse-ld=lld -framework Foundation -lsqlite3 -o oldmusicimport
++ /opt/homebrew/opt/llvm/bin/clang -arch armv7 -mios-version-min=6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main.m -fuse-ld=lld -framework Foundation -lsqlite3 -o oldmusicimport
 + say '[lld+Foundation] 失败'
 + echo '=== [lld+Foundation] 失败'
 + echo '[lld+Foundation] 失败'
@@ -111,7 +111,7 @@ LLVM clang: /opt/homebrew/opt/llvm/bin/clang
 + echo '[lld+Foundation] -target armv7-apple-ios6.1.0'
 [lld+Foundation] -target armv7-apple-ios6.1.0
 + rm -f oldmusicimport
-+ /opt/homebrew/opt/llvm/bin/clang -target armv7-apple-ios6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall main.m -fuse-ld=lld -framework Foundation -lsqlite3 -o oldmusicimport
++ /opt/homebrew/opt/llvm/bin/clang -target armv7-apple-ios6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main.m -fuse-ld=lld -framework Foundation -lsqlite3 -o oldmusicimport
 + say '[lld+Foundation] 失败'
 + echo '=== [lld+Foundation] 失败'
 + echo '[lld+Foundation] 失败'
@@ -126,33 +126,39 @@ LLVM clang: /opt/homebrew/opt/llvm/bin/clang
 + echo '[ld-prime+纯C] -arch armv7 -miphoneos-version-min=6.1'
 [ld-prime+纯C] -arch armv7 -miphoneos-version-min=6.1
 + rm -f oldmusicimport
-+ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch armv7 -miphoneos-version-min=6.1 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall main_c.c -lsqlite3 -lobjc -o oldmusicimport
-+ say '[ld-prime+纯C] 失败'
-+ echo '=== [ld-prime+纯C] 失败'
-+ echo '[ld-prime+纯C] 失败'
-[ld-prime+纯C] 失败
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch armv7 -miphoneos-version-min=6.1 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -lsqlite3 -lobjc -o oldmusicimport
++ file oldmusicimport
++ grep -q armv7
++ say '[ld-prime+纯C] 产物不是 armv7'
++ echo '=== [ld-prime+纯C] 产物不是 armv7'
++ echo '[ld-prime+纯C] 产物不是 armv7'
+[ld-prime+纯C] 产物不是 armv7
 + for flags in '"-arch armv7 -miphoneos-version-min=6.1"' '"-arch armv7 -mios-version-min=6.1.0"' '"-target armv7-apple-ios6.1.0"'
 + say '[ld-prime+纯C] -arch armv7 -mios-version-min=6.1.0'
 + echo '=== [ld-prime+纯C] -arch armv7 -mios-version-min=6.1.0'
 + echo '[ld-prime+纯C] -arch armv7 -mios-version-min=6.1.0'
 [ld-prime+纯C] -arch armv7 -mios-version-min=6.1.0
 + rm -f oldmusicimport
-+ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch armv7 -mios-version-min=6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall main_c.c -lsqlite3 -lobjc -o oldmusicimport
-+ say '[ld-prime+纯C] 失败'
-+ echo '=== [ld-prime+纯C] 失败'
-+ echo '[ld-prime+纯C] 失败'
-[ld-prime+纯C] 失败
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch armv7 -mios-version-min=6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -lsqlite3 -lobjc -o oldmusicimport
++ file oldmusicimport
++ grep -q armv7
++ say '[ld-prime+纯C] 产物不是 armv7'
++ echo '=== [ld-prime+纯C] 产物不是 armv7'
++ echo '[ld-prime+纯C] 产物不是 armv7'
+[ld-prime+纯C] 产物不是 armv7
 + for flags in '"-arch armv7 -miphoneos-version-min=6.1"' '"-arch armv7 -mios-version-min=6.1.0"' '"-target armv7-apple-ios6.1.0"'
 + say '[ld-prime+纯C] -target armv7-apple-ios6.1.0'
 + echo '=== [ld-prime+纯C] -target armv7-apple-ios6.1.0'
 + echo '[ld-prime+纯C] -target armv7-apple-ios6.1.0'
 [ld-prime+纯C] -target armv7-apple-ios6.1.0
 + rm -f oldmusicimport
-+ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -target armv7-apple-ios6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall main_c.c -lsqlite3 -lobjc -o oldmusicimport
-+ say '[ld-prime+纯C] 失败'
-+ echo '=== [ld-prime+纯C] 失败'
-+ echo '[ld-prime+纯C] 失败'
-[ld-prime+纯C] 失败
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -target armv7-apple-ios6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -lsqlite3 -lobjc -o oldmusicimport
++ file oldmusicimport
++ grep -q armv7
++ say '[ld-prime+纯C] 产物不是 armv7'
++ echo '=== [ld-prime+纯C] 产物不是 armv7'
++ echo '[ld-prime+纯C] 产物不是 armv7'
+[ld-prime+纯C] 产物不是 armv7
 + return 1
 + '[' 0 = 0 ']'
 + try_build ld-prime+Foundation /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang main.m '-framework Foundation -lsqlite3'
@@ -163,33 +169,39 @@ LLVM clang: /opt/homebrew/opt/llvm/bin/clang
 + echo '[ld-prime+Foundation] -arch armv7 -miphoneos-version-min=6.1'
 [ld-prime+Foundation] -arch armv7 -miphoneos-version-min=6.1
 + rm -f oldmusicimport
-+ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch armv7 -miphoneos-version-min=6.1 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall main.m -framework Foundation -lsqlite3 -o oldmusicimport
-+ say '[ld-prime+Foundation] 失败'
-+ echo '=== [ld-prime+Foundation] 失败'
-+ echo '[ld-prime+Foundation] 失败'
-[ld-prime+Foundation] 失败
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch armv7 -miphoneos-version-min=6.1 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main.m -framework Foundation -lsqlite3 -o oldmusicimport
++ file oldmusicimport
++ grep -q armv7
++ say '[ld-prime+Foundation] 产物不是 armv7'
++ echo '=== [ld-prime+Foundation] 产物不是 armv7'
++ echo '[ld-prime+Foundation] 产物不是 armv7'
+[ld-prime+Foundation] 产物不是 armv7
 + for flags in '"-arch armv7 -miphoneos-version-min=6.1"' '"-arch armv7 -mios-version-min=6.1.0"' '"-target armv7-apple-ios6.1.0"'
 + say '[ld-prime+Foundation] -arch armv7 -mios-version-min=6.1.0'
 + echo '=== [ld-prime+Foundation] -arch armv7 -mios-version-min=6.1.0'
 + echo '[ld-prime+Foundation] -arch armv7 -mios-version-min=6.1.0'
 [ld-prime+Foundation] -arch armv7 -mios-version-min=6.1.0
 + rm -f oldmusicimport
-+ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch armv7 -mios-version-min=6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall main.m -framework Foundation -lsqlite3 -o oldmusicimport
-+ say '[ld-prime+Foundation] 失败'
-+ echo '=== [ld-prime+Foundation] 失败'
-+ echo '[ld-prime+Foundation] 失败'
-[ld-prime+Foundation] 失败
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -arch armv7 -mios-version-min=6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main.m -framework Foundation -lsqlite3 -o oldmusicimport
++ file oldmusicimport
++ grep -q armv7
++ say '[ld-prime+Foundation] 产物不是 armv7'
++ echo '=== [ld-prime+Foundation] 产物不是 armv7'
++ echo '[ld-prime+Foundation] 产物不是 armv7'
+[ld-prime+Foundation] 产物不是 armv7
 + for flags in '"-arch armv7 -miphoneos-version-min=6.1"' '"-arch armv7 -mios-version-min=6.1.0"' '"-target armv7-apple-ios6.1.0"'
 + say '[ld-prime+Foundation] -target armv7-apple-ios6.1.0'
 + echo '=== [ld-prime+Foundation] -target armv7-apple-ios6.1.0'
 + echo '[ld-prime+Foundation] -target armv7-apple-ios6.1.0'
 [ld-prime+Foundation] -target armv7-apple-ios6.1.0
 + rm -f oldmusicimport
-+ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -target armv7-apple-ios6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall main.m -framework Foundation -lsqlite3 -o oldmusicimport
-+ say '[ld-prime+Foundation] 失败'
-+ echo '=== [ld-prime+Foundation] 失败'
-+ echo '[ld-prime+Foundation] 失败'
-[ld-prime+Foundation] 失败
++ /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -target armv7-apple-ios6.1.0 -isysroot /Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-objc-arc -O2 -Wall -include /Users/runner/work/oldmusic-importer/oldmusic-importer/compat.h main.m -framework Foundation -lsqlite3 -o oldmusicimport
++ file oldmusicimport
++ grep -q armv7
++ say '[ld-prime+Foundation] 产物不是 armv7'
++ echo '=== [ld-prime+Foundation] 产物不是 armv7'
++ echo '[ld-prime+Foundation] 产物不是 armv7'
+[ld-prime+Foundation] 产物不是 armv7
 + return 1
 + '[' 0 '!=' 1 ']'
 + fail compile

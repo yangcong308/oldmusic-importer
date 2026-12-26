@@ -1,13 +1,13 @@
-d: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libsystem_trace.tbd) built for iOS Simulator
+honeOS9.3.sdk/usr/lib/system/libsystem_networkextension.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libsystem_notify.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libsystem_platform.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libsystem_pthread.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libsystem_sandbox.tbd) built for iOS Simulator
+ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libsystem_trace.tbd) built for iOS Simulator
 ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libunwind.tbd) built for iOS Simulator
 ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libvminterpose.tbd) built for iOS Simulator
 ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libxpc.tbd) built for iOS Simulator
-Undefined symbols for architecture armv7:
-  "_strcmp", referenced from:
-      _main in main_c-cfa472.o
-ld: symbol(s) not found for architecture armv7
-clang: error: linker command failed with exit code 1 (use -v to see invocation)
-=== [ld-prime+纯C] 失败
+=== [ld-prime+纯C] 产物不是 armv7
 === [ld-prime+Foundation] -arch armv7 -miphoneos-version-min=6.1
 ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libSystem.tbd) built for iOS Simulator
 ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libsqlite3.tbd) built for iOS Simulator
@@ -47,12 +47,7 @@ ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldm
 ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libunwind.tbd) built for iOS Simulator
 ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libvminterpose.tbd) built for iOS Simulator
 ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libxpc.tbd) built for iOS Simulator
-Undefined symbols for architecture armv7:
-  "_strcmp", referenced from:
-      _main in main-603f5d.o
-ld: symbol(s) not found for architecture armv7
-clang: error: linker command failed with exit code 1 (use -v to see invocation)
-=== [ld-prime+Foundation] 失败
+=== [ld-prime+Foundation] 产物不是 armv7
 === [ld-prime+Foundation] -arch armv7 -mios-version-min=6.1.0
 ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libSystem.tbd) built for iOS Simulator
 ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libsqlite3.tbd) built for iOS Simulator
@@ -92,12 +87,7 @@ ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldm
 ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libunwind.tbd) built for iOS Simulator
 ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libvminterpose.tbd) built for iOS Simulator
 ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libxpc.tbd) built for iOS Simulator
-Undefined symbols for architecture armv7:
-  "_strcmp", referenced from:
-      _main in main-03f292.o
-ld: symbol(s) not found for architecture armv7
-clang: error: linker command failed with exit code 1 (use -v to see invocation)
-=== [ld-prime+Foundation] 失败
+=== [ld-prime+Foundation] 产物不是 armv7
 === [ld-prime+Foundation] -target armv7-apple-ios6.1.0
 ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libSystem.tbd) built for iOS Simulator
 ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libsqlite3.tbd) built for iOS Simulator
@@ -137,10 +127,5 @@ ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldm
 ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libunwind.tbd) built for iOS Simulator
 ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libvminterpose.tbd) built for iOS Simulator
 ld: warning: building for iOS, but linking in .tbd file (/Users/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/system/libxpc.tbd) built for iOS Simulator
-Undefined symbols for architecture armv7:
-  "_strcmp", referenced from:
-      _main in main-c62143.o
-ld: symbol(s) not found for architecture armv7
-clang: error: linker command failed with exit code 1 (use -v to see invocation)
-=== [ld-prime+Foundation] 失败
+=== [ld-prime+Foundation] 产物不是 armv7
 === 失败：compile
