@@ -6,23 +6,79 @@ LLVMCFG="$(command -v llvm-config || ls /usr/bin/llvm-config-* 2>/dev/null | hea
 echo "llvm-config = $LLVMCFG"
 [ -n "$LLVMCFG" ] || { echo NO_LLVM_CONFIG; exit 1; }
 
-# cctools 的 configure 硬要 libBlocksRuntime（只检查 _Block_release）。
-# 没装就自建一个最小替身库，满足 configure/link，不影响 ld64 本身。
+STUB="$PWD/stub"
+mkdir -p "$STUB/include/dispatch"
+
+# --- libBlocksRuntime 替身（configure 只探 _Block_release）---
 if ! ldconfig -p 2>/dev/null | grep -qi 'libBlocksRuntime'; then
-  echo "--- 自建 blocksruntime 替身 ---"
-  mkdir -p blockstub
-  cat > blockstub/blocks.c <<'C'
-#include <stdlib.h>
+  echo "--- 自建 libBlocksRuntime 替身 ---"
+  cat > "$STUB/blocks.c" <<'C'
 void *_Block_copy(const void *a) { return (void *)a; }
 void _Block_release(const void *a) { (void)a; }
 void *_NSConcreteStackBlock[32];
 void *_NSConcreteGlobalBlock[32];
 C
-  clang -shared -fPIC blockstub/blocks.c -o blockstub/libBlocksRuntime.so || { echo BLOCKSTUB_FAIL; exit 1; }
-  export LDFLAGS="-L$PWD/blockstub ${LDFLAGS:-}"
-  export CPPFLAGS="-I$PWD/blockstub ${CPPFLAGS:-}"
-  echo "blockstub ok: $(ls -l blockstub/libBlocksRuntime.so | awk '{print $5}') 字节"
+  clang -shared -fPIC "$STUB/blocks.c" -o "$STUB/libBlocksRuntime.so" || { echo BLOCKSTUB_FAIL; exit 1; }
+else
+  echo "系统已有 libBlocksRuntime"
 fi
+
+# --- libdispatch 替身（configure 探 dispatch_once；ld64 用它做并行，串行实现即可）---
+if ! ldconfig -p 2>/dev/null | grep -qi 'libdispatch'; then
+  echo "--- 自建 libdispatch 替身 ---"
+  cat > "$STUB/dispatch.c" <<'C'
+#include <stddef.h>
+typedef void (^dispatch_block_t)(void);
+typedef void (^dispatch_apply_t)(size_t);
+
+void dispatch_once(long *pred, dispatch_block_t block) { if (!*pred) { *pred = 1; block(); } }
+void dispatch_once_f(long *pred, void *ctx, void (*fn)(void *)) { if (!*pred) { *pred = 1; fn(ctx); } }
+void *dispatch_get_global_queue(long id, unsigned long flags) { (void)id; (void)flags; return (void *)0; }
+void *dispatch_get_main_queue(void) { return (void *)0; }
+void dispatch_apply(size_t n, void *q, dispatch_apply_t b) { (void)q; for (size_t i = 0; i < n; i++) b(i); }
+void dispatch_async(void *q, dispatch_block_t b) { (void)q; b(); }
+void dispatch_sync(void *q, dispatch_block_t b) { (void)q; b(); }
+void *dispatch_group_create(void) { return (void *)0; }
+void dispatch_group_async(void *g, void *q, dispatch_block_t b) { (void)g; (void)q; b(); }
+void dispatch_group_enter(void *g) { (void)g; }
+void dispatch_group_leave(void *g) { (void)g; }
+long dispatch_group_wait(void *g, unsigned long long t) { (void)g; (void)t; return 0; }
+void dispatch_retain(void *o) { (void)o; }
+void dispatch_release(void *o) { (void)o; }
+C
+  clang -shared -fPIC -fblocks "$STUB/dispatch.c" -o "$STUB/libdispatch.so" \
+    -L"$STUB" -lBlocksRuntime || { echo DISPATCHSTUB_FAIL; exit 1; }
+  cat > "$STUB/include/dispatch/dispatch.h" <<'H'
+#ifndef _STUB_DISPATCH_H
+#define _STUB_DISPATCH_H
+#include <stddef.h>
+typedef void (^dispatch_block_t)(void);
+typedef void (^dispatch_apply_t)(size_t);
+void dispatch_once(long *pred, dispatch_block_t block);
+void dispatch_once_f(long *pred, void *ctx, void (*fn)(void *));
+void *dispatch_get_global_queue(long id, unsigned long flags);
+void *dispatch_get_main_queue(void);
+void dispatch_apply(size_t n, void *q, dispatch_apply_t b);
+void dispatch_async(void *q, dispatch_block_t b);
+void dispatch_sync(void *q, dispatch_block_t b);
+void *dispatch_group_create(void);
+void dispatch_group_async(void *g, void *q, dispatch_block_t b);
+void dispatch_group_enter(void *g);
+void dispatch_group_leave(void *g);
+long dispatch_group_wait(void *g, unsigned long long t);
+void dispatch_retain(void *o);
+void dispatch_release(void *o);
+#define DISPATCH_TIME_FOREVER (~0ull)
+#define DISPATCH_QUEUE_PRIORITY_DEFAULT 0
+#endif
+H
+else
+  echo "系统已有 libdispatch"
+fi
+
+export LDFLAGS="-L$STUB ${LDFLAGS:-}"
+export CPPFLAGS="-I$STUB/include ${CPPFLAGS:-}"
+echo "stub 目录："; ls -l "$STUB" | head
 
 cd "$CT/cctools" || { echo NO_CCTOOLS_DIR; ls -la "$CT" 2>/dev/null; exit 1; }
 
@@ -32,18 +88,15 @@ echo "--- configure ---"
   --target=arm-apple-darwin \
   --with-llvm-config="$LLVMCFG" \
   --disable-dependency-tracking \
-  2>&1 | tail -40
-RC=${PIPESTATUS[0]}
-echo "configure exit=$RC"
+  2>&1 | tail -30
+
+echo "--- 检查 Makefile ---"
 [ -f Makefile ] || { echo CONFIGURE_FAILED; exit 1; }
 
 echo "--- make ---"
-make -j"$(nproc)" 2>&1 | tail -150
-echo "make rc=${PIPESTATUS[0]}"
-
+make -j"$(nproc)" 2>&1 | tail -160
 echo "--- install ---"
 make install 2>&1 | tail -20
-echo "install rc=${PIPESTATUS[0]}"
 
 echo "--- bin 目录 ---"
 ls -l "$CT/install/bin" 2>&1 | head -30
