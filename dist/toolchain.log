@@ -1,43 +1,12 @@
 Reading package lists...
 Building dependency tree...
 Reading state information...
-Solving dependencies...
-The following NEW packages will be installed:
-  clang lld
-0 upgraded, 2 newly installed, 0 to remove and 106 not upgraded.
-Need to get 7428 B of archives.
-After this operation, 41.0 kB of additional disk space will be used.
-Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
-Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 clang amd64 1:21.1.6-71 [3904 B]
-Get:3 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 lld amd64 1:21.1.6-71 [3524 B]
-Fetched 7428 B in 0s (88.5 kB/s)
-Selecting previously unselected package clang.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214874 files and directories currently installed.)
-Preparing to unpack .../clang_1%3a21.1.6-71_amd64v3.deb ...
-Unpacking clang (1:21.1.6-71) ...
-Selecting previously unselected package lld:amd64.
-Preparing to unpack .../lld_1%3a21.1.6-71_amd64v3.deb ...
-Unpacking lld:amd64 (1:21.1.6-71) ...
-Setting up lld:amd64 (1:21.1.6-71) ...
-Setting up clang (1:21.1.6-71) ...
-Processing triggers for man-db (2.13.1-1build1) ...
-Not building database; man-db/auto-update is not 'true'.
-
-Running kernel seems to be up-to-date.
-
-Restarting services...
-
-Service restarts being deferred:
- systemctl restart hosted-compute-agent.service
-
-No containers need to be restarted.
-
-No user sessions are running outdated binaries.
-
-No VM guests are running outdated hypervisor (qemu) binaries on this host.
-TOOLCHAIN_OK
+E: Unable to locate package lld-13
+TOOLCHAIN_FAIL
 Ubuntu clang version 21.1.8 (6ubuntu1)
 Target: x86_64-pc-linux-gnu
 Thread model: posix
 InstalledDir: /usr/lib/llvm-21/bin
-lrwxrwxrwx 1 root root 11 Mar 19  2026 /usr/bin/ld64.lld -> ld64.lld-21
+lrwxrwxrwx 1 root root 27 Jan 31  2026 /usr/bin/ld64.lld-20 -> ../lib/llvm-20/bin/ld64.lld
+lrwxrwxrwx 1 root root 27 Mar 18  2026 /usr/bin/ld64.lld-21 -> ../lib/llvm-21/bin/ld64.lld
+lrwxrwxrwx 1 root root 27 Mar 31  2026 /usr/bin/ld64.lld-22 -> ../lib/llvm-22/bin/ld64.lld

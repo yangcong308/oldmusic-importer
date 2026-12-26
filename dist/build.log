@@ -1,24 +1,9 @@
 === SDK(headers) = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
-=== clang: /usr/bin/clang
-Ubuntu clang version 21.1.8 (6ubuntu1)
-Target: x86_64-pc-linux-gnu
-Thread model: posix
-InstalledDir: /usr/lib/llvm-21/bin
-=== ld64.lld: /usr/bin/ld64.lld
-=== [lld+stubs+target] /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
-ld64.lld: error: missing or unsupported -arch armv7
-clang: error: linker command failed with exit code 1 (use -v to see invocation)
-=== [lld+stubs+target] 失败
-=== [lld+stubs+minflag] /usr/bin/clang -arch armv7 -miphoneos-version-min=6.1 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
-clang: error: unsupported option '-arch' for target 'x86_64-pc-linux-gnu'
-clang: error: unsupported option '-mios-version-min=' for target 'x86_64-pc-linux-gnu'
-=== [lld+stubs+minflag] 失败
-=== [lld+stubs+nostart] /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -nostartfiles -Wl,-e,_main -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
-ld64.lld: error: missing or unsupported -arch armv7
-clang: error: linker command failed with exit code 1 (use -v to see invocation)
-=== [lld+stubs+nostart] 失败
-=== [lld+SDKlibs] /usr/bin/clang -target armv7-apple-ios6.1.0 -fuse-ld=lld -isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c -lsqlite3 -lobjc -o /home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
-ld64.lld: error: missing or unsupported -arch armv7
-clang: error: linker command failed with exit code 1 (use -v to see invocation)
-=== [lld+SDKlibs] 失败
+=== clang: Ubuntu clang version 21.1.8 (6ubuntu1)
+=== 安装 lld-13
+Reading package lists...
+Building dependency tree...
+Reading state information...
+E: Unable to locate package lld-13
+=== lld-13 安装失败
 === 失败：compile
