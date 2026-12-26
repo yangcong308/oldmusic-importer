@@ -1,0 +1,7 @@
+E: Unable to locate package libdispatch-dev
+APT_FAIL
+/usr/bin/clang
+Ubuntu clang version 21.1.8 (6ubuntu1)
+/usr/bin/llvm-config-20
+/usr/bin/llvm-config-21
+/usr/bin/llvm-config-22

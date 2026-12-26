@@ -1,1 +1,1 @@
-FAIL: compile
+FAIL: no-ld64

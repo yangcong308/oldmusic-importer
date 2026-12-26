@@ -1,9 +1,4 @@
-=== SDK(headers) = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
-=== clang: Ubuntu clang version 21.1.8 (6ubuntu1)
-=== 安装 lld-13
-Reading package lists...
-Building dependency tree...
-Reading state information...
-E: Unable to locate package lld-13
-=== lld-13 安装失败
-=== 失败：compile
+=== SDK = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
+find: ‘/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install’: No such file or directory
+ls: cannot access 'ct/install/bin': No such file or directory
+=== 失败：no-ld64

@@ -3,7 +3,7 @@
 + LOG=/home/runner/work/oldmusic-importer/oldmusic-importer/build_raw.log
 + :
 ++ date -u +%H:%M:%S
-+ echo 'RUNNING 08:33:48'
++ echo 'RUNNING 08:44:13'
 + SDK=
 + for cand in iPhoneOS6.1.sdk iPhoneOS7.1.sdk iPhoneOS8.4.sdk iPhoneOS9.3.sdk iPhoneOS10.3.sdk
 + '[' -d sdks/iPhoneOS6.1.sdk ']'
@@ -16,60 +16,31 @@
 + SDK=/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
 + break
 + '[' -n /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk ']'
-+ say 'SDK(headers) = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk'
-+ echo '=== SDK(headers) = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk'
-+ echo 'SDK(headers) = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk'
-SDK(headers) = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
-++ command -v clang
-+ CLANG=/usr/bin/clang
-+ '[' -n /usr/bin/clang ']'
-++ /usr/bin/clang --version
++ say 'SDK = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk'
++ echo '=== SDK = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk'
++ echo 'SDK = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk'
+SDK = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
++ LD=
++ for cand in ct/install/bin/arm-apple-darwin-ld ct/install/bin/ld ct/install/bin/arm-apple-darwin-ld64
++ '[' -x ct/install/bin/arm-apple-darwin-ld ']'
++ for cand in ct/install/bin/arm-apple-darwin-ld ct/install/bin/ld ct/install/bin/arm-apple-darwin-ld64
++ '[' -x ct/install/bin/ld ']'
++ for cand in ct/install/bin/arm-apple-darwin-ld ct/install/bin/ld ct/install/bin/arm-apple-darwin-ld64
++ '[' -x ct/install/bin/arm-apple-darwin-ld64 ']'
++ '[' -z '' ']'
+++ find /home/runner/work/oldmusic-importer/oldmusic-importer/ct -type f -name 'arm-apple-darwin*-ld*' -perm -u+x
 ++ head -1
-+ say 'clang: Ubuntu clang version 21.1.8 (6ubuntu1)'
-+ echo '=== clang: Ubuntu clang version 21.1.8 (6ubuntu1)'
-+ echo 'clang: Ubuntu clang version 21.1.8 (6ubuntu1)'
-clang: Ubuntu clang version 21.1.8 (6ubuntu1)
-+ command -v ld64.lld-13
-+ say '安装 lld-13'
-+ echo '=== 安装 lld-13'
-+ echo '安装 lld-13'
-安装 lld-13
-+ sudo apt-get install -y lld-13
-+ say 'lld-13 安装失败'
-+ echo '=== lld-13 安装失败'
-+ echo 'lld-13 安装失败'
-lld-13 安装失败
-+ for L in /usr/bin/ld64.lld-13 /usr/bin/ld64.lld-12 /usr/bin/ld64.lld /usr/bin/ld64.lld-11
-+ '[' -x /usr/bin/ld64.lld-13 ']'
-+ for L in /usr/bin/ld64.lld-13 /usr/bin/ld64.lld-12 /usr/bin/ld64.lld /usr/bin/ld64.lld-11
-+ '[' -x /usr/bin/ld64.lld-12 ']'
-+ for L in /usr/bin/ld64.lld-13 /usr/bin/ld64.lld-12 /usr/bin/ld64.lld /usr/bin/ld64.lld-11
-+ '[' -x /usr/bin/ld64.lld ']'
-+ for L in /usr/bin/ld64.lld-13 /usr/bin/ld64.lld-12 /usr/bin/ld64.lld /usr/bin/ld64.lld-11
-+ '[' -x /usr/bin/ld64.lld-11 ']'
-+ STUBS='/home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.B.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libobjc.A.dylib.tbd /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libsqlite3.dylib.tbd'
-+ COMMON='-isysroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -fno-stack-protector -O2 -Wall -include /home/runner/work/oldmusic-importer/oldmusic-importer/compat.h main_c.c'
-+ OUT=/home/runner/work/oldmusic-importer/oldmusic-importer/oldmusicimport
-+ OK=0
-+ for L in /usr/bin/ld64.lld-13 /usr/bin/ld64.lld-12 /usr/bin/ld64.lld-11 /usr/bin/ld64.lld
-+ '[' -x /usr/bin/ld64.lld-13 ']'
-+ continue
-+ for L in /usr/bin/ld64.lld-13 /usr/bin/ld64.lld-12 /usr/bin/ld64.lld-11 /usr/bin/ld64.lld
-+ '[' -x /usr/bin/ld64.lld-12 ']'
-+ continue
-+ for L in /usr/bin/ld64.lld-13 /usr/bin/ld64.lld-12 /usr/bin/ld64.lld-11 /usr/bin/ld64.lld
-+ '[' -x /usr/bin/ld64.lld-11 ']'
-+ continue
-+ for L in /usr/bin/ld64.lld-13 /usr/bin/ld64.lld-12 /usr/bin/ld64.lld-11 /usr/bin/ld64.lld
-+ '[' -x /usr/bin/ld64.lld ']'
-+ continue
-+ '[' 0 = 1 ']'
-+ fail compile
-+ say 失败：compile
-+ echo '=== 失败：compile'
-+ echo 失败：compile
-失败：compile
-+ echo 'FAIL: compile'
++ LD=
++ '[' -n '' ']'
++ find /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install -maxdepth 3
++ ls ct/install/bin
++ fail no-ld64
++ say 失败：no-ld64
++ echo '=== 失败：no-ld64'
++ echo 失败：no-ld64
+失败：no-ld64
++ echo 'FAIL: no-ld64'
 + exec_tail
 + tail -c 24000 /home/runner/work/oldmusic-importer/oldmusic-importer/build_raw.log
 + exit 1
+CI_EXIT=1
