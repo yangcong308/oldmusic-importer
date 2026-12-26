@@ -3,7 +3,7 @@
 + LOG=/home/runner/work/oldmusic-importer/oldmusic-importer/build_raw.log
 + :
 ++ date -u +%H:%M:%S
-+ echo 'RUNNING 08:44:13'
++ echo 'RUNNING 08:46:59'
 + SDK=
 + for cand in iPhoneOS6.1.sdk iPhoneOS7.1.sdk iPhoneOS8.4.sdk iPhoneOS9.3.sdk iPhoneOS10.3.sdk
 + '[' -d sdks/iPhoneOS6.1.sdk ']'
@@ -27,13 +27,12 @@ SDK = /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
 + '[' -x ct/install/bin/ld ']'
 + for cand in ct/install/bin/arm-apple-darwin-ld ct/install/bin/ld ct/install/bin/arm-apple-darwin-ld64
 + '[' -x ct/install/bin/arm-apple-darwin-ld64 ']'
-+ '[' -z '' ']'
++ '[' -n '' ']'
 ++ find /home/runner/work/oldmusic-importer/oldmusic-importer/ct -type f -name 'arm-apple-darwin*-ld*' -perm -u+x
 ++ head -1
 + LD=
 + '[' -n '' ']'
 + find /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install -maxdepth 3
-+ ls ct/install/bin
 + fail no-ld64
 + say 失败：no-ld64
 + echo '=== 失败：no-ld64'
