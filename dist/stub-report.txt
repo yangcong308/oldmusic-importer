@@ -1,0 +1,5 @@
+STUB_OK libSystem.B.dylib install_name=/usr/lib/libSystem.B.dylib symbols=7089 extra=1 bytes=236202 tbd_files=33
+STUB_OK libobjc.A.dylib install_name=/usr/lib/libobjc.A.dylib symbols=272 extra=0 bytes=13426 tbd_files=1
+STUB_OK Foundation.dylib install_name=/System/Library/Frameworks/Foundation.framework/Foundation symbols=4737 extra=0 bytes=213619 tbd_files=4
+STUB_OK UIKit.dylib install_name=/System/Library/Frameworks/UIKit.framework/UIKit symbols=5835 extra=2 bytes=306486 tbd_files=2
+STUB_OK CoreGraphics.dylib install_name=/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics symbols=1761 extra=0 bytes=70398 tbd_files=1

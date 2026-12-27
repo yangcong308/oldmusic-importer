@@ -8,11 +8,14 @@
   1) magic 0xfeedface / cputype ARM(12) / cpusubtype armv7(9) / filetype MH_EXECUTE(2)
   2) 有 LC_MAIN，且其入口 vm 等于符号表里 _start 的地址
   3) 没有 LC_UNIXTHREAD（历史上误注入的双入口）
-  4) LC_LOAD_DYLIB 只有 /usr/lib/libSystem.B.dylib
+  4) LC_LOAD_DYLIB 与期望清单一致（环境变量 OM_EXPECT_DYLIBS 给出，逗号分隔；
+     未给出时只要求至少有一条依赖）。旧版只允许 libSystem 一条，那是错的：
+     UIKit/Foundation 不预加载，缺依赖就会 Symbol not found。
   5) 存在 __objc_imageinfo（版本字段为 0）、__objc_classlist、__objc_selrefs 非空
   6) 存在 LC_DYLD_INFO(_ONLY)（运行时绑定表来源）
 另外打印：全部未定义符号（按前缀分组）、ObjC 类引用清单、_exit 的符号状态。
 """
+import os
 import struct
 import sys
 
@@ -153,8 +156,17 @@ def main(path, assert_mode):
     print("\n== 依赖库 ==")
     for d in dylibs:
         print("  " + d)
-    if dylibs != ["/usr/lib/libSystem.B.dylib"]:
-        fails.append("LC_LOAD_DYLIB 不是仅 libSystem：%s" % dylibs)
+    expect = [e.strip() for e in os.environ.get("OM_EXPECT_DYLIBS", "").replace(";", ",").split(",") if e.strip()]
+    print("  期望：%s" % (", ".join(expect) if expect else "(未设置 OM_EXPECT_DYLIBS)"))
+    if expect:
+        missing = [e for e in expect if e not in dylibs]
+        extra = [d for d in dylibs if d not in expect]
+        if missing:
+            fails.append("缺少依赖库：%s" % missing)
+        if extra:
+            fails.append("出现期望外的依赖库：%s" % extra)
+    elif not dylibs:
+        fails.append("没有任何 LC_LOAD_DYLIB")
     if unixthread:
         fails.append("存在 LC_UNIXTHREAD")
     if not has_dyld_info:

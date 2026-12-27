@@ -1,0 +1,14 @@
+# 手工补登记的系统符号（.tbd 缺失，但属于该库的公开导出）
+#
+# 背景：theos/sdks 的 iPhoneOS9.3.sdk 是从真机 dylib 反导出的 tbd，导出表并不完整。
+# 已实测缺项（不是"符号不存在"，而是 tbd 没登记）：
+#   * _memset        —— libsystem_c.tbd 里只有 _memset_s / _memmem，没有 _memset
+#   * _OBJC_CLASS_$_UIFont —— UIKit.tbd 的 objc-classes 里没有 _UIFont
+# 因此这两个符号用本文件显式登记归属，链出来的 LC_LOAD_DYLIB 与实际运行时一致。
+#
+# 格式：<Mach-O 符号> <库短名，取值：libSystem.B / libobjc.A / UIKit / Foundation / CoreGraphics>
+# 说明列可选，写在第二列之后不影响解析。
+
+_memset                                    libSystem.B   # 由 libsystem_c.dylib 提供，libSystem.B 转发
+_OBJC_CLASS_$_UIFont                       UIKit         # UIKit 公开类 UIFont
+_OBJC_METACLASS_$_UIFont                   UIKit         # 同上，元类符号

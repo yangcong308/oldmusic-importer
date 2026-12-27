@@ -1,0 +1,128 @@
+# 来源：oldmusicimport4 的未定义符号（n_type & N_TYPE == N_UNDF）
+
+## 参与审计的 SDK 存根（/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk）
+库              platform       min-ver   cur-ver    导出符号数       install-name
+libSystem.B    ios            -         1226.10.1  7           /usr/lib/libSystem.B.dylib
+libobjc.A      ios            -         228        264         /usr/lib/libobjc.A.dylib
+UIKit          ios            -         3512.60.12 1751        /System/Library/Frameworks/UIKit.framework/UIKit
+Foundation     ios            -         1290       686         /System/Library/Frameworks/Foundation.framework/Foundation
+CoreGraphics   ios            -         1033.4     1761        /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
+
+## 总量：未定义符号 76 个
+
+## 逐个符号的来源
+符号                                           提供者（.tbd 依据）
+_CC_SHA256_Final                             [NONE]
+_CC_SHA256_Init                              [NONE]
+_CC_SHA256_Update                            [NONE]
+_CGRectZero                                  CoreGraphics
+_NSFileModificationDate                      Foundation
+_NSFileSize                                  Foundation
+_NSHomeDirectory                             Foundation
+_NSStringFromCGRect                          UIKit
+_NSTemporaryDirectory                        Foundation
+_OBJC_CLASS_$_NSArray                        [NONE]
+_OBJC_CLASS_$_NSAutoreleasePool              Foundation
+_OBJC_CLASS_$_NSBundle                       Foundation
+_OBJC_CLASS_$_NSData                         [NONE]
+_OBJC_CLASS_$_NSDate                         [NONE]
+_OBJC_CLASS_$_NSDateFormatter                Foundation
+_OBJC_CLASS_$_NSDictionary                   [NONE]
+_OBJC_CLASS_$_NSFileManager                  Foundation
+_OBJC_CLASS_$_NSLock                         Foundation
+_OBJC_CLASS_$_NSMutableArray                 [NONE]
+_OBJC_CLASS_$_NSMutableDictionary            [NONE]
+_OBJC_CLASS_$_NSMutableString                Foundation
+_OBJC_CLASS_$_NSNumber                       Foundation
+_OBJC_CLASS_$_NSObject                       libobjc.A
+_OBJC_CLASS_$_NSProcessInfo                  Foundation
+_OBJC_CLASS_$_NSString                       Foundation
+_OBJC_CLASS_$_NSThread                       Foundation
+_OBJC_CLASS_$_NSUserDefaults                 [NONE]
+_OBJC_CLASS_$_UIAlertView                    UIKit
+_OBJC_CLASS_$_UIBarButtonItem                UIKit
+_OBJC_CLASS_$_UIButton                       UIKit
+_OBJC_CLASS_$_UIColor                        UIKit
+_OBJC_CLASS_$_UIFont                         [DECLARED:UIKit]（tbd 缺项，按公开 API 归属手工登记）
+_OBJC_CLASS_$_UILabel                        UIKit
+_OBJC_CLASS_$_UINavigationController         UIKit
+_OBJC_CLASS_$_UIProgressView                 UIKit
+_OBJC_CLASS_$_UIResponder                    UIKit
+_OBJC_CLASS_$_UIScreen                       UIKit
+_OBJC_CLASS_$_UISwitch                       UIKit
+_OBJC_CLASS_$_UITableViewCell                UIKit
+_OBJC_CLASS_$_UITableViewController          UIKit
+_OBJC_CLASS_$_UITextView                     UIKit
+_OBJC_CLASS_$_UIViewController               UIKit
+_OBJC_CLASS_$_UIWindow                       UIKit
+_OBJC_METACLASS_$_NSObject                   libobjc.A
+_OBJC_METACLASS_$_UIResponder                UIKit
+_OBJC_METACLASS_$_UITableViewController      UIKit
+_OBJC_METACLASS_$_UIViewController           UIKit
+_UIApplicationMain                           UIKit
+___CFConstantStringClassReference            [NONE]
+___error                                     [NONE]
+___floatundidf                               [NONE]
+__objc_empty_cache                           libobjc.A
+_access                                      [NONE]
+_close                                       [NONE]
+_exit                                        [NONE]
+_fflush                                      [NONE]
+_fopen                                       [NONE]
+_fprintf                                     [NONE]
+_fsync                                       [NONE]
+_getpid                                      [NONE]
+_memset                                      [DECLARED:libSystem.B]（tbd 缺项，按公开 API 归属手工登记）
+_objc_enumerationMutation                    libobjc.A
+_objc_msgSend                                libobjc.A
+_objc_msgSendSuper2                          libobjc.A
+_objc_msgSend_stret                          libobjc.A
+_open                                        [NONE]
+_read                                        [NONE]
+_rename                                      [NONE]
+_stat                                        [NONE]
+_statfs                                      [NONE]
+_strerror                                    [NONE]
+_time                                        [NONE]
+_uname                                       [NONE]
+_unlink                                      [NONE]
+_write                                       [NONE]
+dyld_stub_binder                             [NONE]
+
+## 摘要
+未定义符号总数: 76
+唯一来源: 44
+多库同时导出: 0
+找不到来源: 32
+  MISSING _CC_SHA256_Final
+  MISSING _CC_SHA256_Init
+  MISSING _CC_SHA256_Update
+  MISSING _OBJC_CLASS_$_NSArray
+  MISSING _OBJC_CLASS_$_NSData
+  MISSING _OBJC_CLASS_$_NSDate
+  MISSING _OBJC_CLASS_$_NSDictionary
+  MISSING _OBJC_CLASS_$_NSMutableArray
+  MISSING _OBJC_CLASS_$_NSMutableDictionary
+  MISSING _OBJC_CLASS_$_NSUserDefaults
+  MISSING ___CFConstantStringClassReference
+  MISSING ___error
+  MISSING ___floatundidf
+  MISSING _access
+  MISSING _close
+  MISSING _exit
+  MISSING _fflush
+  MISSING _fopen
+  MISSING _fprintf
+  MISSING _fsync
+  MISSING _getpid
+  MISSING _open
+  MISSING _read
+  MISSING _rename
+  MISSING _stat
+  MISSING _statfs
+  MISSING _strerror
+  MISSING _time
+  MISSING _uname
+  MISSING _unlink
+  MISSING _write
+  MISSING dyld_stub_binder

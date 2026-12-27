@@ -81,10 +81,29 @@ for src in src4/crt0.S src4/main.m src4/OMCore.m src4/OMRoot.m src4/OMBrowse.m s
 done
 say "目标文件：$OBJS"
 
-# ---------- 4. 造 libSystem 存根 + 链接 ----------
-sect "4. 链接"
-python3 stubs/mkdylib.py "$ROOT/stubs/libSystem.armv7.dylib" >> "$LOG" 2>&1 || fail mkdylib
-SYSLIB="$ROOT/stubs/libSystem.armv7.dylib"
+# ---------- 4. 按 SDK .tbd 造 5 个存根 + 严格两级绑定链接 ----------
+sect "4. 存根与链接"
+STUBDIR="$ROOT/build/stubs"
+rm -rf "$STUBDIR"; mkdir -p "$STUBDIR"
+export OM_EXPECT_DYLIBS="/usr/lib/libSystem.B.dylib,/usr/lib/libobjc.A.dylib,/System/Library/Frameworks/Foundation.framework/Foundation,/System/Library/Frameworks/UIKit.framework/UIKit,/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics"
+: > dist/stub-report.txt
+
+mkstub() { # $1=tbd 相对路径  $2=库短名  $3=输出文件名
+  if ! python3 scripts/mkstub4.py --sdk "$SDK" --tbd "$SDK/$1" --expand-reexports \
+      --lib-key "$2" --extra-symbols scripts/stub_extra_symbols.txt \
+      --out "$STUBDIR/$3" >> dist/stub-report.txt 2>&1; then
+    tail -5 dist/stub-report.txt >> "$LOG" 2>&1
+    fail "mkstub:$2"
+  fi
+  say "$(grep "^STUB_OK $3" dist/stub-report.txt | tail -1)"
+}
+mkstub usr/lib/libSystem.B.tbd                            libSystem.B  libSystem.B.dylib
+mkstub usr/lib/libobjc.A.tbd                             libobjc.A    libobjc.A.dylib
+mkstub System/Library/Frameworks/Foundation.framework/Foundation.tbd  Foundation   Foundation.dylib
+mkstub System/Library/Frameworks/UIKit.framework/UIKit.tbd            UIKit        UIKit.dylib
+mkstub System/Library/Frameworks/CoreGraphics.framework/CoreGraphics.tbd CoreGraphics CoreGraphics.dylib
+STUBS="$STUBDIR/libSystem.B.dylib $STUBDIR/libobjc.A.dylib $STUBDIR/Foundation.dylib $STUBDIR/UIKit.dylib $STUBDIR/CoreGraphics.dylib"
+
 OUT="$ROOT/build/oldmusicimport4"
 
 try_link() {
@@ -108,29 +127,19 @@ try_link() {
 }
 
 OK=0
+# 主方案：不加 -undefined dynamic_lookup。所有符号都必须在 5 个存根里找到定义，
+# 这样 ld64 才会写出"符号 -> 具体库序号"的两级绑定，而不是平坦查找。
 # shellcheck disable=SC2086
-try_link "platform_version+syslibroot" "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup \
-  -e _start -pie -syslibroot "$SDK" -L"$SDK/usr/lib" -L"$SDK/usr/lib/system" \
-  -o "$OUT" $OBJS "$SYSLIB" && OK=1
+try_link "twolevel+stubs" "$LD" -arch armv7 -platform_version ios 6.1 6.1 \
+  -e _start -pie -o "$OUT" $OBJS $STUBS && OK=1
 if [ "$OK" = 0 ]; then
+  # 兜底（会被 bind_audit 判为 FLAT_LOOKUP，仅用于诊断，不当作通过）
   # shellcheck disable=SC2086
-  try_link "platform_version" "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup \
-    -e _start -pie -o "$OUT" $OBJS "$SYSLIB" && OK=1
+  try_link "twolevel+stubs+dynamic_lookup" "$LD" -arch armv7 -platform_version ios 6.1 6.1 \
+    -undefined dynamic_lookup -e _start -pie -o "$OUT" $OBJS $STUBS && OK=1
 fi
 if [ "$OK" = 0 ]; then
-  # shellcheck disable=SC2086
-  try_link "ios_version_min+syslibroot" "$LD" -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup \
-    -e _start -pie -syslibroot "$SDK" -L"$SDK/usr/lib" -L"$SDK/usr/lib/system" \
-    -o "$OUT" $OBJS "$SYSLIB" && OK=1
-fi
-if [ "$OK" = 0 ]; then
-  # shellcheck disable=SC2086
-  try_link "platform_version+nopie" "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup \
-    -e _start -no_pie -syslibroot "$SDK" -L"$SDK/usr/lib" \
-    -o "$OUT" $OBJS "$SYSLIB" && OK=1
-fi
-if [ "$OK" = 0 ]; then
-  say "--- 诊断：最后一次 ld 输出尾部 ---"
+  say "--- 诊断：ld 输出尾部 ---"
   tail -40 "$LOG" >> "$LOG"
   fail link
 fi
@@ -138,6 +147,17 @@ fi
 python3 scripts/macho_inspect4.py "$OUT" > dist/macho-report.txt 2>&1
 python3 scripts/macho_inspect4.py "$OUT" --assert >> dist/macho-report.txt 2>&1 || fail macho-assert
 say "link 策略 = $(cat dist/link-strategy.txt 2>/dev/null || echo unknown)"
+
+# 绑定审计：每个外部符号绑到哪个库、是不是 FLAT_LOOKUP
+python3 scripts/bind_audit4.py --macho "$OUT" --expect "$OM_EXPECT_DYLIBS" \
+  --out dist/bind-report.txt > /dev/null 2>&1 || { tail -30 dist/bind-report.txt >> "$LOG" 2>&1; fail bind-audit; }
+say "bind 审计：$(grep -c '^  [A-Za-z_].*->' dist/bind-report.txt || true) 条，结论 $(grep -c '^## 结论：\[OK\]' dist/bind-report.txt)"
+
+# 符号来源审计：逐个对到 SDK .tbd
+python3 scripts/tbd_audit.py --sdk "$SDK" --macho "$OUT" \
+  --extra-symbols scripts/stub_extra_symbols.txt --out dist/symbol-providers.txt > /dev/null 2>&1 \
+  || { tail -30 dist/symbol-providers.txt >> "$LOG" 2>&1; fail symbol-audit; }
+say "符号来源审计通过：$(grep '^未定义符号总数:' dist/symbol-providers.txt)"
 
 # ---------- 5. 图标 ----------
 sect "5. 图标"
