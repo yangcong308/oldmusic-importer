@@ -1,0 +1,14 @@
+=== OldMusic Importer 4 打包 ===
+版本   : 1.0-fix4
+包名   : com.oldmusic.importer4
+产物   : /home/runner/work/oldmusic-importer/oldmusic-importer/dist/oldmusicimport_1.0-fix4_iphoneos-arm.deb
+可执行 : /home/runner/work/oldmusic-importer/oldmusic-importer/build/OldMusicImporter4.app/oldmusicimport4  102696 bytes
+SHA256 : c9f8322f4932f8d7dd28ebd8c444dede0216e0c700b353e9f352b9bd9be0712a
+
+[输入检查失败]
+  - 图标缺失: Icon.png
+  - 图标缺失: Icon@2x.png
+  - 图标缺失: Icon-Small.png
+  - 图标缺失: Icon-Small@2x.png
+  - 图标缺失: Icon-72.png
+  - 图标缺失: Icon-72@2x.png

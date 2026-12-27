@@ -1,0 +1,13 @@
+ICON_SOURCE /home/runner/work/oldmusic-importer/oldmusic-importer/dist/source-icon.png size=1254x1254 sha256=df38156ff1021084dc445040c1e4670057e0b5f8dcb96ee380f5584541da6ebe
+ICON_BBOX (63, 68, 1188, 1183)  CROP left=68 top=68 side=1115
+ICON_CORNER_FILL pixels=63938
+ICON_CORNERS_AFTER_FILL [(58, 68, 72), (42, 57, 60), (46, 59, 61), (34, 55, 54)]
+ICON_BEGIN
+ICON_FILE Icon.png 57x57 mode=RGB bytes=5715 sha256=b7b8d97bb4d2ec9713b1059896bb18cb37235ddce803933fa5899c0e21bd5519
+ICON_FILE Icon@2x.png 114x114 mode=RGB bytes=16898 sha256=bf3842ec5068c76d44d5562870525c67d9c5ec8bee2a47065b5d46351991c8c2
+ICON_FILE Icon-Small.png 29x29 mode=RGB bytes=2020 sha256=0948d035029aa8d8e90eb5867345573c445f5bd119865a067aa3049df2a666d7
+ICON_FILE Icon-Small@2x.png 58x58 mode=RGB bytes=5823 sha256=580416849bafaf5a632270dfae8204b04eb3013faa46cd7036962bb260bbd8d5
+ICON_FILE Icon-72.png 72x72 mode=RGB bytes=8164 sha256=0c6145ed6f7a53a24d3f0487a9587f861b08939ca0c7cb5da4136b980c4d5365
+ICON_FILE Icon-72@2x.png 144x144 mode=RGB bytes=24681 sha256=f69d6891c475d528ca417f38657e7fd9be6cd0cc0f6ea6cc67ad323c6089811d
+ICON_PREVIEW /home/runner/work/oldmusic-importer/oldmusic-importer/dist/icon-512.png bytes=143948 sha256=7570057a387b47dd33c6d1c5095fbbe01a82283a1c98052cd6bffa191fecc497
+ICON_OK

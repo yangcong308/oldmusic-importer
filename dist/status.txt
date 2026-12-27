@@ -1,1 +1,1 @@
-FAIL: link
+FAIL: package(rc=3)
