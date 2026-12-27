@@ -12,36 +12,69 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-22.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: deps
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq clang git
+          sudo apt-get install -y -qq clang lld lld-14 llvm-14 git curl
+          ls -l /usr/lib/llvm-13/bin/ld64.lld /usr/lib/llvm-14/bin/ld64.lld 2>&1 | head
       - name: sdk
         run: |
           git clone --depth 1 --filter=blob:none --no-checkout https://github.com/theos/sdks.git sdks
           cd sdks && git sparse-checkout init --cone && git sparse-checkout set iPhoneOS9.3.sdk && git checkout
-      - name: syntax probe
+      - name: link experiments
         run: |
           set +e
           SDK="$PWD/sdks/iPhoneOS9.3.sdk"
-          CF="-target armv7-apple-ios6.1.0 -isysroot $SDK -fsyntax-only -fno-objc-arc -fno-stack-protector -Wall -Wno-deprecated-declarations -Wno-unused-variable -Wno-objc-method-access -I$PWD/src4"
-          : > probe.log
-          for f in src4/crt0.S src4/main.m src4/OMCore.m src4/OMRoot.m src4/OMBrowse.m src4/OMImport.m; do
-            echo "===== $f" >> probe.log
-            clang $CF -c "$f" -o /dev/null >> probe.log 2>&1
-            echo "RC=$?" >> probe.log
+          CF="-target armv7-apple-ios6.1.0 -isysroot $SDK -fno-objc-arc -fno-stack-protector -O2 -Wno-everything -I$PWD/src4"
+          mkdir -p b
+          for f in crt0.S main.m OMCore.m OMRoot.m OMBrowse.m OMImport.m; do
+            clang $CF -c src4/$f -o b/${f%.*}.o
           done
-          grep -c "error:" probe.log >> probe.log 2>&1
-          cat probe.log
+          python3 stubs/mkdylib.py b/libSystem.armv7.dylib >/dev/null
+          OBJS="b/crt0.o b/main.o b/OMCore.o b/OMRoot.o b/OMBrowse.o b/OMImport.o"
+          : > probe.log
+          run() {
+            local tag="$1"; shift
+            echo "########## $tag" >> probe.log
+            echo "CMD: $*" >> probe.log
+            "$@" >> probe.log 2>&1
+            echo "RC=$?" >> probe.log
+            echo >> probe.log
+          }
+          L13=/usr/lib/llvm-13/bin/ld64.lld
+          L14=/usr/lib/llvm-14/bin/ld64.lld
+          for cc in L13 L14; do
+            eval ld=\$$cc
+            [ -x "$ld" ] || continue
+            run "$cc platform_version" "$ld" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup --error-limit=0 -e _start -pie -o b/out_$cc $OBJS b/libSystem.armv7.dylib
+            run "$cc platform_version nopie" "$ld" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup --error-limit=0 -e _start -no_pie -o b/out2_$cc $OBJS b/libSystem.armv7.dylib
+          done
+          # 用 -fno-pic 重编一份，看 SECTDIFF 是不是根源
+          for f in main.m OMCore.m OMRoot.m OMBrowse.m OMImport.m; do
+            clang $CF -fno-pic -c src4/$f -o b/np_${f%.*}.o
+          done
+          clang $CF -fno-pic -c src4/crt0.S -o b/np_crt0.o
+          NP="b/np_crt0.o b/np_main.o b/np_OMCore.o b/np_OMRoot.o b/np_OMBrowse.o b/np_OMImport.o"
+          [ -x "$L14" ] && run "L14 no-pic" "$L14" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup --error-limit=0 -e _start -pie -o b/out_np $NP b/libSystem.armv7.dylib
+          [ -x "$L13" ] && run "L13 no-pic" "$L13" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup --error-limit=0 -e _start -pie -o b/out_np13 $NP b/libSystem.armv7.dylib
+          # 看看重定位类型分布
+          {
+            echo "########## relocs of main.o"
+            llvm-objdump-14 --macho --private-headers b/main.o 2>/dev/null | grep -i -A2 reloc | head -20
+            llvm-objdump-14 --macho -r b/main.o 2>/dev/null | head -40
+          } >> probe.log 2>&1
+          grep -c "error:" probe.log >> probe.log
+          grep -E "^(##########|RC=|CMD:)|error:" probe.log | head -80
       - name: commit
         if: always()
         run: |
           set +e
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
-          git add probe.log
+          cp probe.log probe-last.log
+          git add probe.log probe-last.log
           git commit -m "probe log [skip ci]"
           git push origin HEAD:fix4
