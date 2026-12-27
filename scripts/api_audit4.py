@@ -113,6 +113,10 @@ LIB_FRAMEWORKS = {
 
 IDENT = r"[A-Za-z_][A-Za-z0-9_]*"
 
+# Darwin 头文件用 __DARWIN_EXTSN / __DARWIN_ALIAS 这类宏给同一个函数生成带后缀的符号名
+# （例如 realpath -> realpath$DARWIN_EXTSN），查头文件前必须去掉后缀。
+DARWIN_SUFFIXES = ("$DARWIN_EXTSN", "$DARWIN_EXTSN_C", "$UNIX2003", "$INODE64", "$NOCANCEL", "$1050")
+
 # 这些不是“API 调用”，是编译器/链接器/运行时本身要求符号，头文件里本来就没有声明
 INTRINSIC_SYMS = {
     "_floatundidf": "clang 软浮点内建（libSystem 提供，编译器自动生成调用）",
@@ -489,11 +493,17 @@ def main():
     own = read_own_methods(args.sources)
     idx = HeaderIndex(args.sdk)
 
+    def strip_darwin_suffix(name):
+        for suf in DARWIN_SUFFIXES:
+            if name.endswith(suf):
+                return name[:-len(suf)], suf
+        return name, None
+
     rows = []
     counters = {"OK": 0, "NO_ANNOT": 0, "LATER": 0, "NOT_FOUND": 0}
     no_provider = []
 
-    def record(kind, name, lib, rec):
+    def record(kind, name, lib, rec, note=None):
         key = name.lstrip("_")
         if rec is None and key in {k.lstrip("_"): v for k, v in INTRINSIC_SYMS.items()}:
             counters["INTRINSIC"] = counters.get("INTRINSIC", 0) + 1
@@ -506,15 +516,18 @@ def main():
             return
         scope, rel, lineno, intro, macro = rec
         loc = "%s:%d [%s]" % (rel, lineno, scope)
+        tail = ("；" + note) if note else ""
         if intro is None:
             counters["NO_ANNOT"] += 1
-            rows.append((kind, name, lib or scope, loc, "无可用性注解", "-", "NO_ANNOT（仅知存在于 SDK）"))
+            rows.append((kind, name, lib or scope, loc, "无可用性注解", "-",
+                         "NO_ANNOT（仅知存在于 SDK%s）" % tail))
         elif intro > IOS_TARGET:
             counters["LATER"] += 1
-            rows.append((kind, name, lib or scope, loc, macro or "", ver_str(intro), "LATER（>6.1，必须改）"))
+            rows.append((kind, name, lib or scope, loc, macro or "", ver_str(intro),
+                         "LATER（>6.1，必须改%s）" % tail))
         else:
             counters["OK"] += 1
-            rows.append((kind, name, lib or scope, loc, macro or "", ver_str(intro), "OK"))
+            rows.append((kind, name, lib or scope, loc, macro or "", ver_str(intro), "OK%s" % tail))
 
     for sym in sorted(undef):
         if sym.startswith(("_OBJC_CLASS_$_", "_OBJC_METACLASS_$_")):
@@ -524,10 +537,16 @@ def main():
             no_provider.append(sym)
         allow = LIB_FRAMEWORKS.get(lib) if lib else None
         plain = sym[1:] if sym.startswith("_") else sym
-        rec = idx.lookup(idx.externs, plain, allow)
-        if rec is None:
-            rec = idx.lookup(idx.funcs, plain, allow)
-        record("SYM", sym, lib, rec)
+        plain, suffix = strip_darwin_suffix(plain)
+        note = None
+        if suffix:
+            note = "符号名后缀 %s 来自头文件的 __DARWIN_EXTSN/__DARWIN_ALIAS 宏" % suffix
+        # 常量（大写开头）先查 externs，其余先查函数原型；两边都查，取判定最优的一条
+        if plain[:1].isupper():
+            rec = idx.lookup(idx.externs, plain, allow) or idx.lookup(idx.funcs, plain, allow)
+        else:
+            rec = idx.lookup(idx.funcs, plain, allow) or idx.lookup(idx.externs, plain, allow)
+        record("SYM", sym, lib, rec, note)
 
     class_map = {}
     for sym in undef:

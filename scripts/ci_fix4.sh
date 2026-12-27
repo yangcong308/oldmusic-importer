@@ -162,10 +162,10 @@ say "符号来源审计通过：$(grep '^未定义符号总数:' dist/symbol-pro
 # ---------- 4c. 原始 Mach-O 工具输出（不加工，原样落盘） ----------
 sect "4c. 原始工具输出"
 OTOOL=""; CI_NM=""
-for c in "$ROOT/ct/install/bin/otool" /usr/bin/otool /usr/local/bin/otool; do
+for c in "$ROOT/ct/install/bin/arm-apple-darwin-otool" "$ROOT/ct/install/bin/otool" /usr/bin/otool; do
   [ -x "$c" ] && { OTOOL="$c"; break; }
 done
-for c in "$ROOT/ct/install/bin/nm"; do
+for c in "$ROOT/ct/install/bin/arm-apple-darwin-nm" "$ROOT/ct/install/bin/nm"; do
   [ -x "$c" ] && { CI_NM="$c"; break; }
 done
 OBJDUMP="$(command -v llvm-objdump || command -v llvm-objdump-14 || command -v llvm-objdump-15 || true)"
@@ -175,6 +175,10 @@ LLVMNM="$(command -v llvm-nm || command -v llvm-nm-14 || command -v llvm-nm-15 |
   echo "nm=$CI_NM"
   echo "llvm-objdump=$OBJDUMP"
   echo "llvm-nm=$LLVMNM"
+  echo "--- ct/install/bin 实际内容 ---"
+  ls "$ROOT/ct/install/bin" 2>/dev/null | head -40
+  echo "--- ct/cctools 是否存在 ---"
+  [ -d "$ROOT/ct/cctools" ] && echo yes || echo no
 } > dist/raw-tools.txt
 say "$(tr '\n' ' ' < dist/raw-tools.txt)"
 

@@ -23,12 +23,12 @@ link 策略 = twolevel+stubs
 bind 审计结论：## 结论：[OK] 所有绑定都指向具体 LC_LOAD_DYLIB 序号，无 FLAT_LOOKUP / SELF / 越界
 符号来源审计通过：未定义符号总数: 77
 ----- 4c. 原始工具输出
-otool= nm= llvm-objdump=/usr/bin/llvm-objdump llvm-nm=/usr/bin/llvm-nm 
-原始输出文件：dist/raw-llvm-h.txt dist/raw-llvm-l.txt dist/raw-llvm-nm-m.txt dist/raw-llvm-objc-meta.txt dist/raw-tools.txt 
+otool=/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-otool nm=/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-nm llvm-objdump=/usr/bin/llvm-objdump llvm-nm=/usr/bin/llvm-nm --- ct/install/bin 实际内容 --- arm-apple-darwin-ObjectDump arm-apple-darwin-ar arm-apple-darwin-as arm-apple-darwin-bitcode_strip arm-apple-darwin-check_dylib arm-apple-darwin-checksyms arm-apple-darwin-cmpdylib arm-apple-darwin-codesign_allocate arm-apple-darwin-ctf_insert arm-apple-darwin-inout arm-apple-darwin-install_name_tool arm-apple-darwin-ld arm-apple-darwin-libtool arm-apple-darwin-lipo arm-apple-darwin-makerelocs arm-apple-darwin-mtoc arm-apple-darwin-mtor arm-apple-darwin-nm arm-apple-darwin-nmedit arm-apple-darwin-otool arm-apple-darwin-pagestuff arm-apple-darwin-ranlib arm-apple-darwin-redo_prebinding arm-apple-darwin-seg_addr_table arm-apple-darwin-seg_hack arm-apple-darwin-segedit arm-apple-darwin-size arm-apple-darwin-strings arm-apple-darwin-strip arm-apple-darwin-unwinddump arm-apple-darwin-vtool --- ct/cctools 是否存在 --- yes 
+原始输出文件：dist/raw-llvm-h.txt dist/raw-llvm-l.txt dist/raw-llvm-nm-m.txt dist/raw-llvm-objc-meta.txt dist/raw-nm-m.txt dist/raw-otool-hv.txt dist/raw-otool-l.txt dist/raw-otool-ov.txt dist/raw-tools.txt 
 ----- 4d. ObjC 类清单
 # 汇总：14 条 / 14 个唯一类名 / 重复：无
 ----- 4e. API 兼容性
-API_AUDIT: sym OK=22 NO_ANNOT=45 INTRINSIC=5 LATER=0 NOT_FOUND=1 | sel OK=153 OWN=29 LATER=0 UNKNOWN=0 | blocked_cls=0
+API_AUDIT: sym OK=22 NO_ANNOT=46 INTRINSIC=5 LATER=0 NOT_FOUND=0 | sel OK=153 OWN=29 LATER=0 UNKNOWN=0 | blocked_cls=0
 ----- 4f. 重复构建比对
 结论: REPRODUCIBLE（两次独立链接字节完全一致）
 ----- 5. 图标

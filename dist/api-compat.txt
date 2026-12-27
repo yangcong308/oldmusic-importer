@@ -40,12 +40,12 @@ SYM   | _objc_msgSendSuper2                      | libobjc.A    | -             
 SYM   | _objc_msgSend_stret                      | libobjc.A    | usr/include/objc/message.h:116 [usr/include/objc]          | __OSX_AVAILABLE_STARTING(__MAC_10_0, __IPHONE_2_0) | 2.0    | OK
 SYM   | _open                                    | libSystem.B  | usr/include/sys/fcntl.h:477 [usr/include]                  | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
 SYM   | _read                                    | libSystem.B  | usr/include/unistd.h:471 [usr/include]                     | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
-SYM   | _realpath$DARWIN_EXTSN                   | libSystem.B  | -                                                          | -                                        | -      | NOT_FOUND（未验证）
+SYM   | _realpath$DARWIN_EXTSN                   | libSystem.B  | usr/include/stdlib.h:210 [usr/include]                     | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK；符号名后缀 $DARWIN_EXTSN 来自头文件的 __DARWIN_EXTSN/__DARWIN_ALIAS 宏）
 SYM   | _rename                                  | libSystem.B  | usr/include/stdio.h:264 [usr/include]                      | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
 SYM   | _stat                                    | libSystem.B  | usr/include/sys/stat.h:358 [usr/include]                   | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
 SYM   | _statfs                                  | libSystem.B  | usr/include/sys/mount.h:396 [usr/include]                  | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
 SYM   | _strerror                                | libSystem.B  | usr/include/string.h:81 [usr/include]                      | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
-SYM   | _time                                    | libSystem.B  | System/Library/Frameworks/CoreFoundation.framework/Headers/CFString.h:286 [CoreFoundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _time                                    | libSystem.B  | usr/include/time.h:116 [usr/include]                       | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
 SYM   | _uname                                   | libSystem.B  | usr/include/sys/utsname.h:82 [usr/include]                 | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
 SYM   | _unlink                                  | libSystem.B  | usr/include/unistd.h:493 [usr/include]                     | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
 SYM   | _write                                   | libSystem.B  | usr/include/unistd.h:495 [usr/include]                     | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
@@ -272,7 +272,7 @@ whiteColor                                           | System/Library/Frameworks
 writeToFile:atomically:                              | System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:51 [Foundation] | 无可用性注解                                   | -      | OK
 
 ---------- 汇总 ----------
-符号/类：OK=22  NO_ANNOT=45  INTRINSIC=5  LATER=0  NOT_FOUND=1
+符号/类：OK=22  NO_ANNOT=46  INTRINSIC=5  LATER=0  NOT_FOUND=0
 selector：OK(SDK)=153  OK_OWN(自有)=29  LATER=0  UNKNOWN=0
 iOS7/8/9 黑名单类命中：无
 没有来源记录的符号（异常）：_memset, dyld_stub_binder

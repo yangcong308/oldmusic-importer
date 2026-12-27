@@ -13,9 +13,9 @@
   "undefined": 77,
   "counters": {
     "OK": 22,
-    "NO_ANNOT": 45,
+    "NO_ANNOT": 46,
     "LATER": 0,
-    "NOT_FOUND": 1,
+    "NOT_FOUND": 0,
     "INTRINSIC": 5
   },
   "selector": {
