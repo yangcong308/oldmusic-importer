@@ -18,7 +18,7 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mkstub4 import parse_tbd, export_symbols  # noqa: E402
+from mkstub4 import parse_tbd, export_symbols, resolve_tbd_path  # noqa: E402
 
 LIBS = [
     ("libSystem.B",     "usr/lib/libSystem.B.tbd"),
@@ -95,26 +95,43 @@ def main():
             emit("## MISSING TBD %s (%s)" % (rel, short))
             continue
         tbd = parse_tbd(p)
+        # 展开 re-exports：libSystem.B 的实现在 libcommonCrypto/libsystem_c 等子库里，
+        # Foundation 的实现有一部分在 CoreFoundation 里。只比对本库 tbd 会误判成“找不到”。
+        prov = {}
+        syms_own = export_symbols(tbd)
+        own_name = os.path.basename(rel)
+        for sy in syms_own:
+            prov[sy] = own_name
+        for name in sorted(tbd["reexport_install_names"]):
+            sp = resolve_tbd_path(args.sdk, name)
+            if not sp:
+                continue
+            sub = parse_tbd(sp)
+            for sy in export_symbols(sub):
+                prov.setdefault(sy, os.path.basename(sp))
         libinfo[short] = {
             "path": rel,
             "install_name": tbd["install_name"],
             "platform": tbd["platform"],
             "min_version": tbd["min_version"],
             "current_version": tbd["current_version"],
-            "exports": export_symbols(tbd),
+            "exports": set(prov),
+            "prov": prov,
             "reexports": tbd["reexports"],
             "reexport_classes": tbd["reexport_classes"],
             "n_exports": len(tbd["exports"]),
             "n_classes": len(tbd["classes"]),
+            "n_expanded": len(prov),
         }
 
     emit("")
     emit("## 参与审计的 SDK 存根（%s）" % args.sdk)
-    emit("%-14s %-14s %-9s %-10s %-11s %s" % ("库", "platform", "min-ver", "cur-ver", "导出符号数", "install-name"))
+    emit("%-14s %-14s %-9s %-10s %-11s %-9s %s" % ("库", "platform", "min-ver", "cur-ver", "本库导出", "含转发", "install-name"))
     for short, info in libinfo.items():
-        emit("%-14s %-14s %-9s %-10s %-11d %s" % (
+        emit("%-14s %-14s %-9s %-10s %-11d %-9d %s" % (
             short, info["platform"] or "-", info["min_version"] or "-",
-            info["current_version"] or "-", info["n_exports"], info["install_name"]))
+            info["current_version"] or "-", info["n_exports"],
+            info["n_expanded"], info["install_name"]))
 
     emit("")
     emit("## 总量：未定义符号 %d 个" % len(symbols))
@@ -144,7 +161,8 @@ def main():
             tag = "" if len(providers) == 1 else " [MULTI]"
             if len(providers) > 1:
                 multi += 1
-            emit("%-44s %s%s" % (sym, ",".join(providers), tag))
+            detail = ",".join("%s(%s)" % (pl, libinfo[pl]["prov"].get(sym, "?")) for pl in providers)
+            emit("%-44s %s%s" % (sym, detail, tag))
 
     emit("")
     emit("## 摘要")

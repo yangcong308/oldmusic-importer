@@ -151,7 +151,7 @@ say "link 策略 = $(cat dist/link-strategy.txt 2>/dev/null || echo unknown)"
 # 绑定审计：每个外部符号绑到哪个库、是不是 FLAT_LOOKUP
 python3 scripts/bind_audit4.py --macho "$OUT" --expect "$OM_EXPECT_DYLIBS" \
   --out dist/bind-report.txt > /dev/null 2>&1 || { tail -30 dist/bind-report.txt >> "$LOG" 2>&1; fail bind-audit; }
-say "bind 审计：$(grep -c '^  [A-Za-z_].*->' dist/bind-report.txt || true) 条，结论 $(grep -c '^## 结论：\[OK\]' dist/bind-report.txt)"
+say "bind 审计结论：$(grep '^## 结论' dist/bind-report.txt | tail -1)"
 
 # 符号来源审计：逐个对到 SDK .tbd
 python3 scripts/tbd_audit.py --sdk "$SDK" --macho "$OUT" \

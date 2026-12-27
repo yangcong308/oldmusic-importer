@@ -20,6 +20,14 @@ STUB_OK CoreGraphics.dylib install_name=/System/Library/Frameworks/CoreGraphics.
 [twolevel+stubs] /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld -arch armv7 -platform_version ios 6.1 6.1 -e _start -pie -o /home/runner/work/oldmusic-importer/oldmusic-importer/build/oldmusicimport4 build/crt0.o build/main.o build/OMCore.o build/OMRoot.o build/OMBrowse.o build/OMImport.o /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/libSystem.B.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/libobjc.A.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/Foundation.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/UIKit.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/CoreGraphics.dylib
 [twolevel+stubs] 链接与关键检查通过
 link 策略 = twolevel+stubs
-bind 审计：0 条，结论 1
-失败：symbol-audit
-CI_EXIT=1
+bind 审计结论：## 结论：[OK] 所有绑定都指向具体 LC_LOAD_DYLIB 序号，无 FLAT_LOOKUP / SELF / 越界
+符号来源审计通过：未定义符号总数: 76
+----- 5. 图标
+图标源图 SHA256 = df38156ff1021084dc445040c1e4670057e0b5f8dcb96ee380f5584541da6ebe
+图标已归位到 pkg4/icons（Icon-72.png Icon-72@2x.png Icon-Small.png Icon-Small@2x.png Icon.png Icon@2x.png ）
+----- 6. 组装 .app
+----- 7. 打包 deb
+binary = 102708 字节 sha256=82a6d1809ac7395161c9644e6070aa0ea3477c1e6f234f072e68eb6cf63d7b45
+deb    = 100028 字节 sha256=fb97722ee3349a0617883beaf22b299a9eedf792d6f01accaa876b30770ab31a
+完成
+CI_EXIT=0

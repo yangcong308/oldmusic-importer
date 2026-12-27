@@ -10,7 +10,7 @@ InstalledDir: /usr/bin
 === clang = /usr/bin/clang
 === ld64 = cctools-port (/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld)
 @(#)PROGRAM:ld  PROJECT:ld64-957.1
-BUILD 05:12:45 Dec 27 2026
+BUILD 05:20:16 Dec 27 2026
 configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em riscv32 (tvOS)
 LTO support using: LLVM version 14.0.0 (static support for 29, runtime is 29)
 PIL 9.0.1
@@ -38,35 +38,77 @@ src4/OMCore.m:284:14: warning: variable 'err' set but not used [-Wunused-but-set
 ld: warning: directory not found for option '-F/System/Library/Frameworks/'
 === [twolevel+stubs] 链接与关键检查通过
 === link 策略 = twolevel+stubs
-=== bind 审计：0 条，结论 1
-  MISSING _CC_SHA256_Update
-  MISSING _OBJC_CLASS_$_NSArray
-  MISSING _OBJC_CLASS_$_NSData
-  MISSING _OBJC_CLASS_$_NSDate
-  MISSING _OBJC_CLASS_$_NSDictionary
-  MISSING _OBJC_CLASS_$_NSMutableArray
-  MISSING _OBJC_CLASS_$_NSMutableDictionary
-  MISSING _OBJC_CLASS_$_NSUserDefaults
-  MISSING ___CFConstantStringClassReference
-  MISSING ___error
-  MISSING ___floatundidf
-  MISSING _access
-  MISSING _close
-  MISSING _exit
-  MISSING _fflush
-  MISSING _fopen
-  MISSING _fprintf
-  MISSING _fsync
-  MISSING _getpid
-  MISSING _open
-  MISSING _read
-  MISSING _rename
-  MISSING _stat
-  MISSING _statfs
-  MISSING _strerror
-  MISSING _time
-  MISSING _uname
-  MISSING _unlink
-  MISSING _write
-  MISSING dyld_stub_binder
-=== 失败：symbol-audit
+=== bind 审计结论：## 结论：[OK] 所有绑定都指向具体 LC_LOAD_DYLIB 序号，无 FLAT_LOOKUP / SELF / 越界
+=== 符号来源审计通过：未定义符号总数: 76
+
+########## 5. 图标 ##########
+=== 图标源图 SHA256 = df38156ff1021084dc445040c1e4670057e0b5f8dcb96ee380f5584541da6ebe
+ICON_SOURCE /home/runner/work/oldmusic-importer/oldmusic-importer/dist/source-icon.png size=1254x1254 sha256=df38156ff1021084dc445040c1e4670057e0b5f8dcb96ee380f5584541da6ebe
+ICON_BBOX (63, 68, 1188, 1183)  CROP left=68 top=68 side=1115
+ICON_CORNER_FILL pixels=63938
+ICON_CORNERS_AFTER_FILL [(58, 68, 72), (42, 57, 60), (46, 59, 61), (34, 55, 54)]
+ICON_BEGIN
+ICON_FILE Icon.png 57x57 mode=RGB bytes=5715 sha256=b7b8d97bb4d2ec9713b1059896bb18cb37235ddce803933fa5899c0e21bd5519
+ICON_FILE Icon@2x.png 114x114 mode=RGB bytes=16898 sha256=bf3842ec5068c76d44d5562870525c67d9c5ec8bee2a47065b5d46351991c8c2
+ICON_FILE Icon-Small.png 29x29 mode=RGB bytes=2020 sha256=0948d035029aa8d8e90eb5867345573c445f5bd119865a067aa3049df2a666d7
+ICON_FILE Icon-Small@2x.png 58x58 mode=RGB bytes=5823 sha256=580416849bafaf5a632270dfae8204b04eb3013faa46cd7036962bb260bbd8d5
+ICON_FILE Icon-72.png 72x72 mode=RGB bytes=8164 sha256=0c6145ed6f7a53a24d3f0487a9587f861b08939ca0c7cb5da4136b980c4d5365
+ICON_FILE Icon-72@2x.png 144x144 mode=RGB bytes=24681 sha256=f69d6891c475d528ca417f38657e7fd9be6cd0cc0f6ea6cc67ad323c6089811d
+ICON_PREVIEW /home/runner/work/oldmusic-importer/oldmusic-importer/dist/icon-512.png bytes=143948 sha256=7570057a387b47dd33c6d1c5095fbbe01a82283a1c98052cd6bffa191fecc497
+ICON_OK
+=== 图标已归位到 pkg4/icons（Icon-72.png Icon-72@2x.png Icon-Small.png Icon-Small@2x.png Icon.png Icon@2x.png ）
+
+########## 6. 组装 .app ##########
+Icon-72.png                8164  644  0c6145ed6f7a53a24d3f0487a9587f861b08939ca0c7cb5da4136b980c4d5365
+Icon-72@2x.png            24681  644  f69d6891c475d528ca417f38657e7fd9be6cd0cc0f6ea6cc67ad323c6089811d
+Icon-Small.png             2020  644  0948d035029aa8d8e90eb5867345573c445f5bd119865a067aa3049df2a666d7
+Icon-Small@2x.png          5823  644  580416849bafaf5a632270dfae8204b04eb3013faa46cd7036962bb260bbd8d5
+Icon.png                   5715  644  b7b8d97bb4d2ec9713b1059896bb18cb37235ddce803933fa5899c0e21bd5519
+Icon@2x.png               16898  644  bf3842ec5068c76d44d5562870525c67d9c5ec8bee2a47065b5d46351991c8c2
+Info.plist                 1685  644  2d6a5e143762cb05b47fe0f2f0187c33b1dcbc4fe16e5c749af2ceb6a269c92e
+oldmusicimport4          102708  755  82a6d1809ac7395161c9644e6070aa0ea3477c1e6f234f072e68eb6cf63d7b45
+APP_PLIST_OK
+
+########## 7. 打包 deb ##########
+  [OK]   app 内含 oldmusicimport4
+  [OK]   不安装 /usr/bin 入口（与 fix3 隔离）
+  [OK]   不创建 ./usr（与 fix3 隔离）
+  [OK]   不含 fix3 的 app 路径
+  [OK]   app 内可执行 SHA256 与构建产物一致
+  [OK]   app 内可执行字节数
+  [OK]   app 内可执行权限 0755
+  [OK]   app 内 Info.plist
+  [OK]   Info.plist CFBundleExecutable
+  [OK]   Info.plist CFBundleIdentifier
+  [OK]   Info.plist PackageType
+  [OK]   Info.plist LSRequiresIPhoneOS
+  [OK]   Info.plist MinimumOSVersion=6.0
+  [OK]   Info.plist 图标条目 6 个
+  [OK]   Info.plist UIPrerenderedIcon=true（不叠加 iOS6 高光）
+  [OK]   图标 Icon.png 是 PNG
+  [OK]   图标 Icon.png 尺寸 57x57
+  [OK]   图标 Icon.png 无 alpha（RGB）
+  [OK]   图标 Icon@2x.png 是 PNG
+  [OK]   图标 Icon@2x.png 尺寸 114x114
+  [OK]   图标 Icon@2x.png 无 alpha（RGB）
+  [OK]   图标 Icon-Small.png 是 PNG
+  [OK]   图标 Icon-Small.png 尺寸 29x29
+  [OK]   图标 Icon-Small.png 无 alpha（RGB）
+  [OK]   图标 Icon-Small@2x.png 是 PNG
+  [OK]   图标 Icon-Small@2x.png 尺寸 58x58
+  [OK]   图标 Icon-Small@2x.png 无 alpha（RGB）
+  [OK]   图标 Icon-72.png 是 PNG
+  [OK]   图标 Icon-72.png 尺寸 72x72
+  [OK]   图标 Icon-72.png 无 alpha（RGB）
+  [OK]   图标 Icon-72@2x.png 是 PNG
+  [OK]   图标 Icon-72@2x.png 尺寸 144x144
+  [OK]   图标 Icon-72@2x.png 无 alpha（RGB）
+
+47/47 项通过
+
+DEB 大小 : 100028 bytes
+DEB SHA256: fb97722ee3349a0617883beaf22b299a9eedf792d6f01accaa876b30770ab31a
+
+RESULT: OK
+=== binary = 102708 字节 sha256=82a6d1809ac7395161c9644e6070aa0ea3477c1e6f234f072e68eb6cf63d7b45
+=== deb    = 100028 字节 sha256=fb97722ee3349a0617883beaf22b299a9eedf792d6f01accaa876b30770ab31a
