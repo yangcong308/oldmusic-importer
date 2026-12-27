@@ -1,12 +1,13 @@
 #!/bin/bash
-# fix4 首次引导：从已交付的源码包恢复 src4/ pkg4/ scripts/ .github/（SHA256 固定校验）
-# 仅在分支里源码缺失时执行一次；CI 会把恢复后的源码提交进 fix4 分支，此后无需再跑。
+# fix4 源码包引导：每次构建都从固定源码包恢复 src4/ scripts/ pkg4/ reports/
+# 为什么改成每次：本轮改的是链接方式、入口注释和审计脚本，仓库里的旧拷贝必须被覆盖，
+# 否则 CI 会继续用旧脚本（上一版只在文件缺失时才恢复，容易把旧脚本带进构建）。
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-URL="https://aka.doubaocdn.com/s/Lq8gXYql8X"
-SHA="a2c826d8df37d0a6a3f095afdb5e1a67ad53f2e5fb6cec37af7c32ff08a16685"
+URL="https://aka.doubaocdn.com/s/SkzDDPQyBn"
+SHA="3e0950eae4d07801e347abf437ed9457e639710200020961eaacd8898c19d9e6"
 
 mkdir -p .bootstrap
 echo "下载源码包: $URL"
@@ -17,4 +18,4 @@ echo "实际 SHA256: $ACT"
 [ "$ACT" = "$SHA" ] || { echo "BOOTSTRAP: SHA256 MISMATCH"; exit 2; }
 tar -xzf .bootstrap/fix4-src.tar.gz -C "$ROOT"
 echo "BOOTSTRAP: OK"
-ls -l src4 pkg4 scripts | sed -n '1,40p'
+ls -l src4 scripts | sed -n '1,40p'
