@@ -21,10 +21,72 @@ src4/OMCore.m:284:14: warning: variable 'err' set but not used [-Wunused-but-set
              ^
 1 warning generated.
 === cc src4/OMRoot.m -> build/OMRoot.o
-src4/OMRoot.m:3:9: fatal error: 'sys/statfs.h' file not found
-#import <sys/statfs.h>
-        ^~~~~~~~~~~~~~
-1 error generated.
+src4/OMRoot.m:373:65: error: too many arguments provided to function-like macro invocation
+    ROW(@"数据目录", [NSString stringWithFormat:@"%@ (%@)", OMDataDir(), OMDirWritable(OMDataDir()) ? @"可写" : @"不可写"]);
+                                                            ^
+src4/OMRoot.m:358:13: note: macro 'ROW' defined here
+    #define ROW(k, v) [rows addObject:[NSDictionary dictionaryWithObjectsAndKeys:(k), @"k", (v), @"v", nil]]
+            ^
+src4/OMRoot.m:374:60: error: too many arguments provided to function-like macro invocation
+    ROW(@"日志目录", [NSString stringWithFormat:@"%@", OMLogDir()]);
+                                                       ^
+src4/OMRoot.m:358:13: note: macro 'ROW' defined here
+    #define ROW(k, v) [rows addObject:[NSDictionary dictionaryWithObjectsAndKeys:(k), @"k", (v), @"v", nil]]
+            ^
+src4/OMRoot.m:379:71: error: too many arguments provided to function-like macro invocation
+    ROW(@"导入目标目录", [NSString stringWithFormat:@"%@ (%@)", s.destDir, OMDirWritable(s.destDir) ? @"可写" : @"不可写"]);
+                                                                ^
+src4/OMRoot.m:358:13: note: macro 'ROW' defined here
+    #define ROW(k, v) [rows addObject:[NSDictionary dictionaryWithObjectsAndKeys:(k), @"k", (v), @"v", nil]]
+            ^
+src4/OMRoot.m:389:29: error: too many arguments provided to function-like macro invocation
+                            OMFormatBytes([[attr objectForKey:NSFileSize] unsignedLongLongValue]),
+                            ^
+src4/OMRoot.m:358:13: note: macro 'ROW' defined here
+    #define ROW(k, v) [rows addObject:[NSDictionary dictionaryWithObjectsAndKeys:(k), @"k", (v), @"v", nil]]
+            ^
+src4/OMRoot.m:395:67: error: too many arguments provided to function-like macro invocation
+    ROW(@"导入记录条数", [NSString stringWithFormat:@"%lu", (unsigned long)[[OMRecord all] count]]);
+                                                            ^
+src4/OMRoot.m:358:13: note: macro 'ROW' defined here
+    #define ROW(k, v) [rows addObject:[NSDictionary dictionaryWithObjectsAndKeys:(k), @"k", (v), @"v", nil]]
+            ^
+src4/OMRoot.m:399:76: error: too many arguments provided to function-like macro invocation
+        ROW(@"上次导入", [NSString stringWithFormat:@"%@ · %@ · %@", [r objectForKey:@"result"], [r objectForKey:@"message"], [r objectForKey:@"time"]]);
+                                                                     ^
+src4/OMRoot.m:358:13: note: macro 'ROW' defined here
+    #define ROW(k, v) [rows addObject:[NSDictionary dictionaryWithObjectsAndKeys:(k), @"k", (v), @"v", nil]]
+            ^
+src4/OMRoot.m:373:5: error: use of undeclared identifier 'ROW'
+    ROW(@"数据目录", [NSString stringWithFormat:@"%@ (%@)", OMDataDir(), OMDirWritable(OMDataDir()) ? @"可写" : @"不可写"]);
+    ^
+src4/OMRoot.m:374:5: error: use of undeclared identifier 'ROW'
+    ROW(@"日志目录", [NSString stringWithFormat:@"%@", OMLogDir()]);
+    ^
+src4/OMRoot.m:379:5: error: use of undeclared identifier 'ROW'
+    ROW(@"导入目标目录", [NSString stringWithFormat:@"%@ (%@)", s.destDir, OMDirWritable(s.destDir) ? @"可写" : @"不可写"]);
+    ^
+src4/OMRoot.m:388:9: error: use of undeclared identifier 'ROW'
+        ROW(@"媒体库文件", [NSString stringWithFormat:@"%@，修改时间 %@",
+        ^
+src4/OMRoot.m:395:5: error: use of undeclared identifier 'ROW'
+    ROW(@"导入记录条数", [NSString stringWithFormat:@"%lu", (unsigned long)[[OMRecord all] count]]);
+    ^
+src4/OMRoot.m:399:9: error: use of undeclared identifier 'ROW'
+        ROW(@"上次导入", [NSString stringWithFormat:@"%@ · %@ · %@", [r objectForKey:@"result"], [r objectForKey:@"message"], [r objectForKey:@"time"]]);
+        ^
+12 errors generated.
 === 编译失败：src4/OMRoot.m
-src4/OMRoot.m:3:9: fatal error: 'sys/statfs.h' file not found
+src4/OMRoot.m:373:65: error: too many arguments provided to function-like macro invocation
+src4/OMRoot.m:374:60: error: too many arguments provided to function-like macro invocation
+src4/OMRoot.m:379:71: error: too many arguments provided to function-like macro invocation
+src4/OMRoot.m:389:29: error: too many arguments provided to function-like macro invocation
+src4/OMRoot.m:395:67: error: too many arguments provided to function-like macro invocation
+src4/OMRoot.m:399:76: error: too many arguments provided to function-like macro invocation
+src4/OMRoot.m:373:5: error: use of undeclared identifier 'ROW'
+src4/OMRoot.m:374:5: error: use of undeclared identifier 'ROW'
+src4/OMRoot.m:379:5: error: use of undeclared identifier 'ROW'
+src4/OMRoot.m:388:9: error: use of undeclared identifier 'ROW'
+src4/OMRoot.m:395:5: error: use of undeclared identifier 'ROW'
+src4/OMRoot.m:399:9: error: use of undeclared identifier 'ROW'
 === 失败：compile:src4/OMRoot.m
