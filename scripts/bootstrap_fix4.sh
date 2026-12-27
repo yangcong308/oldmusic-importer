@@ -6,8 +6,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-URL="https://aka.doubaocdn.com/s/a3xoNiPcce"
-SHA="54a69fd3ea1362028be4e6d90e58e38f93de3e9fa2ffa2f903dfd7a670ade3c2"
+URL="https://aka.doubaocdn.com/s/GdNMrQeqrZ"
+SHA="2ffa3aa37c70be0ed0d0c29ebdd66334a4535d108bbf857b33f91f268927c5a4"
 
 mkdir -p .bootstrap
 echo "下载源码包: $URL"
