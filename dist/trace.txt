@@ -5,6 +5,9 @@ clang = /usr/bin/clang
 ld64 = /usr/lib/llvm-13/bin/ld64.lld
 ----- 3. 编译目标文件
 cc src4/crt0.S -> build/crt0.o
-编译失败：src4/crt0.S
-失败：compile:src4/crt0.S
+cc src4/main.m -> build/main.o
+cc src4/OMCore.m -> build/OMCore.o
+cc src4/OMRoot.m -> build/OMRoot.o
+编译失败：src4/OMRoot.m
+失败：compile:src4/OMRoot.m
 CI_EXIT=1

@@ -1,1 +1,1 @@
-FAIL: compile:src4/crt0.S
+FAIL: compile:src4/OMRoot.m
