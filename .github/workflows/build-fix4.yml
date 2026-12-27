@@ -27,11 +27,11 @@ jobs:
           mkdir -p dist
           : > dist/toolchain.log
           sudo apt-get update -qq >> dist/toolchain.log 2>&1
-          for p in clang llvm llvm-dev lld zlib1g-dev libssl-dev libxml2-dev uuid-dev libblocksruntime-dev \
+          for p in gcc clang llvm llvm-dev lld zlib1g-dev libssl-dev libxml2-dev uuid-dev libblocksruntime-dev \
                    make cmake autoconf automake libtool pkg-config python3-pip python3-pil curl git; do
             sudo apt-get install -y -qq "$p" >> dist/toolchain.log 2>&1 && echo "PKG_OK $p" >> dist/toolchain.log || echo "PKG_FAIL $p" >> dist/toolchain.log
           done
-          { clang --version | head -1; echo "llvm-config: $(command -v llvm-config)"; } >> dist/toolchain.log 2>&1
+          { clang --version | head -1; gcc --version | head -1; echo "llvm-config: $(command -v llvm-config)"; } >> dist/toolchain.log 2>&1
 
       - name: 恢复 fix4 源码（每轮都用固定源码包覆盖，校验 SHA256）
         run: |
@@ -40,7 +40,7 @@ jobs:
           bash scripts/bootstrap_fix4.sh >> dist/bootstrap.log 2>&1
           echo "BOOTSTRAP_EXIT=$?" >> dist/bootstrap.log
           tail -5 dist/bootstrap.log
-          ls -l src4 scripts | head -30
+          ls -l src4 scripts tests | head -40
 
       - name: 取 iOS SDK（仅头文件）
         run: |
@@ -58,35 +58,20 @@ jobs:
           : > dist/cctools.log
           git clone --depth 1 https://github.com/tpoechtrager/cctools-port.git ct >> dist/cctools.log 2>&1
           if [ -d ct/cctools ]; then
-            bash toolchain_linux.sh >> dist/cctools.log 2>&1
-            echo "CCTOOLS_EXIT=$?" >> dist/cctools.log
-          else
-            echo "NO_CT_DIR" >> dist/cctools.log
+            ( cd ct && ./configure --target=arm-apple-darwin --prefix="$PWD/install" >> "$GITHUB_WORKSPACE/dist/cctools.log" 2>&1 && make -j4 >> "$GITHUB_WORKSPACE/dist/cctools.log" 2>&1 && make install >> "$GITHUB_WORKSPACE/dist/cctools.log" 2>&1 )
           fi
-          ls -l ct/install/bin/arm-apple-darwin-ld >> dist/cctools.log 2>&1
+          ls -l ct/install/bin 2>/dev/null | head -20
 
-      - name: 构建 fix4
+      - name: CI 主流程（编译 / 单测 / 链接 / 审计 / 打包）
         run: |
-          set +e
-          bash scripts/ci_fix4.sh > dist/trace.txt 2>&1
-          echo "CI_EXIT=$?" >> dist/trace.txt
+          bash scripts/ci_fix4.sh
 
-      - name: 提交源码与构建结果
+      - name: 回写 dist/
         if: always()
         run: |
           set +e
-          git config user.name "ci-bot"
-          git config user.email "ci-bot@users.noreply.github.com"
-          rm -rf sdks build ct stub .bootstrap dist/source-icon.png
-          git add -A src4 pkg4 scripts .github source-icon.png 2>/dev/null
-          git add -A dist
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "ci(fix4): source + build result [skip ci]"
-          for i in 1 2 3; do
-            git fetch -q origin fix4 || true
-            git rebase -q origin/fix4 >/dev/null 2>&1 || git rebase --abort >/dev/null 2>&1
-            if git push -q origin HEAD:fix4; then echo PUSH_OK; exit 0; fi
-            sleep 3
-          done
-          echo PUSH_FAILED
-          exit 1
+          git config user.name  "ci-fix4"
+          git config user.email "ci-fix4@users.noreply.github.com"
+          git add -f dist
+          git commit -m "ci(fix4): 构建产物 $(date -u +%FT%TZ)" >> dist/commit.log 2>&1
+          git push origin HEAD:fix4 >> dist/commit.log 2>&1
