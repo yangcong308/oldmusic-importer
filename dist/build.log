@@ -8,4 +8,18 @@ Target: x86_64-pc-linux-gnu
 Thread model: posix
 InstalledDir: /usr/bin
 === clang = /usr/bin/clang
-=== 失败：no-ld64-lld
+=== ld64 = /usr/lib/llvm-13/bin/ld64.lld
+Ubuntu LLD 13.0.1
+PIL 9.0.1
+
+########## 3. 编译目标文件 ##########
+=== cc src4/crt0.S -> build/crt0.o
+src4/crt0.S:26:2: error: invalid instruction
+ bic sp, sp, #7 @ 8 字节栈对齐，满足 AAPCS
+src4/crt0.S:31:2: error: unknown directive
+ .size _start, .-_start
+ ^
+=== 编译失败：src4/crt0.S
+src4/crt0.S:26:2: error: invalid instruction
+src4/crt0.S:31:2: error: unknown directive
+=== 失败：compile:src4/crt0.S
