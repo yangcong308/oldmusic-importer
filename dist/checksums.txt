@@ -1,4 +1,4 @@
-commit=6f56bf7414352e899c7a694aed54409b96ca6bc6
+commit=637e041ec699f459af3192726bde1b8a7d06eb49
 binary_bytes=102708
 binary_sha256=82a6d1809ac7395161c9644e6070aa0ea3477c1e6f234f072e68eb6cf63d7b45
 deb_file=oldmusicimport_1.0-fix4_iphoneos-arm.deb

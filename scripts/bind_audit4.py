@@ -137,8 +137,8 @@ def main():
             end = data.index(b"\x00", off + name_off)
             dylibs.append(data[off + name_off:end].decode())
         elif base == LC_DYLD_INFO:
-            (bind_off, bind_size, weak_off, weak_size, lazy_off, lazy_size,
-             exp_off, exp_size) = struct.unpack_from("<8I", data, off + 8)
+            (rebase_off, rebase_size, bind_off, bind_size, weak_off, weak_size,
+             lazy_off, lazy_size, exp_off, exp_size) = struct.unpack_from("<10I", data, off + 8)
         off += size
 
     lines = []

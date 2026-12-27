@@ -9,86 +9,124 @@
 
 ## 绑定记录（strong/weak = __DATA 指针，lazy = 调用桩）
 符号                                             序号      类型       目标库
-dyld_stub_binder                               1       weak     /usr/lib/libSystem.B.dylib
-_OBJC_CLASS_$_NSObject                         2       weak     /usr/lib/libobjc.A.dylib
-_OBJC_CLASS_$_NSObject                         2       weak     /usr/lib/libobjc.A.dylib
-_OBJC_CLASS_$_NSObject                         2       weak     /usr/lib/libobjc.A.dylib
-_OBJC_METACLASS_$_NSObject                     2       weak     /usr/lib/libobjc.A.dylib
-_OBJC_METACLASS_$_NSObject                     2       weak     /usr/lib/libobjc.A.dylib
-_OBJC_METACLASS_$_NSObject                     2       weak     /usr/lib/libobjc.A.dylib
-_OBJC_METACLASS_$_NSObject                     2       weak     /usr/lib/libobjc.A.dylib
-_OBJC_METACLASS_$_NSObject                     2       weak     /usr/lib/libobjc.A.dylib
-_OBJC_METACLASS_$_NSObject                     2       weak     /usr/lib/libobjc.A.dylib
-_OBJC_METACLASS_$_NSObject                     2       weak     /usr/lib/libobjc.A.dylib
-_OBJC_METACLASS_$_NSObject                     2       weak     /usr/lib/libobjc.A.dylib
-_OBJC_METACLASS_$_NSObject                     2       weak     /usr/lib/libobjc.A.dylib
-_OBJC_METACLASS_$_NSObject                     2       weak     /usr/lib/libobjc.A.dylib
-_OBJC_METACLASS_$_NSObject                     2       weak     /usr/lib/libobjc.A.dylib
-_OBJC_METACLASS_$_NSObject                     2       weak     /usr/lib/libobjc.A.dylib
-_OBJC_METACLASS_$_NSObject                     2       weak     /usr/lib/libobjc.A.dylib
-_OBJC_METACLASS_$_NSObject                     2       weak     /usr/lib/libobjc.A.dylib
-_OBJC_METACLASS_$_NSObject                     2       weak     /usr/lib/libobjc.A.dylib
-__objc_empty_cache                             2       weak     /usr/lib/libobjc.A.dylib
-__objc_empty_cache                             2       weak     /usr/lib/libobjc.A.dylib
-__objc_empty_cache                             2       weak     /usr/lib/libobjc.A.dylib
-__objc_empty_cache                             2       weak     /usr/lib/libobjc.A.dylib
-_NSFileModificationDate                        3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_NSFileSize                                    3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_OBJC_CLASS_$_NSArray                          3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_OBJC_CLASS_$_NSAutoreleasePool                3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_OBJC_CLASS_$_NSBundle                         3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_OBJC_CLASS_$_NSData                           3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_OBJC_CLASS_$_NSDate                           3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_OBJC_CLASS_$_NSDateFormatter                  3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_OBJC_CLASS_$_NSDictionary                     3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_OBJC_CLASS_$_NSFileManager                    3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_OBJC_CLASS_$_NSLock                           3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_OBJC_CLASS_$_NSMutableArray                   3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_OBJC_CLASS_$_NSMutableDictionary              3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_OBJC_CLASS_$_NSMutableString                  3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_OBJC_CLASS_$_NSNumber                         3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_OBJC_CLASS_$_NSProcessInfo                    3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_OBJC_CLASS_$_NSString                         3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_OBJC_CLASS_$_NSThread                         3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_OBJC_CLASS_$_NSUserDefaults                   3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-___CFConstantStringClassReference              3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-___CFConstantStringClassReference              3       weak     /System/Library/Frameworks/Foundation.framework/Foundation
-_OBJC_CLASS_$_UIAlertView                      4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UIBarButtonItem                  4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UIButton                         4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UIColor                          4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UIFont                           4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UILabel                          4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UINavigationController           4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UIProgressView                   4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UIResponder                      4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UIScreen                         4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UISwitch                         4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UITableViewCell                  4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UITableViewController            4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UITableViewController            4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UITableViewController            4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UITableViewController            4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UITableViewController            4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UITextView                       4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UIViewController                 4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UIViewController                 4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_CLASS_$_UIWindow                         4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_METACLASS_$_UIResponder                  4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_METACLASS_$_UITableViewController        4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_METACLASS_$_UITableViewController        4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_METACLASS_$_UITableViewController        4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_METACLASS_$_UITableViewController        4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_METACLASS_$_UITableViewController        4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_METACLASS_$_UITableViewController        4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_METACLASS_$_UIViewController             4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_OBJC_METACLASS_$_UIViewController             4       weak     /System/Library/Frameworks/UIKit.framework/UIKit
-_CGRectZero                                    5       weak     /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
+dyld_stub_binder                               1       strong   /usr/lib/libSystem.B.dylib
+_OBJC_CLASS_$_NSObject                         2       strong   /usr/lib/libobjc.A.dylib
+_OBJC_CLASS_$_NSObject                         2       strong   /usr/lib/libobjc.A.dylib
+_OBJC_CLASS_$_NSObject                         2       strong   /usr/lib/libobjc.A.dylib
+_OBJC_METACLASS_$_NSObject                     2       strong   /usr/lib/libobjc.A.dylib
+_OBJC_METACLASS_$_NSObject                     2       strong   /usr/lib/libobjc.A.dylib
+_OBJC_METACLASS_$_NSObject                     2       strong   /usr/lib/libobjc.A.dylib
+_OBJC_METACLASS_$_NSObject                     2       strong   /usr/lib/libobjc.A.dylib
+_OBJC_METACLASS_$_NSObject                     2       strong   /usr/lib/libobjc.A.dylib
+_OBJC_METACLASS_$_NSObject                     2       strong   /usr/lib/libobjc.A.dylib
+_OBJC_METACLASS_$_NSObject                     2       strong   /usr/lib/libobjc.A.dylib
+_OBJC_METACLASS_$_NSObject                     2       strong   /usr/lib/libobjc.A.dylib
+_OBJC_METACLASS_$_NSObject                     2       strong   /usr/lib/libobjc.A.dylib
+_OBJC_METACLASS_$_NSObject                     2       strong   /usr/lib/libobjc.A.dylib
+_OBJC_METACLASS_$_NSObject                     2       strong   /usr/lib/libobjc.A.dylib
+_OBJC_METACLASS_$_NSObject                     2       strong   /usr/lib/libobjc.A.dylib
+_OBJC_METACLASS_$_NSObject                     2       strong   /usr/lib/libobjc.A.dylib
+_OBJC_METACLASS_$_NSObject                     2       strong   /usr/lib/libobjc.A.dylib
+_OBJC_METACLASS_$_NSObject                     2       strong   /usr/lib/libobjc.A.dylib
+__objc_empty_cache                             2       strong   /usr/lib/libobjc.A.dylib
+__objc_empty_cache                             2       strong   /usr/lib/libobjc.A.dylib
+__objc_empty_cache                             2       strong   /usr/lib/libobjc.A.dylib
+__objc_empty_cache                             2       strong   /usr/lib/libobjc.A.dylib
+_NSFileModificationDate                        3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_NSFileSize                                    3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_OBJC_CLASS_$_NSArray                          3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_OBJC_CLASS_$_NSAutoreleasePool                3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_OBJC_CLASS_$_NSBundle                         3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_OBJC_CLASS_$_NSData                           3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_OBJC_CLASS_$_NSDate                           3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_OBJC_CLASS_$_NSDateFormatter                  3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_OBJC_CLASS_$_NSDictionary                     3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_OBJC_CLASS_$_NSFileManager                    3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_OBJC_CLASS_$_NSLock                           3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_OBJC_CLASS_$_NSMutableArray                   3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_OBJC_CLASS_$_NSMutableDictionary              3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_OBJC_CLASS_$_NSMutableString                  3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_OBJC_CLASS_$_NSNumber                         3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_OBJC_CLASS_$_NSProcessInfo                    3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_OBJC_CLASS_$_NSString                         3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_OBJC_CLASS_$_NSThread                         3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_OBJC_CLASS_$_NSUserDefaults                   3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+___CFConstantStringClassReference              3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+___CFConstantStringClassReference              3       strong   /System/Library/Frameworks/Foundation.framework/Foundation
+_OBJC_CLASS_$_UIAlertView                      4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UIBarButtonItem                  4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UIButton                         4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UIColor                          4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UIFont                           4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UILabel                          4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UINavigationController           4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UIProgressView                   4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UIResponder                      4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UIScreen                         4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UISwitch                         4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UITableViewCell                  4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UITableViewController            4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UITableViewController            4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UITableViewController            4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UITableViewController            4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UITableViewController            4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UITextView                       4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UIViewController                 4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UIViewController                 4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_CLASS_$_UIWindow                         4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_METACLASS_$_UIResponder                  4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_METACLASS_$_UITableViewController        4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_METACLASS_$_UITableViewController        4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_METACLASS_$_UITableViewController        4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_METACLASS_$_UITableViewController        4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_METACLASS_$_UITableViewController        4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_METACLASS_$_UITableViewController        4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_METACLASS_$_UIViewController             4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_OBJC_METACLASS_$_UIViewController             4       strong   /System/Library/Frameworks/UIKit.framework/UIKit
+_CGRectZero                                    5       strong   /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
+_CC_SHA256_Final                               1       lazy     /usr/lib/libSystem.B.dylib
+_CC_SHA256_Init                                1       lazy     /usr/lib/libSystem.B.dylib
+_CC_SHA256_Update                              1       lazy     /usr/lib/libSystem.B.dylib
+_NSHomeDirectory                               3       lazy     /System/Library/Frameworks/Foundation.framework/Foundation
+_NSStringFromCGRect                            4       lazy     /System/Library/Frameworks/UIKit.framework/UIKit
+_NSTemporaryDirectory                          3       lazy     /System/Library/Frameworks/Foundation.framework/Foundation
+_UIApplicationMain                             4       lazy     /System/Library/Frameworks/UIKit.framework/UIKit
+___error                                       1       lazy     /usr/lib/libSystem.B.dylib
+___floatundidf                                 1       lazy     /usr/lib/libSystem.B.dylib
+_access                                        1       lazy     /usr/lib/libSystem.B.dylib
+_close                                         1       lazy     /usr/lib/libSystem.B.dylib
+_exit                                          1       lazy     /usr/lib/libSystem.B.dylib
+_fflush                                        1       lazy     /usr/lib/libSystem.B.dylib
+_fopen                                         1       lazy     /usr/lib/libSystem.B.dylib
+_fprintf                                       1       lazy     /usr/lib/libSystem.B.dylib
+_fsync                                         1       lazy     /usr/lib/libSystem.B.dylib
+_getpid                                        1       lazy     /usr/lib/libSystem.B.dylib
+_memset                                        1       lazy     /usr/lib/libSystem.B.dylib
+_objc_enumerationMutation                      2       lazy     /usr/lib/libobjc.A.dylib
+_objc_msgSend                                  2       lazy     /usr/lib/libobjc.A.dylib
+_objc_msgSendSuper2                            2       lazy     /usr/lib/libobjc.A.dylib
+_objc_msgSend_stret                            2       lazy     /usr/lib/libobjc.A.dylib
+_open                                          1       lazy     /usr/lib/libSystem.B.dylib
+_read                                          1       lazy     /usr/lib/libSystem.B.dylib
+_rename                                        1       lazy     /usr/lib/libSystem.B.dylib
+_stat                                          1       lazy     /usr/lib/libSystem.B.dylib
+_statfs                                        1       lazy     /usr/lib/libSystem.B.dylib
+_strerror                                      1       lazy     /usr/lib/libSystem.B.dylib
+_time                                          1       lazy     /usr/lib/libSystem.B.dylib
+_uname                                         1       lazy     /usr/lib/libSystem.B.dylib
+_unlink                                        1       lazy     /usr/lib/libSystem.B.dylib
+_write                                         1       lazy     /usr/lib/libSystem.B.dylib
 
 ## 每个符号的唯一目标库
+  _CC_SHA256_Final                             /usr/lib/libSystem.B.dylib
+  _CC_SHA256_Init                              /usr/lib/libSystem.B.dylib
+  _CC_SHA256_Update                            /usr/lib/libSystem.B.dylib
   _CGRectZero                                  /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
   _NSFileModificationDate                      /System/Library/Frameworks/Foundation.framework/Foundation
   _NSFileSize                                  /System/Library/Frameworks/Foundation.framework/Foundation
+  _NSHomeDirectory                             /System/Library/Frameworks/Foundation.framework/Foundation
+  _NSStringFromCGRect                          /System/Library/Frameworks/UIKit.framework/UIKit
+  _NSTemporaryDirectory                        /System/Library/Frameworks/Foundation.framework/Foundation
   _OBJC_CLASS_$_NSArray                        /System/Library/Frameworks/Foundation.framework/Foundation
   _OBJC_CLASS_$_NSAutoreleasePool              /System/Library/Frameworks/Foundation.framework/Foundation
   _OBJC_CLASS_$_NSBundle                       /System/Library/Frameworks/Foundation.framework/Foundation
@@ -127,15 +165,41 @@ _CGRectZero                                    5       weak     /System/Library/
   _OBJC_METACLASS_$_UIResponder                /System/Library/Frameworks/UIKit.framework/UIKit
   _OBJC_METACLASS_$_UITableViewController      /System/Library/Frameworks/UIKit.framework/UIKit
   _OBJC_METACLASS_$_UIViewController           /System/Library/Frameworks/UIKit.framework/UIKit
+  _UIApplicationMain                           /System/Library/Frameworks/UIKit.framework/UIKit
   ___CFConstantStringClassReference            /System/Library/Frameworks/Foundation.framework/Foundation
+  ___error                                     /usr/lib/libSystem.B.dylib
+  ___floatundidf                               /usr/lib/libSystem.B.dylib
   __objc_empty_cache                           /usr/lib/libobjc.A.dylib
+  _access                                      /usr/lib/libSystem.B.dylib
+  _close                                       /usr/lib/libSystem.B.dylib
+  _exit                                        /usr/lib/libSystem.B.dylib
+  _fflush                                      /usr/lib/libSystem.B.dylib
+  _fopen                                       /usr/lib/libSystem.B.dylib
+  _fprintf                                     /usr/lib/libSystem.B.dylib
+  _fsync                                       /usr/lib/libSystem.B.dylib
+  _getpid                                      /usr/lib/libSystem.B.dylib
+  _memset                                      /usr/lib/libSystem.B.dylib
+  _objc_enumerationMutation                    /usr/lib/libobjc.A.dylib
+  _objc_msgSend                                /usr/lib/libobjc.A.dylib
+  _objc_msgSendSuper2                          /usr/lib/libobjc.A.dylib
+  _objc_msgSend_stret                          /usr/lib/libobjc.A.dylib
+  _open                                        /usr/lib/libSystem.B.dylib
+  _read                                        /usr/lib/libSystem.B.dylib
+  _rename                                      /usr/lib/libSystem.B.dylib
+  _stat                                        /usr/lib/libSystem.B.dylib
+  _statfs                                      /usr/lib/libSystem.B.dylib
+  _strerror                                    /usr/lib/libSystem.B.dylib
+  _time                                        /usr/lib/libSystem.B.dylib
+  _uname                                       /usr/lib/libSystem.B.dylib
+  _unlink                                      /usr/lib/libSystem.B.dylib
+  _write                                       /usr/lib/libSystem.B.dylib
   dyld_stub_binder                             /usr/lib/libSystem.B.dylib
 
 ## 摘要
 动态库数量: 5
-绑定记录数: 75
-涉及符号数: 44
-按类型: weak=75
+绑定记录数: 107
+涉及符号数: 76
+按类型: lazy=32, strong=75
 
 ## 期望依赖核对
   /usr/lib/libSystem.B.dylib                                 OK
