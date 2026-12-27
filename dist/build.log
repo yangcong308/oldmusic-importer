@@ -21,72 +21,55 @@ src4/OMCore.m:284:14: warning: variable 'err' set but not used [-Wunused-but-set
              ^
 1 warning generated.
 === cc src4/OMRoot.m -> build/OMRoot.o
-src4/OMRoot.m:373:65: error: too many arguments provided to function-like macro invocation
-    ROW(@"数据目录", [NSString stringWithFormat:@"%@ (%@)", OMDataDir(), OMDirWritable(OMDataDir()) ? @"可写" : @"不可写"]);
-                                                            ^
-src4/OMRoot.m:358:13: note: macro 'ROW' defined here
-    #define ROW(k, v) [rows addObject:[NSDictionary dictionaryWithObjectsAndKeys:(k), @"k", (v), @"v", nil]]
-            ^
-src4/OMRoot.m:374:60: error: too many arguments provided to function-like macro invocation
-    ROW(@"日志目录", [NSString stringWithFormat:@"%@", OMLogDir()]);
-                                                       ^
-src4/OMRoot.m:358:13: note: macro 'ROW' defined here
-    #define ROW(k, v) [rows addObject:[NSDictionary dictionaryWithObjectsAndKeys:(k), @"k", (v), @"v", nil]]
-            ^
-src4/OMRoot.m:379:71: error: too many arguments provided to function-like macro invocation
-    ROW(@"导入目标目录", [NSString stringWithFormat:@"%@ (%@)", s.destDir, OMDirWritable(s.destDir) ? @"可写" : @"不可写"]);
-                                                                ^
-src4/OMRoot.m:358:13: note: macro 'ROW' defined here
-    #define ROW(k, v) [rows addObject:[NSDictionary dictionaryWithObjectsAndKeys:(k), @"k", (v), @"v", nil]]
-            ^
-src4/OMRoot.m:389:29: error: too many arguments provided to function-like macro invocation
-                            OMFormatBytes([[attr objectForKey:NSFileSize] unsignedLongLongValue]),
-                            ^
-src4/OMRoot.m:358:13: note: macro 'ROW' defined here
-    #define ROW(k, v) [rows addObject:[NSDictionary dictionaryWithObjectsAndKeys:(k), @"k", (v), @"v", nil]]
-            ^
-src4/OMRoot.m:395:67: error: too many arguments provided to function-like macro invocation
-    ROW(@"导入记录条数", [NSString stringWithFormat:@"%lu", (unsigned long)[[OMRecord all] count]]);
-                                                            ^
-src4/OMRoot.m:358:13: note: macro 'ROW' defined here
-    #define ROW(k, v) [rows addObject:[NSDictionary dictionaryWithObjectsAndKeys:(k), @"k", (v), @"v", nil]]
-            ^
-src4/OMRoot.m:399:76: error: too many arguments provided to function-like macro invocation
-        ROW(@"上次导入", [NSString stringWithFormat:@"%@ · %@ · %@", [r objectForKey:@"result"], [r objectForKey:@"message"], [r objectForKey:@"time"]]);
-                                                                     ^
-src4/OMRoot.m:358:13: note: macro 'ROW' defined here
-    #define ROW(k, v) [rows addObject:[NSDictionary dictionaryWithObjectsAndKeys:(k), @"k", (v), @"v", nil]]
-            ^
-src4/OMRoot.m:373:5: error: use of undeclared identifier 'ROW'
-    ROW(@"数据目录", [NSString stringWithFormat:@"%@ (%@)", OMDataDir(), OMDirWritable(OMDataDir()) ? @"可写" : @"不可写"]);
-    ^
-src4/OMRoot.m:374:5: error: use of undeclared identifier 'ROW'
-    ROW(@"日志目录", [NSString stringWithFormat:@"%@", OMLogDir()]);
-    ^
-src4/OMRoot.m:379:5: error: use of undeclared identifier 'ROW'
-    ROW(@"导入目标目录", [NSString stringWithFormat:@"%@ (%@)", s.destDir, OMDirWritable(s.destDir) ? @"可写" : @"不可写"]);
-    ^
-src4/OMRoot.m:388:9: error: use of undeclared identifier 'ROW'
-        ROW(@"媒体库文件", [NSString stringWithFormat:@"%@，修改时间 %@",
-        ^
-src4/OMRoot.m:395:5: error: use of undeclared identifier 'ROW'
-    ROW(@"导入记录条数", [NSString stringWithFormat:@"%lu", (unsigned long)[[OMRecord all] count]]);
-    ^
-src4/OMRoot.m:399:9: error: use of undeclared identifier 'ROW'
-        ROW(@"上次导入", [NSString stringWithFormat:@"%@ · %@ · %@", [r objectForKey:@"result"], [r objectForKey:@"message"], [r objectForKey:@"time"]]);
-        ^
-12 errors generated.
-=== 编译失败：src4/OMRoot.m
-src4/OMRoot.m:373:65: error: too many arguments provided to function-like macro invocation
-src4/OMRoot.m:374:60: error: too many arguments provided to function-like macro invocation
-src4/OMRoot.m:379:71: error: too many arguments provided to function-like macro invocation
-src4/OMRoot.m:389:29: error: too many arguments provided to function-like macro invocation
-src4/OMRoot.m:395:67: error: too many arguments provided to function-like macro invocation
-src4/OMRoot.m:399:76: error: too many arguments provided to function-like macro invocation
-src4/OMRoot.m:373:5: error: use of undeclared identifier 'ROW'
-src4/OMRoot.m:374:5: error: use of undeclared identifier 'ROW'
-src4/OMRoot.m:379:5: error: use of undeclared identifier 'ROW'
-src4/OMRoot.m:388:9: error: use of undeclared identifier 'ROW'
-src4/OMRoot.m:395:5: error: use of undeclared identifier 'ROW'
-src4/OMRoot.m:399:9: error: use of undeclared identifier 'ROW'
-=== 失败：compile:src4/OMRoot.m
+=== cc src4/OMBrowse.m -> build/OMBrowse.o
+=== cc src4/OMImport.m -> build/OMImport.o
+=== 目标文件： build/crt0.o build/main.o build/OMCore.o build/OMRoot.o build/OMBrowse.o build/OMImport.o
+
+########## 4. 链接 ##########
+wrote /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.armv7.dylib (4352 bytes)
+=== [ios_version_min+stub] /usr/lib/llvm-13/bin/ld64.lld -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup -e _start -pie -o /home/runner/work/oldmusic-importer/oldmusic-importer/build/oldmusicimport4 build/crt0.o build/main.o build/OMCore.o build/OMRoot.o build/OMBrowse.o build/OMImport.o /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.armv7.dylib
+ld64.lld: error: must specify -platform_version
+ld64.lld: warning: Option `-ios_version_min' is not yet implemented. Stay tuned...
+ld64.lld: error: build/crt0.o has platform iOS, which is different from target platform unknown
+ld64.lld: error: build/main.o has platform iOS, which is different from target platform unknown
+ld64.lld: error: build/OMCore.o has platform iOS, which is different from target platform unknown
+ld64.lld: error: build/OMRoot.o has platform iOS, which is different from target platform unknown
+ld64.lld: error: build/OMBrowse.o has platform iOS, which is different from target platform unknown
+ld64.lld: error: build/OMImport.o has platform iOS, which is different from target platform unknown
+ld64.lld: error: /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.armv7.dylib has platform iOS, which is different from target platform unknown
+=== [ios_version_min+stub] ld 返回非零
+=== [platform_version+stub] /usr/lib/llvm-13/bin/ld64.lld -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup -e _start -pie -o /home/runner/work/oldmusic-importer/oldmusic-importer/build/oldmusicimport4 build/crt0.o build/main.o build/OMCore.o build/OMRoot.o build/OMBrowse.o build/OMImport.o /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.armv7.dylib
+ld64.lld: error: VANILLA relocation must be extern at offset -1191182216 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation has width 1 bytes, but must be 0 bytes at offset -1191182216 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation must be extern at offset -1325400020 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation has width 1 bytes, but must be 0 bytes at offset -1325400020 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation must be extern at offset -1459617676 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation has width 1 bytes, but must be 0 bytes at offset -1459617676 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation must be extern at offset -1593835520 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation has width 1 bytes, but must be 0 bytes at offset -1593835520 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation must be extern at offset -1191182232 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation has width 1 bytes, but must be 0 bytes at offset -1191182232 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation must be extern at offset -1325399818 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation has width 1 bytes, but must be 0 bytes at offset -1325399818 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation must be extern at offset -1459617692 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation has width 1 bytes, but must be 0 bytes at offset -1459617692 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation must be extern at offset -1593835520 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation has width 1 bytes, but must be 0 bytes at offset -1593835520 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation must be extern at offset -1191182252 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation has width 1 bytes, but must be 0 bytes at offset -1191182252 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation must be extern at offset -1325399814 of __TEXT,__text in build/main.o
+ld64.lld: error: VANILLA relocation has width 1 bytes, but must be 0 bytes at offset -1325399814 of __TEXT,__text in build/main.o
+ld64.lld: error: too many errors emitted, stopping now (use --error-limit=0 to see all errors)
+=== [platform_version+stub] ld 返回非零
+=== [ios_version_min+lSystem] /usr/lib/llvm-13/bin/ld64.lld -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup -e _start -pie -syslibroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib -lSystem -o /home/runner/work/oldmusic-importer/oldmusic-importer/build/oldmusicimport4 build/crt0.o build/main.o build/OMCore.o build/OMRoot.o build/OMBrowse.o build/OMImport.o
+ld64.lld: error: must specify -platform_version
+ld64.lld: warning: Option `-ios_version_min' is not yet implemented. Stay tuned...
+ld64.lld: error: /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib/libSystem.tbd(/usr/lib/libSystem.B.dylib) is incompatible with armv7 (unknown)
+ld64.lld: error: build/crt0.o has platform iOS, which is different from target platform unknown
+ld64.lld: error: build/main.o has platform iOS, which is different from target platform unknown
+ld64.lld: error: build/OMCore.o has platform iOS, which is different from target platform unknown
+ld64.lld: error: build/OMRoot.o has platform iOS, which is different from target platform unknown
+ld64.lld: error: build/OMBrowse.o has platform iOS, which is different from target platform unknown
+ld64.lld: error: build/OMImport.o has platform iOS, which is different from target platform unknown
+=== [ios_version_min+lSystem] ld 返回非零
+=== 失败：link

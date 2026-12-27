@@ -1,1 +1,1 @@
-FAIL: compile:src4/OMRoot.m
+FAIL: link

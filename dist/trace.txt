@@ -8,6 +8,15 @@ cc src4/crt0.S -> build/crt0.o
 cc src4/main.m -> build/main.o
 cc src4/OMCore.m -> build/OMCore.o
 cc src4/OMRoot.m -> build/OMRoot.o
-编译失败：src4/OMRoot.m
-失败：compile:src4/OMRoot.m
+cc src4/OMBrowse.m -> build/OMBrowse.o
+cc src4/OMImport.m -> build/OMImport.o
+目标文件： build/crt0.o build/main.o build/OMCore.o build/OMRoot.o build/OMBrowse.o build/OMImport.o
+----- 4. 链接
+[ios_version_min+stub] /usr/lib/llvm-13/bin/ld64.lld -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup -e _start -pie -o /home/runner/work/oldmusic-importer/oldmusic-importer/build/oldmusicimport4 build/crt0.o build/main.o build/OMCore.o build/OMRoot.o build/OMBrowse.o build/OMImport.o /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.armv7.dylib
+[ios_version_min+stub] ld 返回非零
+[platform_version+stub] /usr/lib/llvm-13/bin/ld64.lld -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup -e _start -pie -o /home/runner/work/oldmusic-importer/oldmusic-importer/build/oldmusicimport4 build/crt0.o build/main.o build/OMCore.o build/OMRoot.o build/OMBrowse.o build/OMImport.o /home/runner/work/oldmusic-importer/oldmusic-importer/stubs/libSystem.armv7.dylib
+[platform_version+stub] ld 返回非零
+[ios_version_min+lSystem] /usr/lib/llvm-13/bin/ld64.lld -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup -e _start -pie -syslibroot /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk -L/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk/usr/lib -lSystem -o /home/runner/work/oldmusic-importer/oldmusic-importer/build/oldmusicimport4 build/crt0.o build/main.o build/OMCore.o build/OMRoot.o build/OMBrowse.o build/OMImport.o
+[ios_version_min+lSystem] ld 返回非零
+失败：link
 CI_EXIT=1
