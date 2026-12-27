@@ -1,6 +1,6 @@
 #import "OMApp.h"
 
-#import <sys/statfs.h>
+#import <sys/mount.h>
 #import <unistd.h>
 #import <sys/utsname.h>
 #import <string.h>
@@ -25,6 +25,19 @@ static unsigned long long OMFreeBytes(NSString *path)
 static BOOL OMDirWritable(NSString *dir)
 {
     return access([dir fileSystemRepresentation], W_OK) == 0;
+}
+
+/* 状态页行构造：用函数而不用宏。
+ * 原因：预处理宏的参数在方括号 [] 内部时不会被保护，
+ * `[NSString stringWithFormat:@"%@/%@", a, b]` 里的逗号会把一个宏参数切断，
+ * 导致 “too many arguments provided to function-like macro invocation”。
+ * 换成普通函数调用后，括号内的消息发送逗号由编译器正常解析。
+ */
+static void OMAddRow(NSMutableArray *rows, NSString *key, NSString *value)
+{
+    [rows addObject:[NSDictionary dictionaryWithObjectsAndKeys:
+                     (value ? value : @""), @"v",
+                     (key ? key : @""), @"k", nil]];
 }
 
 /* ===================== 应用代理 ===================== */
@@ -355,53 +368,53 @@ static NSComparisonResult OMCompareNamesDesc(id a, id b, void *ctx)
     self.title = @"当前状态";
 
     NSMutableArray *rows = [NSMutableArray array];
-    #define ROW(k, v) [rows addObject:[NSDictionary dictionaryWithObjectsAndKeys:(k), @"k", (v), @"v", nil]]
 
-    ROW(@"应用版本", OMVersionString());
-    ROW(@"Bundle ID", [[NSBundle mainBundle] bundleIdentifier]);
-    ROW(@"iOS 版本", [[NSProcessInfo processInfo] operatingSystemVersionString]);
+    OMAddRow(rows, @"应用版本", OMVersionString());
+    OMAddRow(rows, @"Bundle ID", [[NSBundle mainBundle] bundleIdentifier]);
+    OMAddRow(rows, @"iOS 版本", [[NSProcessInfo processInfo] operatingSystemVersionString]);
 
     struct utsname u;
     memset(&u, 0, sizeof(u));
     if (uname(&u) == 0) {
-        ROW(@"设备型号", [NSString stringWithUTF8String:u.machine]);
+        OMAddRow(rows, @"设备型号", [NSString stringWithUTF8String:u.machine]);
     } else {
-        ROW(@"设备型号", @"uname 失败");
+        OMAddRow(rows, @"设备型号", @"uname 失败");
     }
 
-    ROW(@"容器路径", OMAppHome());
-    ROW(@"数据目录", [NSString stringWithFormat:@"%@ (%@)", OMDataDir(), OMDirWritable(OMDataDir()) ? @"可写" : @"不可写"]);
-    ROW(@"日志目录", [NSString stringWithFormat:@"%@", OMLogDir()]);
+    OMAddRow(rows, @"容器路径", OMAppHome());
+    OMAddRow(rows, @"数据目录", [NSString stringWithFormat:@"%@ (%@)", OMDataDir(), OMDirWritable(OMDataDir()) ? @"可写" : @"不可写"]);
+    OMAddRow(rows, @"日志目录", [NSString stringWithFormat:@"%@", OMLogDir()]);
     NSString *logPath = OMLogCurrentPath();
-    ROW(@"本次日志", logPath ? logPath : @"未创建");
+    OMAddRow(rows, @"本次日志", logPath ? logPath : @"未创建");
 
     OMSettings *s = [OMSettings shared];
-    ROW(@"导入目标目录", [NSString stringWithFormat:@"%@ (%@)", s.destDir, OMDirWritable(s.destDir) ? @"可写" : @"不可写"]);
-    ROW(@"复制后校验", s.verifyAfterCopy ? @"开启" : @"关闭");
-    ROW(@"重名处理", [OMSettings conflictTitle:s.nameConflict]);
+    OMAddRow(rows, @"导入目标目录", [NSString stringWithFormat:@"%@ (%@)", s.destDir, OMDirWritable(s.destDir) ? @"可写" : @"不可写"]);
+    OMAddRow(rows, @"复制后校验", s.verifyAfterCopy ? @"开启" : @"关闭");
+    OMAddRow(rows, @"重名处理", [OMSettings conflictTitle:s.nameConflict]);
 
-    ROW(@"数据目录剩余空间", OMFormatBytes(OMFreeBytes(OMDataDir())));
+    OMAddRow(rows, @"数据目录剩余空间", OMFormatBytes(OMFreeBytes(OMDataDir())));
 
     NSString *db = @"/var/mobile/Media/iTunes_Control/iTunes/MediaLibrary.sqlitedb";
     NSDictionary *attr = [[NSFileManager defaultManager] attributesOfItemAtPath:db error:NULL];
     if (attr) {
-        ROW(@"媒体库文件", [NSString stringWithFormat:@"%@，修改时间 %@",
+        OMAddRow(rows, @"媒体库文件", [NSString stringWithFormat:@"%@，修改时间 %@",
                             OMFormatBytes([[attr objectForKey:NSFileSize] unsignedLongLongValue]),
                             [attr objectForKey:NSFileModificationDate]]);
     } else {
-        ROW(@"媒体库文件", @"不可读或不存在（未做任何写操作）");
+        OMAddRow(rows, @"媒体库文件", @"不可读或不存在（未做任何写操作）");
     }
 
-    ROW(@"导入记录条数", [NSString stringWithFormat:@"%lu", (unsigned long)[[OMRecord all] count]]);
+    OMAddRow(rows, @"导入记录条数", [NSString stringWithFormat:@"%lu", (unsigned long)[[OMRecord all] count]]);
     NSArray *recs = [OMRecord all];
     if ([recs count] > 0) {
         NSDictionary *r = [recs objectAtIndex:0];
-        ROW(@"上次导入", [NSString stringWithFormat:@"%@ · %@ · %@", [r objectForKey:@"result"], [r objectForKey:@"message"], [r objectForKey:@"time"]]);
+        OMAddRow(rows, @"上次导入", [NSString stringWithFormat:@"%@ · %@ · %@",
+                                    [r objectForKey:@"result"], [r objectForKey:@"message"], [r objectForKey:@"time"]]);
     } else {
-        ROW(@"上次导入", @"无记录");
+        OMAddRow(rows, @"上次导入", @"无记录");
     }
 
-    ROW(@"媒体库登记", @"未启用（阶段 2 研究项，当前不写媒体库）");
+    OMAddRow(rows, @"媒体库登记", @"未启用（阶段 2 研究项，当前不写媒体库）");
 
     NSArray *probes = [OMProbe run];
     for (NSDictionary *p in probes) {
@@ -411,7 +424,6 @@ static NSComparisonResult OMCompareNamesDesc(id a, id b, void *ctx)
                           [p objectForKey:@"r"], [p objectForKey:@"w"],
                           [p objectForKey:@"open"], [p objectForKey:@"write"]], @"v", nil]];
     }
-    #undef ROW
 
     _rows = [rows retain];
     OMLog(@"ui: 状态页加载 %lu 项", (unsigned long)[_rows count]);
