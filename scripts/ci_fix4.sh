@@ -155,6 +155,10 @@ say "图标源图 SHA256 = $GOT"
 python3 scripts/make_icons4.py "$SRCICON" "$ROOT/dist/icons" "$ROOT/dist/icon-512.png" > dist/icon-report.txt 2>&1 || fail icon-generate
 grep -q "ICON_OK" dist/icon-report.txt || fail icon-check
 tail -20 dist/icon-report.txt >> "$LOG" 2>&1
+# 打包器从 pkg4/icons 取图标，.app 从 dist/icons 取；两边必须是同一批文件，先归位
+mkdir -p pkg4/icons
+cp dist/icons/*.png pkg4/icons/
+say "图标已归位到 pkg4/icons（$(ls pkg4/icons | tr '\n' ' ')）"
 
 # ---------- 6. 组装 .app ----------
 sect "6. 组装 .app"
