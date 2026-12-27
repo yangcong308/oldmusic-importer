@@ -10,7 +10,7 @@ InstalledDir: /usr/bin
 === clang = /usr/bin/clang
 === ld64 = cctools-port (/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld)
 @(#)PROGRAM:ld  PROJECT:ld64-957.1
-BUILD 05:30:42 Dec 27 2026
+BUILD 05:41:06 Dec 27 2026
 configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em riscv32 (tvOS)
 LTO support using: LLVM version 14.0.0 (static support for 29, runtime is 29)
 PIL 9.0.1

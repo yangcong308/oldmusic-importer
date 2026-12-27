@@ -132,9 +132,12 @@ def main(path, assert_mode):
             extra = "!!! 存在 LC_UNIXTHREAD（双入口风险）"
         elif cmd in (LC_DYLD_INFO, LC_DYLD_INFO_ONLY):
             has_dyld_info = True
-            rb, rbn, wb, wbn, lb, lbn, eb, ebn = struct.unpack("<IIIIIIII", blob[off + 8:off + 40])
-            extra = "rebase_off=%d rebase_size=%d bind_size=%d lazy_size=%d export_size=%d" % (
-                rb, rbn, wbn, lbn, ebn)
+            # dyld_info_command 共 10 个 u32：rebase(off,size) bind(off,size)
+            # weak_bind(off,size) lazy_bind(off,size) export(off,size)
+            (rb, rbn, bnd_o, bnd_n, wk, wkn, lz, lzn, ex, exn) = struct.unpack(
+                "<10I", blob[off + 8:off + 48])
+            extra = ("rebase=%dB bind=%dB weak=%dB lazy=%dB export=%dB "
+                     "(off: bind=%d lazy=%d export=%d)") % (rbn, bnd_n, wkn, lzn, exn, bnd_o, lz, ex)
         elif cmd in (LC_LOAD_DYLIB, LC_ID_DYLIB):
             stroff = struct.unpack("<I", blob[off + 8:off + 12])[0]
             nm = cstr(blob, off + stroff)

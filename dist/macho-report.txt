@@ -11,7 +11,7 @@
   LC_SEGMENT               __TEXT     vm=0x00004000 vmsize=0x00010000 file=0x00000000 fsize=0x00010000 nsects=8
   LC_SEGMENT               __DATA     vm=0x00014000 vmsize=0x00004000 file=0x00010000 fsize=0x00004000 nsects=15
   LC_SEGMENT               __LINKEDIT vm=0x00018000 vmsize=0x00008000 file=0x00014000 fsize=0x00005134 nsects=0
-  LC_DYLD_INFO_ONLY        rebase_off=81920 rebase_size=476 bind_size=1608 lazy_size=0 export_size=572
+  LC_DYLD_INFO_ONLY        rebase=476B bind=1608B weak=0B lazy=572B export=1840B (off: bind=82396 lazy=84004 export=84576)
   LC_SYMTAB                symoff=0x15260 nsyms=342
   0x0000000b               
   0x0000000e               
@@ -149,7 +149,7 @@
   LC_SEGMENT               __TEXT     vm=0x00004000 vmsize=0x00010000 file=0x00000000 fsize=0x00010000 nsects=8
   LC_SEGMENT               __DATA     vm=0x00014000 vmsize=0x00004000 file=0x00010000 fsize=0x00004000 nsects=15
   LC_SEGMENT               __LINKEDIT vm=0x00018000 vmsize=0x00008000 file=0x00014000 fsize=0x00005134 nsects=0
-  LC_DYLD_INFO_ONLY        rebase_off=81920 rebase_size=476 bind_size=1608 lazy_size=0 export_size=572
+  LC_DYLD_INFO_ONLY        rebase=476B bind=1608B weak=0B lazy=572B export=1840B (off: bind=82396 lazy=84004 export=84576)
   LC_SYMTAB                symoff=0x15260 nsyms=342
   0x0000000b               
   0x0000000e               
