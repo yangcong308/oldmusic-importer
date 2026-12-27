@@ -17,7 +17,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-22.04
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
 
@@ -27,10 +27,11 @@ jobs:
           mkdir -p dist
           : > dist/toolchain.log
           sudo apt-get update -qq >> dist/toolchain.log 2>&1
-          for p in clang lld llvm python3-pip python3-pil curl git; do
+          for p in clang llvm-dev lld zlib1g-dev libssl-dev libxml2-dev uuid-dev libblocksruntime-dev \
+                   make cmake autoconf automake libtool pkg-config python3-pip python3-pil curl git; do
             sudo apt-get install -y -qq "$p" >> dist/toolchain.log 2>&1 && echo "PKG_OK $p" >> dist/toolchain.log || echo "PKG_FAIL $p" >> dist/toolchain.log
           done
-          { clang --version | head -1; echo "ld64: $(command -v ld64.lld)"; } >> dist/toolchain.log 2>&1
+          { clang --version | head -1; echo "llvm-config: $(command -v llvm-config)"; } >> dist/toolchain.log 2>&1
 
       - name: 恢复 fix4 源码（首次引导，校验 SHA256）
         run: |
@@ -53,6 +54,19 @@ jobs:
           fi
           ls -d sdks/*.sdk >> dist/clone.log 2>&1
 
+      - name: 构建 cctools-port 的 ld64（保留 armv7 Mach-O）
+        run: |
+          set +e
+          : > dist/cctools.log
+          git clone --depth 1 https://github.com/tpoechtrager/cctools-port.git ct >> dist/cctools.log 2>&1
+          if [ -d ct/cctools ]; then
+            bash toolchain_linux.sh >> dist/cctools.log 2>&1
+            echo "CCTOOLS_EXIT=$?" >> dist/cctools.log
+          else
+            echo "NO_CT_DIR" >> dist/cctools.log
+          fi
+          ls -l ct/install/bin/arm-apple-darwin-ld >> dist/cctools.log 2>&1
+
       - name: 构建 fix4
         run: |
           set +e
@@ -65,7 +79,7 @@ jobs:
           set +e
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
-          rm -rf sdks build .bootstrap dist/source-icon.png
+          rm -rf sdks build ct stub .bootstrap dist/source-icon.png
           git add -A src4 pkg4 scripts .github source-icon.png 2>/dev/null
           git add -A dist
           if git diff --cached --quiet; then exit 0; fi
