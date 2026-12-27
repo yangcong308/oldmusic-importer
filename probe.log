@@ -1,0 +1,21 @@
+===== src4/crt0.S
+RC=0
+===== src4/main.m
+RC=0
+===== src4/OMCore.m
+src4/OMCore.m:284:14: warning: variable 'err' set but not used [-Wunused-but-set-variable]
+    NSError *err = nil;
+             ^
+1 warning generated.
+RC=0
+===== src4/OMRoot.m
+src4/OMRoot.m:3:9: fatal error: 'sys/statfs.h' file not found
+#import <sys/statfs.h>
+        ^~~~~~~~~~~~~~
+1 error generated.
+RC=1
+===== src4/OMBrowse.m
+RC=0
+===== src4/OMImport.m
+RC=0
+1
