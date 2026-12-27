@@ -1,12 +1,113 @@
-Reading package lists...
-Building dependency tree...
-Reading state information...
-E: Unable to locate package lld-13
-TOOLCHAIN_FAIL
-Ubuntu clang version 21.1.8 (6ubuntu1)
-Target: x86_64-pc-linux-gnu
-Thread model: posix
-InstalledDir: /usr/lib/llvm-21/bin
-lrwxrwxrwx 1 root root 27 Jan 31  2026 /usr/bin/ld64.lld-20 -> ../lib/llvm-20/bin/ld64.lld
-lrwxrwxrwx 1 root root 27 Mar 18  2026 /usr/bin/ld64.lld-21 -> ../lib/llvm-21/bin/ld64.lld
-lrwxrwxrwx 1 root root 27 Mar 31  2026 /usr/bin/ld64.lld-22 -> ../lib/llvm-22/bin/ld64.lld
+Selecting previously unselected package clang.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 263965 files and directories currently installed.)
+Preparing to unpack .../clang_1%3a14.0-55~exp2_amd64.deb ...
+Unpacking clang (1:14.0-55~exp2) ...
+Setting up clang (1:14.0-55~exp2) ...
+Processing triggers for man-db (2.10.2-1) ...
+Not building database; man-db/auto-update is not 'true'.
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+PKG_OK clang
+Selecting previously unselected package lld:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 263973 files and directories currently installed.)
+Preparing to unpack .../lld_1%3a14.0-55~exp2_amd64.deb ...
+Unpacking lld:amd64 (1:14.0-55~exp2) ...
+Setting up lld:amd64 (1:14.0-55~exp2) ...
+Processing triggers for man-db (2.10.2-1) ...
+Not building database; man-db/auto-update is not 'true'.
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+PKG_OK lld
+Selecting previously unselected package llvm-runtime:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 263983 files and directories currently installed.)
+Preparing to unpack .../llvm-runtime_1%3a14.0-55~exp2_amd64.deb ...
+Unpacking llvm-runtime:amd64 (1:14.0-55~exp2) ...
+Selecting previously unselected package llvm.
+Preparing to unpack .../llvm_1%3a14.0-55~exp2_amd64.deb ...
+Unpacking llvm (1:14.0-55~exp2) ...
+Setting up llvm-runtime:amd64 (1:14.0-55~exp2) ...
+Setting up llvm (1:14.0-55~exp2) ...
+Processing triggers for man-db (2.10.2-1) ...
+Not building database; man-db/auto-update is not 'true'.
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+PKG_OK llvm
+PKG_OK python3-pip
+Selecting previously unselected package libimagequant0:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 264056 files and directories currently installed.)
+Preparing to unpack .../libimagequant0_2.17.0-1_amd64.deb ...
+Unpacking libimagequant0:amd64 (2.17.0-1) ...
+Selecting previously unselected package libraqm0:amd64.
+Preparing to unpack .../libraqm0_0.7.0-4ubuntu1_amd64.deb ...
+Unpacking libraqm0:amd64 (0.7.0-4ubuntu1) ...
+Selecting previously unselected package python3-olefile.
+Preparing to unpack .../python3-olefile_0.46-3_all.deb ...
+Unpacking python3-olefile (0.46-3) ...
+Selecting previously unselected package python3-pil:amd64.
+Preparing to unpack .../python3-pil_9.0.1-1ubuntu0.7_amd64.deb ...
+Unpacking python3-pil:amd64 (9.0.1-1ubuntu0.7) ...
+Setting up python3-olefile (0.46-3) ...
+Setting up libraqm0:amd64 (0.7.0-4ubuntu1) ...
+Setting up libimagequant0:amd64 (2.17.0-1) ...
+Setting up python3-pil:amd64 (9.0.1-1ubuntu0.7) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.19) ...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+PKG_OK python3-pil
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 264189 files and directories currently installed.)
+Preparing to unpack .../curl_7.81.0-1ubuntu1.32_amd64.deb ...
+Unpacking curl (7.81.0-1ubuntu1.32) over (7.81.0-1ubuntu1.30) ...
+Preparing to unpack .../libcurl4_7.81.0-1ubuntu1.32_amd64.deb ...
+Unpacking libcurl4:amd64 (7.81.0-1ubuntu1.32) over (7.81.0-1ubuntu1.30) ...
+Setting up libcurl4:amd64 (7.81.0-1ubuntu1.32) ...
+Setting up curl (7.81.0-1ubuntu1.32) ...
+Processing triggers for man-db (2.10.2-1) ...
+Not building database; man-db/auto-update is not 'true'.
+Processing triggers for libc-bin (2.35-0ubuntu3.19) ...
+
+Running kernel seems to be up-to-date.
+
+Services to be restarted:
+ systemctl restart php8.1-fpm.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+PKG_OK curl
+PKG_OK git
+Ubuntu clang version 14.0.0-1ubuntu1.1
+ld64: 

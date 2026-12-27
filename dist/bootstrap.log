@@ -1,0 +1,27 @@
+下载源码包: https://aka.doubaocdn.com/s/Lq8gXYql8X
+期望 SHA256: a2c826d8df37d0a6a3f095afdb5e1a67ad53f2e5fb6cec37af7c32ff08a16685
+实际 SHA256: a2c826d8df37d0a6a3f095afdb5e1a67ad53f2e5fb6cec37af7c32ff08a16685
+BOOTSTRAP: OK
+pkg4:
+total 4
+-rw-r--r-- 1 runner runner 1685 Dec 27 03:44 Info.plist
+
+scripts:
+total 48
+-rw-r--r-- 1 runner runner   864 Dec 27 03:52 bootstrap_fix4.sh
+-rw-r--r-- 1 runner runner  7447 Dec 27 03:44 ci_fix4.sh
+-rw-r--r-- 1 runner runner 10727 Dec 27 03:44 macho_inspect4.py
+-rw-r--r-- 1 runner runner  6524 Dec 27 03:40 make_icons4.py
+-rw-r--r-- 1 runner runner 12923 Dec 27 03:45 makedeb4.py
+
+src4:
+total 88
+-rw-r--r-- 1 runner runner  2156 Dec 27 03:42 OMApp.h
+-rw-r--r-- 1 runner runner  7466 Dec 27 03:43 OMBrowse.m
+-rw-r--r-- 1 runner runner  1446 Dec 27 03:41 OMCore.h
+-rw-r--r-- 1 runner runner 13559 Dec 27 03:45 OMCore.m
+-rw-r--r-- 1 runner runner 21246 Dec 27 03:45 OMImport.m
+-rw-r--r-- 1 runner runner 22500 Dec 27 03:42 OMRoot.m
+-rw-r--r-- 1 runner runner  1300 Dec 27 03:41 crt0.S
+-rw-r--r-- 1 runner runner   586 Dec 27 03:41 main.m
+BOOTSTRAP_EXIT=0

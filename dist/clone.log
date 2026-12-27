@@ -1,18 +1,3 @@
---- cctools-port ---
-Cloning into 'ct'...
-ct 顶层：
-README.md
-TOOLS.md
-cctools
-package.sh
-tools
-usage_examples
---- theos/sdks ---
 Cloning into 'sdks'...
 Your branch is up to date with 'origin/master'.
-sdks 顶层：
-LICENSE.md
-README.md
-iPhoneOS9.3.sdk
-sdks 内 .sdk ：
 sdks/iPhoneOS9.3.sdk
