@@ -8,7 +8,7 @@ UIKit          ios            -         3512.60.12 1751        5835      /System
 Foundation     ios            -         1290       686         4737      /System/Library/Frameworks/Foundation.framework/Foundation
 CoreGraphics   ios            -         1033.4     1761        1761      /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
 
-## 总量：未定义符号 77 个
+## 总量：未定义符号 80 个
 
 ## 逐个符号的来源
 符号                                           提供者（.tbd 依据）
@@ -70,8 +70,10 @@ _exit                                        libSystem.B(libsystem_c.tbd)
 _fflush                                      libSystem.B(libsystem_c.tbd)
 _fopen                                       libSystem.B(libsystem_c.tbd)
 _fprintf                                     libSystem.B(libsystem_c.tbd)
+_free                                        libSystem.B(libsystem_malloc.tbd)
 _fsync                                       libSystem.B(libsystem_kernel.tbd)
 _getpid                                      libSystem.B(libsystem_kernel.tbd)
+_malloc                                      libSystem.B(libsystem_malloc.tbd)
 _memset                                      [DECLARED:libSystem.B]（tbd 缺项，按公开 API 归属手工登记）
 _objc_enumerationMutation                    libobjc.A(libobjc.A.tbd),Foundation(libobjc.A.tbd) [MULTI]
 _objc_msgSend                                libobjc.A(libobjc.A.tbd),Foundation(libobjc.A.tbd) [MULTI]
@@ -81,6 +83,7 @@ _open                                        libSystem.B(libsystem_kernel.tbd)
 _read                                        libSystem.B(libsystem_kernel.tbd)
 _realpath$DARWIN_EXTSN                       libSystem.B(libsystem_c.tbd)
 _rename                                      libSystem.B(libsystem_kernel.tbd)
+_snprintf                                    libSystem.B(libsystem_c.tbd)
 _stat                                        libSystem.B(libsystem_kernel.tbd)
 _statfs                                      libSystem.B(libsystem_kernel.tbd)
 _strerror                                    libSystem.B(libsystem_c.tbd)
@@ -91,7 +94,7 @@ _write                                       libSystem.B(libsystem_kernel.tbd)
 dyld_stub_binder                             libSystem.B(libdyld.tbd)
 
 ## 摘要
-未定义符号总数: 77
-唯一来源: 70
+未定义符号总数: 80
+唯一来源: 73
 多库同时导出: 7
 找不到来源: 0

@@ -1,6 +1,9 @@
 #import "OMApp.h"
+#import "OMCopyCore.h"
 
 #import <CommonCrypto/CommonDigest.h>
+#include <stdlib.h>
+#include <limits.h>
 #import <fcntl.h>
 #import <unistd.h>
 #import <errno.h>
@@ -97,6 +100,34 @@ static NSString *OMResolveDest(NSString *dir, NSString *name, NSInteger mode, BO
 - (void)start;
 - (void)cancel;
 @end
+
+/* 分块回调：算 SHA-256 + 限频报进度（真正的写盘循环在 OMCopyCore.c） */
+typedef struct {
+    CC_SHA256_CTX      *ctx;
+    OMCopyEngine       *engine;
+    unsigned long long  total;
+    unsigned long long  done;
+    time_t              lastPost;
+} OMChunkCtx;
+
+static int OMEngineChunkCB(const unsigned char *buf, size_t n, void *ctxp)
+{
+    OMChunkCtx *c = (OMChunkCtx *)ctxp;
+    time_t now;
+    if (c == NULL || c->ctx == NULL) {
+        return 1;
+    }
+    CC_SHA256_Update(c->ctx, buf, (CC_LONG)n);
+    c->done += (unsigned long long)n;
+    now = time(NULL);
+    if (now != c->lastPost) {
+        c->lastPost = now;
+        [c->engine postProgress:[NSArray arrayWithObjects:
+                                 [NSNumber numberWithUnsignedLongLong:c->done],
+                                 [NSNumber numberWithUnsignedLongLong:c->total], nil]];
+    }
+    return 0;
+}
 
 @implementation OMCopyEngine
 
@@ -240,9 +271,10 @@ static NSString *OMResolveDest(NSString *dir, NSString *name, NSInteger mode, BO
             break;
         }
 
-        partPath = [NSString stringWithFormat:@"%@.part-%d", finalPath, (int)getpid()];
-
-        /* 5. 复制 + 增量哈希 */
+        /* 5. 复制 + 增量哈希
+         * 临时文件用 O_CREAT|O_EXCL 独占创建：绝不覆盖任何已存在的文件；
+         * 名字被占用就换名重试（上限 32 个名字），不删除、不清空别人的文件。
+         * 真正的写盘循环在 OMCopyCore.c，write 返回 0/-1、fsync 失败、close 失败都必须判死。 */
         srcFd = open([_src fileSystemRepresentation], O_RDONLY);
         if (srcFd < 0) {
             errCode = errno;
@@ -250,76 +282,86 @@ static NSString *OMResolveDest(NSString *dir, NSString *name, NSInteger mode, BO
             [res setObject:[NSString stringWithFormat:@"打开源文件失败：%@", OMErrnoText(errCode)] forKey:@"message"];
             break;
         }
-        dstFd = open([partPath fileSystemRepresentation], O_WRONLY | O_CREAT | O_TRUNC, 0644);
+
+        char partBuf[PATH_MAX];
+        int openErr = 0;
+        dstFd = OMOpenExclusivePart(OMDefaultSys(), [finalPath fileSystemRepresentation],
+                                    partBuf, sizeof(partBuf), 32, &openErr);
         if (dstFd < 0) {
-            errCode = errno;
+            close(srcFd);
+            srcFd = -1;
             [res setObject:@"DEST_OPEN" forKey:@"code"];
-            [res setObject:[NSString stringWithFormat:@"创建临时文件失败：%@", OMErrnoText(errCode)] forKey:@"message"];
+            [res setObject:[NSString stringWithFormat:
+                            @"创建临时文件失败（独占创建，已试 32 个名字）：%@", OMErrnoText(openErr)]
+                   forKey:@"message"];
+            break;
+        }
+        partPath = [NSString stringWithUTF8String:partBuf];
+        OMLog(@"copy: 临时文件=%@", partPath);
+
+        unsigned char *copyBuf = (unsigned char *)malloc(OM_CHUNK);
+        if (copyBuf == NULL) {
+            close(dstFd);
+            dstFd = -1;
+            unlink(partBuf);
+            partPath = nil;
+            close(srcFd);
+            srcFd = -1;
+            [res setObject:@"NO_BUFFER" forKey:@"code"];
+            [res setObject:@"分配复制缓冲区失败（内存不足）" forKey:@"message"];
             break;
         }
 
         CC_SHA256_CTX ctx;
         CC_SHA256_Init(&ctx);
-        unsigned char buf[OM_CHUNK];
-        ssize_t rn = 0;
-        int writeErr = 0;
-        time_t lastPost = 0;
-        int cancelled = 0;
+        OMChunkCtx cctx;
+        cctx.ctx = &ctx;
+        cctx.engine = self;
+        cctx.total = total;
+        cctx.done = 0;
+        cctx.lastPost = 0;
 
-        while ((rn = read(srcFd, buf, sizeof(buf))) > 0) {
-            if (_cancel) {
-                cancelled = 1;
-                break;
-            }
-            ssize_t off = 0;
-            while (off < rn) {
-                ssize_t wn = write(dstFd, buf + off, (size_t)(rn - off));
-                if (wn < 0) {
-                    writeErr = errno;
-                    break;
-                }
-                off += wn;
-            }
-            if (writeErr) {
-                break;
-            }
-            CC_SHA256_Update(&ctx, buf, (CC_LONG)rn);
-            done += (unsigned long long)rn;
-
-            time_t now = time(NULL);
-            if (now != lastPost) {
-                lastPost = now;
-                [self postProgress:[NSArray arrayWithObjects:
-                                    [NSNumber numberWithUnsignedLongLong:done],
-                                    [NSNumber numberWithUnsignedLongLong:total], nil]];
-            }
-        }
-        int readErr = (rn < 0) ? errno : 0;
-        fsync(dstFd);
-        close(dstFd);
+        const char *failStage = "none";
+        int copyErr = 0;
+        OMCopyStatus st = OMCopyFd(OMDefaultSys(), srcFd, dstFd, copyBuf, OM_CHUNK,
+                                   &done, OMEngineChunkCB, &cctx, &_cancel,
+                                   &failStage, &copyErr);
+        /* dstFd 已由 OMCopyFd 关闭；fsync 也在里面，失败会返回 FSYNC_ERR */
         dstFd = -1;
+        free(copyBuf);
+        copyBuf = NULL;
         close(srcFd);
         srcFd = -1;
 
-        if (cancelled) {
+        if (st != OMCOPY_OK) {
             unlink([partPath fileSystemRepresentation]);
-            [res setObject:@"CANCELLED" forKey:@"result"];
-            [res setObject:@"CANCELLED" forKey:@"code"];
-            [res setObject:[NSString stringWithFormat:@"已取消，临时文件已删除（已写入 %@）", OMFormatBytes(done)] forKey:@"message"];
+            partPath = nil;
+            if (st == OMCOPY_CANCELLED) {
+                [res setObject:@"CANCELLED" forKey:@"result"];
+                [res setObject:@"CANCELLED" forKey:@"code"];
+                [res setObject:[NSString stringWithFormat:@"已取消，临时文件已删除（已写入 %@）", OMFormatBytes(done)] forKey:@"message"];
+                break;
+            }
+            NSString *code = @"COPY_FAIL";
+            NSString *what = @"复制失败";
+            switch (st) {
+                case OMCOPY_READ_ERR:   code = @"READ_FAIL";  what = @"读取源文件失败"; break;
+                case OMCOPY_WRITE_ERR:  code = @"WRITE_FAIL"; what = @"写入目标失败"; break;
+                case OMCOPY_WRITE_ZERO: code = @"WRITE_ZERO"; what = @"写入未推进（write 返回 0）"; break;
+                case OMCOPY_FSYNC_ERR:  code = @"FSYNC_FAIL"; what = @"fsync 落盘失败"; break;
+                case OMCOPY_CLOSE_ERR:  code = @"CLOSE_FAIL"; what = @"关闭目标文件失败"; break;
+                default: break;
+            }
+            [res setObject:code forKey:@"code"];
+            [res setObject:[NSString stringWithFormat:
+                            @"%@（阶段 %s，errno=%d %@）；已写入 %@，临时文件已删除，原目标文件未改动",
+                            what, failStage, copyErr, OMErrnoText(copyErr), OMFormatBytes(done)]
+                   forKey:@"message"];
+            OMLog(@"copy: 失败 code=%@ stage=%s errno=%d(%@) done=%llu",
+                  code, failStage, copyErr, OMErrnoText(copyErr), done);
             break;
         }
-        if (readErr) {
-            unlink([partPath fileSystemRepresentation]);
-            [res setObject:@"READ_FAIL" forKey:@"code"];
-            [res setObject:[NSString stringWithFormat:@"读取源文件失败：%@", OMErrnoText(readErr)] forKey:@"message"];
-            break;
-        }
-        if (writeErr) {
-            unlink([partPath fileSystemRepresentation]);
-            [res setObject:@"WRITE_FAIL" forKey:@"code"];
-            [res setObject:[NSString stringWithFormat:@"写入目标失败：%@", OMErrnoText(writeErr)] forKey:@"message"];
-            break;
-        }
+
         if (done != total) {
             unlink([partPath fileSystemRepresentation]);
             [res setObject:@"SHORT_COPY" forKey:@"code"];

@@ -9,11 +9,11 @@
     "/System/Library/Frameworks/UIKit.framework/UIKit",
     "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics"
   ],
-  "nsyms": 357,
-  "undefined": 77,
+  "nsyms": 379,
+  "undefined": 80,
   "counters": {
     "OK": 22,
-    "NO_ANNOT": 46,
+    "NO_ANNOT": 49,
     "LATER": 0,
     "NOT_FOUND": 0,
     "INTRINSIC": 5

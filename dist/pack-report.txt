@@ -2,13 +2,13 @@
 版本   : 1.0-fix4
 包名   : com.oldmusic.importer4
 产物   : /home/runner/work/oldmusic-importer/oldmusic-importer/dist/oldmusicimport_1.0-fix4_iphoneos-arm.deb
-可执行 : /home/runner/work/oldmusic-importer/oldmusic-importer/build/OldMusicImporter4.app/oldmusicimport4  103464 bytes
-SHA256 : eaae10ae6402c60b63a0493e057836bafa5fc2ce5c8004064d4aff9276926acc
+可执行 : /home/runner/work/oldmusic-importer/oldmusic-importer/build/OldMusicImporter4.app/oldmusicimport4  120524 bytes
+SHA256 : c33a8389241378b9a7b69f9965b1c6e67c74a686d8b2d61e169e0ed5f6b98d25
 
 === data.tar 条目 ===
   DIR  755         0  ./Applications
   DIR  755         0  ./Applications/OldMusicImporter4.app
-  REG  755    103464  ./Applications/OldMusicImporter4.app/oldmusicimport4
+  REG  755    120524  ./Applications/OldMusicImporter4.app/oldmusicimport4
   REG  644      1685  ./Applications/OldMusicImporter4.app/Info.plist
   REG  644      5715  ./Applications/OldMusicImporter4.app/Icon.png
   REG  644     16898  ./Applications/OldMusicImporter4.app/Icon@2x.png
@@ -68,7 +68,7 @@ SHA256 : eaae10ae6402c60b63a0493e057836bafa5fc2ce5c8004064d4aff9276926acc
 
 47/47 项通过
 
-DEB 大小 : 101626 bytes
-DEB SHA256: a15cd30b215a0a759b88cca3ba6d993f7c83250612f0a9a2c46ec8bab50d3994
+DEB 大小 : 102966 bytes
+DEB SHA256: ad9ca8730a2140a44dcd12b8201c6d311f78e270ba6a0b0f7b0d71ea6daac2a7
 
 RESULT: OK

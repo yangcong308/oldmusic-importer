@@ -3,22 +3,22 @@
   cputype     = 12 (ARM)
   cpusubtype  = 9 (armv7)
   filetype    = 2 (MH_EXECUTE)
-  ncmds       = 20   sizeofcmds = 2452   flags = 0x00200085
+  ncmds       = 20   sizeofcmds = 2520   flags = 0x00200085
   PIE         = 是
 
 == Load commands ==
   LC_SEGMENT               __PAGEZERO vm=0x00000000 vmsize=0x00004000 file=0x00000000 fsize=0x00000000 nsects=0
-  LC_SEGMENT               __TEXT     vm=0x00004000 vmsize=0x00010000 file=0x00000000 fsize=0x00010000 nsects=8
-  LC_SEGMENT               __DATA     vm=0x00014000 vmsize=0x00004000 file=0x00010000 fsize=0x00004000 nsects=15
-  LC_SEGMENT               __LINKEDIT vm=0x00018000 vmsize=0x00008000 file=0x00014000 fsize=0x00005428 nsects=0
-  LC_DYLD_INFO_ONLY        rebase=544B bind=1608B weak=0B lazy=600B export=1864B (off: bind=82464 lazy=84072 export=84672)
-  LC_SYMTAB                symoff=0x152e0 nsyms=357
+  LC_SEGMENT               __TEXT     vm=0x00004000 vmsize=0x00014000 file=0x00000000 fsize=0x00014000 nsects=8
+  LC_SEGMENT               __DATA     vm=0x00018000 vmsize=0x00004000 file=0x00014000 fsize=0x00004000 nsects=16
+  LC_SEGMENT               __LINKEDIT vm=0x0001c000 vmsize=0x00008000 file=0x00018000 fsize=0x000056cc nsects=0
+  LC_DYLD_INFO_ONLY        rebase=544B bind=1608B weak=0B lazy=644B export=1928B (off: bind=98848 lazy=100456 export=101100)
+  LC_SYMTAB                symoff=0x19368 nsyms=379
   0x0000000b               
   0x0000000e               
   0x0000001b               
   LC_VERSION_MIN_IPHONEOS  version=0x60100(6.1.0) sdk=0x60100
   0x0000002a               
-  LC_MAIN                  entryoff=0x40a8 stacksize=0
+  LC_MAIN                  entryoff=0x7aa0 stacksize=0
   0x00000021               
   LC_LOAD_DYLIB            /usr/lib/libSystem.B.dylib
   LC_LOAD_DYLIB            /usr/lib/libobjc.A.dylib
@@ -37,14 +37,14 @@
   期望：/usr/lib/libSystem.B.dylib, /usr/lib/libobjc.A.dylib, /System/Library/Frameworks/Foundation.framework/Foundation, /System/Library/Frameworks/UIKit.framework/UIKit, /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
 
 == 入口 ==
-  LC_MAIN entryoff = 0x40a8
+  LC_MAIN entryoff = 0x7aa0
   __TEXT vmaddr   = 0x4000
-  入口 vm         = 0x80a8
+  入口 vm         = 0xbaa0
 
 == 符号统计 ==
-  已定义 274 个，未定义 77 个
-  [def] _start           vm=0x80a8
-  [def] _main            vm=0x80c0
+  已定义 293 个，未定义 80 个
+  [def] _start           vm=0xbaa0
+  [def] _main            vm=0xbab8
   [und] _exit            未定义（运行时由 dyld 解析）
 
 == ObjC 类引用（未定义，启动时由 libobjc/dyld 绑定）==
@@ -109,8 +109,10 @@
     _fflush
     _fopen
     _fprintf
+    _free
     _fsync
     _getpid
+    _malloc
     _memset
     _objc_enumerationMutation
     _objc_msgSend
@@ -120,6 +122,7 @@
     _read
     _realpath$DARWIN_EXTSN
     _rename
+    _snprintf
     _stat
     _statfs
     _strerror
@@ -130,10 +133,10 @@
     dyld_stub_binder
 
 == ObjC 元数据 section ==
-  __objc_imageinfo         addr=0x000151bc size=8
-  __objc_classlist         addr=0x00015174 size=56
-  __objc_selrefs           addr=0x00016558 size=728
-  __objc_const             addr=0x000151c8 size=5008
+  __objc_imageinfo         addr=0x000192a4 size=8
+  __objc_classlist         addr=0x0001925c size=56
+  __objc_selrefs           addr=0x0001a640 size=728
+  __objc_const             addr=0x000192b0 size=5008
 
 == 结论 ==
   [OK] 全部关键项通过
@@ -142,22 +145,22 @@
   cputype     = 12 (ARM)
   cpusubtype  = 9 (armv7)
   filetype    = 2 (MH_EXECUTE)
-  ncmds       = 20   sizeofcmds = 2452   flags = 0x00200085
+  ncmds       = 20   sizeofcmds = 2520   flags = 0x00200085
   PIE         = 是
 
 == Load commands ==
   LC_SEGMENT               __PAGEZERO vm=0x00000000 vmsize=0x00004000 file=0x00000000 fsize=0x00000000 nsects=0
-  LC_SEGMENT               __TEXT     vm=0x00004000 vmsize=0x00010000 file=0x00000000 fsize=0x00010000 nsects=8
-  LC_SEGMENT               __DATA     vm=0x00014000 vmsize=0x00004000 file=0x00010000 fsize=0x00004000 nsects=15
-  LC_SEGMENT               __LINKEDIT vm=0x00018000 vmsize=0x00008000 file=0x00014000 fsize=0x00005428 nsects=0
-  LC_DYLD_INFO_ONLY        rebase=544B bind=1608B weak=0B lazy=600B export=1864B (off: bind=82464 lazy=84072 export=84672)
-  LC_SYMTAB                symoff=0x152e0 nsyms=357
+  LC_SEGMENT               __TEXT     vm=0x00004000 vmsize=0x00014000 file=0x00000000 fsize=0x00014000 nsects=8
+  LC_SEGMENT               __DATA     vm=0x00018000 vmsize=0x00004000 file=0x00014000 fsize=0x00004000 nsects=16
+  LC_SEGMENT               __LINKEDIT vm=0x0001c000 vmsize=0x00008000 file=0x00018000 fsize=0x000056cc nsects=0
+  LC_DYLD_INFO_ONLY        rebase=544B bind=1608B weak=0B lazy=644B export=1928B (off: bind=98848 lazy=100456 export=101100)
+  LC_SYMTAB                symoff=0x19368 nsyms=379
   0x0000000b               
   0x0000000e               
   0x0000001b               
   LC_VERSION_MIN_IPHONEOS  version=0x60100(6.1.0) sdk=0x60100
   0x0000002a               
-  LC_MAIN                  entryoff=0x40a8 stacksize=0
+  LC_MAIN                  entryoff=0x7aa0 stacksize=0
   0x00000021               
   LC_LOAD_DYLIB            /usr/lib/libSystem.B.dylib
   LC_LOAD_DYLIB            /usr/lib/libobjc.A.dylib
@@ -176,14 +179,14 @@
   期望：/usr/lib/libSystem.B.dylib, /usr/lib/libobjc.A.dylib, /System/Library/Frameworks/Foundation.framework/Foundation, /System/Library/Frameworks/UIKit.framework/UIKit, /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
 
 == 入口 ==
-  LC_MAIN entryoff = 0x40a8
+  LC_MAIN entryoff = 0x7aa0
   __TEXT vmaddr   = 0x4000
-  入口 vm         = 0x80a8
+  入口 vm         = 0xbaa0
 
 == 符号统计 ==
-  已定义 274 个，未定义 77 个
-  [def] _start           vm=0x80a8
-  [def] _main            vm=0x80c0
+  已定义 293 个，未定义 80 个
+  [def] _start           vm=0xbaa0
+  [def] _main            vm=0xbab8
   [und] _exit            未定义（运行时由 dyld 解析）
 
 == ObjC 类引用（未定义，启动时由 libobjc/dyld 绑定）==
@@ -248,8 +251,10 @@
     _fflush
     _fopen
     _fprintf
+    _free
     _fsync
     _getpid
+    _malloc
     _memset
     _objc_enumerationMutation
     _objc_msgSend
@@ -259,6 +264,7 @@
     _read
     _realpath$DARWIN_EXTSN
     _rename
+    _snprintf
     _stat
     _statfs
     _strerror
@@ -269,10 +275,10 @@
     dyld_stub_binder
 
 == ObjC 元数据 section ==
-  __objc_imageinfo         addr=0x000151bc size=8
-  __objc_classlist         addr=0x00015174 size=56
-  __objc_selrefs           addr=0x00016558 size=728
-  __objc_const             addr=0x000151c8 size=5008
+  __objc_imageinfo         addr=0x000192a4 size=8
+  __objc_classlist         addr=0x0001925c size=56
+  __objc_selrefs           addr=0x0001a640 size=728
+  __objc_const             addr=0x000192b0 size=5008
 
 == 结论 ==
   [OK] 全部关键项通过

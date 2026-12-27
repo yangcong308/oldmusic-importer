@@ -1,7 +1,7 @@
 OK
-deb_bytes=101626
-deb_sha256=a15cd30b215a0a759b88cca3ba6d993f7c83250612f0a9a2c46ec8bab50d3994
-binary_bytes=103464
-binary_sha256=eaae10ae6402c60b63a0493e057836bafa5fc2ce5c8004064d4aff9276926acc
+deb_bytes=102966
+deb_sha256=ad9ca8730a2140a44dcd12b8201c6d311f78e270ba6a0b0f7b0d71ea6daac2a7
+binary_bytes=120524
+binary_sha256=c33a8389241378b9a7b69f9965b1c6e67c74a686d8b2d61e169e0ed5f6b98d25
 link_strategy=twolevel+stubs
-finished=07:27:39
+finished=08:05:10

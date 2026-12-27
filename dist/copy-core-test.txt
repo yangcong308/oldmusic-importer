@@ -1,0 +1,63 @@
+=== OMCopyCore 错误路径测试（宿主机真实执行）===
+工作目录: /tmp/omcopy-core-test-14255
+
+[T1] 正常路径：内容一致 + fsync + rename
+  [ok]   小文件状态=OK（实际 0）
+  [ok]   写入字节数=16（期望 16）
+  [ok]   rename 落位成功
+  [ok]   目标内容与源一致
+  [ok]   200KB 状态=OK
+  [ok]   200KB 全部写出（实际 204800）
+  [ok]   200KB 内容一致
+
+[T2] write 返回 0：判失败、不死循环、不推进偏移
+  [ok]   状态=WRITE_ZERO（实际 4）
+  [ok]   失败阶段=write（实际 write）
+  [ok]   errno=EIO（实际 5）
+  [ok]   done=0（0 字节未被当成成功）
+
+[T3] write 返回 -1/EIO
+  [ok]   状态=WRITE_ERR（实际 3）
+  [ok]   失败阶段=write
+  [ok]   errno=EIO（实际 5）
+  [ok]   done=0
+
+[T4] fsync 失败：中止 + 原目标文件不被破坏
+  [ok]   状态=FSYNC_ERR（实际 5）
+  [ok]   失败阶段=fsync（实际 fsync）
+  [ok]   errno=EIO（实际 5）
+  [ok]   原目标文件内容仍是 OLDDATA
+  [ok]   失败后临时文件仍存在（由调用方清理）
+  [ok]   调用方清理后临时文件消失
+
+[T5] close 失败（EIO）：不能报成功
+  [ok]   状态=CLOSE_ERR（实际 6）
+  [ok]   失败阶段=close
+  [ok]   errno=EIO
+
+[T6] read 返回 -1/EIO
+  [ok]   状态=READ_ERR（实际 2）
+  [ok]   失败阶段=read
+  [ok]   errno=EIO
+
+[T7] 取消：返回 CANCELLED，临时文件由调用方清理
+  [ok]   状态=CANCELLED（实际 1）
+
+[T8] 临时文件名冲突：换名字重试，且不删除已占用的文件
+  [ok]   先占住 /tmp/omcopy-core-test-14255/t8.dst.part-14255
+  [ok]   复制仍然成功（状态 0）
+  [ok]   实际临时名换了：/tmp/omcopy-core-test-14255/t8.dst.part-14255-1
+  [ok]   被占用的文件内容未被改动/删除
+  [ok]   新临时文件大小=9（实际 9）
+
+[T9] 重试上限耗尽：返回 EEXIST，且不清空别人的文件
+  [ok]   返回 -1（重试上限 4 用尽）
+  [ok]   errno=EEXIST（实际 17）
+  [ok]   out 被清空
+  [ok]   占位文件 /tmp/omcopy-core-test-14255/t9.dst.part-14255 仍是 1 字节
+  [ok]   占位文件 /tmp/omcopy-core-test-14255/t9.dst.part-14255-1 仍是 1 字节
+  [ok]   占位文件 /tmp/omcopy-core-test-14255/t9.dst.part-14255-2 仍是 1 字节
+  [ok]   占位文件 /tmp/omcopy-core-test-14255/t9.dst.part-14255-3 仍是 1 字节
+
+=== 汇总：40 项断言，失败 0 ===
+RESULT: PASS

@@ -202,3 +202,40 @@ total 92
 -rw-r--r-- 1 runner runner   586 Dec 27 07:24 main.m
 drwxr-xr-x 2 runner runner  4096 Dec 27 07:25 sys
 BOOTSTRAP_EXIT=0
+下载源码包: https://aka.doubaocdn.com/s/hyMi8phrU4
+期望 SHA256: 1794557ff51d5fc6b2a613e691ef16c3ccd12eede0b6700f07fc23ca1ad75dc2
+实际 SHA256: 1794557ff51d5fc6b2a613e691ef16c3ccd12eede0b6700f07fc23ca1ad75dc2
+BOOTSTRAP: OK
+scripts:
+total 132
+drwxr-xr-x 2 runner runner  4096 Dec 27 08:02 __pycache__
+-rw-r--r-- 1 runner runner 29063 Dec 27 08:01 api_audit4.py
+-rw-r--r-- 1 runner runner  7898 Dec 27 08:01 bind_audit4.py
+-rw-r--r-- 1 runner runner   980 Dec 27 08:02 bootstrap_fix4.sh
+-rw-r--r-- 1 runner runner 15854 Dec 27 08:01 ci_fix4.sh
+-rw-r--r-- 1 runner runner 11632 Dec 27 08:01 macho_inspect4.py
+-rw-r--r-- 1 runner runner  6524 Dec 27 08:01 make_icons4.py
+-rw-r--r-- 1 runner runner 12923 Dec 27 08:01 makedeb4.py
+-rw-r--r-- 1 runner runner 11233 Dec 27 08:01 mkstub4.py
+-rw-r--r-- 1 runner runner  7293 Dec 27 08:01 objc_inventory4.py
+-rw-r--r-- 1 runner runner   989 Dec 27 08:01 stub_extra_symbols.txt
+-rw-r--r-- 1 runner runner  7288 Dec 27 08:01 tbd_audit.py
+
+src4:
+total 108
+-rw-r--r-- 1 runner runner  2196 Dec 27 08:01 OMApp.h
+-rw-r--r-- 1 runner runner  7466 Dec 27 08:01 OMBrowse.m
+-rw-r--r-- 1 runner runner  4921 Dec 27 08:01 OMCopyCore.c
+-rw-r--r-- 1 runner runner  3315 Dec 27 08:01 OMCopyCore.h
+-rw-r--r-- 1 runner runner  1598 Dec 27 08:01 OMCore.h
+-rw-r--r-- 1 runner runner 15240 Dec 27 08:01 OMCore.m
+-rw-r--r-- 1 runner runner 25404 Dec 27 08:01 OMImport.m
+-rw-r--r-- 1 runner runner 23924 Dec 27 08:01 OMRoot.m
+-rw-r--r-- 1 runner runner  2533 Dec 27 08:01 crt0.S
+-rw-r--r-- 1 runner runner   586 Dec 27 08:01 main.m
+drwxr-xr-x 2 runner runner  4096 Dec 27 08:02 sys
+
+tests:
+total 16
+-rw-r--r-- 1 runner runner 14613 Dec 27 08:01 om_copy_core_test.c
+BOOTSTRAP_EXIT=0

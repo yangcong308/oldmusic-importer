@@ -99,8 +99,10 @@ _exit                                          1       lazy     /usr/lib/libSyst
 _fflush                                        1       lazy     /usr/lib/libSystem.B.dylib
 _fopen                                         1       lazy     /usr/lib/libSystem.B.dylib
 _fprintf                                       1       lazy     /usr/lib/libSystem.B.dylib
+_free                                          1       lazy     /usr/lib/libSystem.B.dylib
 _fsync                                         1       lazy     /usr/lib/libSystem.B.dylib
 _getpid                                        1       lazy     /usr/lib/libSystem.B.dylib
+_malloc                                        1       lazy     /usr/lib/libSystem.B.dylib
 _memset                                        1       lazy     /usr/lib/libSystem.B.dylib
 _objc_enumerationMutation                      2       lazy     /usr/lib/libobjc.A.dylib
 _objc_msgSend                                  2       lazy     /usr/lib/libobjc.A.dylib
@@ -110,6 +112,7 @@ _open                                          1       lazy     /usr/lib/libSyst
 _read                                          1       lazy     /usr/lib/libSystem.B.dylib
 _realpath$DARWIN_EXTSN                         1       lazy     /usr/lib/libSystem.B.dylib
 _rename                                        1       lazy     /usr/lib/libSystem.B.dylib
+_snprintf                                      1       lazy     /usr/lib/libSystem.B.dylib
 _stat                                          1       lazy     /usr/lib/libSystem.B.dylib
 _statfs                                        1       lazy     /usr/lib/libSystem.B.dylib
 _strerror                                      1       lazy     /usr/lib/libSystem.B.dylib
@@ -177,8 +180,10 @@ _write                                         1       lazy     /usr/lib/libSyst
   _fflush                                      /usr/lib/libSystem.B.dylib
   _fopen                                       /usr/lib/libSystem.B.dylib
   _fprintf                                     /usr/lib/libSystem.B.dylib
+  _free                                        /usr/lib/libSystem.B.dylib
   _fsync                                       /usr/lib/libSystem.B.dylib
   _getpid                                      /usr/lib/libSystem.B.dylib
+  _malloc                                      /usr/lib/libSystem.B.dylib
   _memset                                      /usr/lib/libSystem.B.dylib
   _objc_enumerationMutation                    /usr/lib/libobjc.A.dylib
   _objc_msgSend                                /usr/lib/libobjc.A.dylib
@@ -188,6 +193,7 @@ _write                                         1       lazy     /usr/lib/libSyst
   _read                                        /usr/lib/libSystem.B.dylib
   _realpath$DARWIN_EXTSN                       /usr/lib/libSystem.B.dylib
   _rename                                      /usr/lib/libSystem.B.dylib
+  _snprintf                                    /usr/lib/libSystem.B.dylib
   _stat                                        /usr/lib/libSystem.B.dylib
   _statfs                                      /usr/lib/libSystem.B.dylib
   _strerror                                    /usr/lib/libSystem.B.dylib
@@ -199,9 +205,9 @@ _write                                         1       lazy     /usr/lib/libSyst
 
 ## 摘要
 动态库数量: 5
-绑定记录数: 108
-涉及符号数: 77
-按类型: lazy=33, strong=75
+绑定记录数: 111
+涉及符号数: 80
+按类型: lazy=36, strong=75
 
 ## 期望依赖核对
   /usr/lib/libSystem.B.dylib                                 OK

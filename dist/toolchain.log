@@ -1,3 +1,4 @@
+PKG_OK gcc
 Selecting previously unselected package clang.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 263965 files and directories currently installed.)
 Preparing to unpack .../clang_1%3a14.0-55~exp2_amd64.deb ...
@@ -235,4 +236,5 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 PKG_OK curl
 PKG_OK git
 Ubuntu clang version 14.0.0-1ubuntu1.1
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0
 llvm-config: /usr/bin/llvm-config

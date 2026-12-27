@@ -10,7 +10,7 @@ InstalledDir: /usr/bin
 === clang = /usr/bin/clang
 === ld64 = cctools-port (/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld)
 @(#)PROGRAM:ld  PROJECT:ld64-957.1
-BUILD 07:27:10 Dec 27 2026
+BUILD 08:04:36 Dec 27 2026
 configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em riscv32 (tvOS)
 LTO support using: LLVM version 14.0.0 (static support for 29, runtime is 29)
 PIL 9.0.1
@@ -26,7 +26,12 @@ src4/OMCore.m:320:14: warning: variable 'err' set but not used [-Wunused-but-set
 === cc src4/OMRoot.m -> build/OMRoot.o
 === cc src4/OMBrowse.m -> build/OMBrowse.o
 === cc src4/OMImport.m -> build/OMImport.o
-=== 目标文件： build/crt0.o build/main.o build/OMCore.o build/OMRoot.o build/OMBrowse.o build/OMImport.o
+=== cc src4/OMCopyCore.c -> build/OMCopyCore.o
+=== 目标文件： build/crt0.o build/main.o build/OMCore.o build/OMRoot.o build/OMBrowse.o build/OMImport.o build/OMCopyCore.o
+
+########## 3b. 复制内核错误路径单测（宿主机真实执行） ##########
+=== === 汇总：40 项断言，失败 0 ===
+=== 单测结论：RESULT: PASS
 
 ########## 4. 存根与链接 ##########
 === STUB_OK libSystem.B.dylib install_name=/usr/lib/libSystem.B.dylib symbols=7089 extra=1 bytes=236202 tbd_files=33
@@ -34,12 +39,12 @@ src4/OMCore.m:320:14: warning: variable 'err' set but not used [-Wunused-but-set
 === STUB_OK Foundation.dylib install_name=/System/Library/Frameworks/Foundation.framework/Foundation symbols=4737 extra=0 bytes=213619 tbd_files=4
 === STUB_OK UIKit.dylib install_name=/System/Library/Frameworks/UIKit.framework/UIKit symbols=5835 extra=2 bytes=306486 tbd_files=2
 === STUB_OK CoreGraphics.dylib install_name=/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics symbols=1761 extra=0 bytes=70398 tbd_files=1
-=== [twolevel+stubs] /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld -arch armv7 -platform_version ios 6.1 6.1 -e _start -pie -o /home/runner/work/oldmusic-importer/oldmusic-importer/build/oldmusicimport4 build/crt0.o build/main.o build/OMCore.o build/OMRoot.o build/OMBrowse.o build/OMImport.o /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/libSystem.B.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/libobjc.A.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/Foundation.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/UIKit.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/CoreGraphics.dylib
+=== [twolevel+stubs] /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld -arch armv7 -platform_version ios 6.1 6.1 -e _start -pie -o /home/runner/work/oldmusic-importer/oldmusic-importer/build/oldmusicimport4 build/crt0.o build/main.o build/OMCore.o build/OMRoot.o build/OMBrowse.o build/OMImport.o build/OMCopyCore.o /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/libSystem.B.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/libobjc.A.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/Foundation.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/UIKit.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/CoreGraphics.dylib
 ld: warning: directory not found for option '-F/System/Library/Frameworks/'
 === [twolevel+stubs] 链接与关键检查通过
 === link 策略 = twolevel+stubs
 === bind 审计结论：## 结论：[OK] 所有绑定都指向具体 LC_LOAD_DYLIB 序号，无 FLAT_LOOKUP / SELF / 越界
-=== 符号来源审计通过：未定义符号总数: 77
+=== 符号来源审计通过：未定义符号总数: 80
 
 ########## 4c. 原始工具输出 ##########
 === otool=/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-otool nm=/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-nm llvm-objdump=/usr/bin/llvm-objdump llvm-nm=/usr/bin/llvm-nm --- ct/install/bin 实际内容 --- arm-apple-darwin-ObjectDump arm-apple-darwin-ar arm-apple-darwin-as arm-apple-darwin-bitcode_strip arm-apple-darwin-check_dylib arm-apple-darwin-checksyms arm-apple-darwin-cmpdylib arm-apple-darwin-codesign_allocate arm-apple-darwin-ctf_insert arm-apple-darwin-inout arm-apple-darwin-install_name_tool arm-apple-darwin-ld arm-apple-darwin-libtool arm-apple-darwin-lipo arm-apple-darwin-makerelocs arm-apple-darwin-mtoc arm-apple-darwin-mtor arm-apple-darwin-nm arm-apple-darwin-nmedit arm-apple-darwin-otool arm-apple-darwin-pagestuff arm-apple-darwin-ranlib arm-apple-darwin-redo_prebinding arm-apple-darwin-seg_addr_table arm-apple-darwin-seg_hack arm-apple-darwin-segedit arm-apple-darwin-size arm-apple-darwin-strings arm-apple-darwin-strip arm-apple-darwin-unwinddump arm-apple-darwin-vtool --- ct/cctools 是否存在 --- yes 
@@ -49,12 +54,12 @@ ld: warning: directory not found for option '-F/System/Library/Frameworks/'
 === # 汇总：14 条 / 14 个唯一类名 / 重复：无
 
 ########## 4e. API 兼容性 ##########
-=== API_AUDIT: sym OK=22 NO_ANNOT=46 INTRINSIC=5 LATER=0 NOT_FOUND=0 | sel OK=153 OWN=29 LATER=0 UNKNOWN=0 | blocked_cls=0
+=== API_AUDIT: sym OK=22 NO_ANNOT=49 INTRINSIC=5 LATER=0 NOT_FOUND=0 | sel OK=153 OWN=29 LATER=0 UNKNOWN=0 | blocked_cls=0
 
 ########## 4f. 重复构建比对 ##########
 ld: warning: directory not found for option '-F/System/Library/Frameworks/'
-第一次: eaae10ae6402c60b63a0493e057836bafa5fc2ce5c8004064d4aff9276926acc  103464 bytes
-第二次: eaae10ae6402c60b63a0493e057836bafa5fc2ce5c8004064d4aff9276926acc  103464 bytes
+第一次: c33a8389241378b9a7b69f9965b1c6e67c74a686d8b2d61e169e0ed5f6b98d25  120524 bytes
+第二次: c33a8389241378b9a7b69f9965b1c6e67c74a686d8b2d61e169e0ed5f6b98d25  120524 bytes
 结论: REPRODUCIBLE（两次独立链接字节完全一致）
 === 结论: REPRODUCIBLE（两次独立链接字节完全一致）
 
@@ -83,7 +88,7 @@ Icon-Small@2x.png          5823  644  580416849bafaf5a632270dfae8204b04eb3013faa
 Icon.png                   5715  644  b7b8d97bb4d2ec9713b1059896bb18cb37235ddce803933fa5899c0e21bd5519
 Icon@2x.png               16898  644  bf3842ec5068c76d44d5562870525c67d9c5ec8bee2a47065b5d46351991c8c2
 Info.plist                 1685  644  2d6a5e143762cb05b47fe0f2f0187c33b1dcbc4fe16e5c749af2ceb6a269c92e
-oldmusicimport4          103464  755  eaae10ae6402c60b63a0493e057836bafa5fc2ce5c8004064d4aff9276926acc
+oldmusicimport4          120524  755  c33a8389241378b9a7b69f9965b1c6e67c74a686d8b2d61e169e0ed5f6b98d25
 APP_PLIST_OK
 
 ########## 7. 打包 deb ##########
@@ -123,9 +128,9 @@ APP_PLIST_OK
 
 47/47 项通过
 
-DEB 大小 : 101626 bytes
-DEB SHA256: a15cd30b215a0a759b88cca3ba6d993f7c83250612f0a9a2c46ec8bab50d3994
+DEB 大小 : 102966 bytes
+DEB SHA256: ad9ca8730a2140a44dcd12b8201c6d311f78e270ba6a0b0f7b0d71ea6daac2a7
 
 RESULT: OK
-=== binary = 103464 字节 sha256=eaae10ae6402c60b63a0493e057836bafa5fc2ce5c8004064d4aff9276926acc
-=== deb    = 101626 字节 sha256=a15cd30b215a0a759b88cca3ba6d993f7c83250612f0a9a2c46ec8bab50d3994
+=== binary = 120524 字节 sha256=c33a8389241378b9a7b69f9965b1c6e67c74a686d8b2d61e169e0ed5f6b98d25
+=== deb    = 102966 字节 sha256=ad9ca8730a2140a44dcd12b8201c6d311f78e270ba6a0b0f7b0d71ea6daac2a7

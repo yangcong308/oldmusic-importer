@@ -1,107 +1,107 @@
 /home/runner/work/oldmusic-importer/oldmusic-importer/build/oldmusicimport4:
 Contents of (__DATA,__objc_classlist) section
-00015174 0x169a8 _OBJC_CLASS_$_OMSettings
-    isa        0x169bc _OBJC_METACLASS_$_OMSettings
+0001925c 0x1aa90 _OBJC_CLASS_$_OMSettings
+    isa        0x1aaa4 _OBJC_METACLASS_$_OMSettings
     superclass 0x0 _OBJC_CLASS_$_NSObject
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x152dc __OBJC_CLASS_RO_$_OMSettings
+    data       0x193c4 __OBJC_CLASS_RO_$_OMSettings
         flags          0x0
         instanceStart  4
         instanceSize   16
         ivarLayout     0x0
-        name           0x13550 OMSettings
-        baseMethods    0x15210 __OBJC_$_INSTANCE_METHODS_OMSettings
+        name           0x17550 OMSettings
+        baseMethods    0x192f8 __OBJC_$_INSTANCE_METHODS_OMSettings
             entsize 12
             count   8
-            name    0x1165f init
-            types   0x136a3 @8@0:4
-            imp     0x8ec3
-            name    0x11c2d setDestDir:
-            types   0x136b4 v12@0:4@8
-            imp     0x8fed
-            name    0x11d3e setVerifyAfterCopy:
-            types   0x136be v12@0:4c8
-            imp     0x9093
-            name    0x11c8e setNameConflict:
-            types   0x136c8 v12@0:4i8
-            imp     0x911b
-            name    0x108a8 dealloc
-            types   0x136d2 v8@0:4
-            imp     0x91d7
-            name    0x10734 destDir
-            types   0x136a3 @8@0:4
-            imp     0x9217
-            name    0x10943 verifyAfterCopy
-            types   0x136d9 c8@0:4
-            imp     0x921b
-            name    0x1194b nameConflict
-            types   0x136e0 i8@0:4
-            imp     0x9221
+            name    0x1549b init
+            types   0x176a3 @8@0:4
+            imp     0xc8bb
+            name    0x15a69 setDestDir:
+            types   0x176b4 v12@0:4@8
+            imp     0xc9e5
+            name    0x15b7a setVerifyAfterCopy:
+            types   0x176be v12@0:4c8
+            imp     0xca8b
+            name    0x15aca setNameConflict:
+            types   0x176c8 v12@0:4i8
+            imp     0xcb13
+            name    0x146e4 dealloc
+            types   0x176d2 v8@0:4
+            imp     0xcbcf
+            name    0x14570 destDir
+            types   0x176a3 @8@0:4
+            imp     0xcc0f
+            name    0x1477f verifyAfterCopy
+            types   0x176d9 c8@0:4
+            imp     0xcc13
+            name    0x15787 nameConflict
+            types   0x176e0 i8@0:4
+            imp     0xcc19
         baseProtocols  0x0
-        ivars          0x15278 __OBJC_$_INSTANCE_VARIABLES_OMSettings
+        ivars          0x19360 __OBJC_$_INSTANCE_VARIABLES_OMSettings
             entsize   20
             count     3
-            offset    0x1690c _OBJC_IVAR_$_OMSettings._verifyAfterCopy 4
-            name      0x10953 _verifyAfterCopy
-            type      0x136e7 c
+            offset    0x1a9f4 _OBJC_IVAR_$_OMSettings._verifyAfterCopy 4
+            name      0x1478f _verifyAfterCopy
+            type      0x176e7 c
             alignment 0
             size      1
-            offset    0x16910 _OBJC_IVAR_$_OMSettings._destDir 8
-            name      0x10886 _destDir
-            type      0x136e9 @"NSString"
+            offset    0x1a9f8 _OBJC_IVAR_$_OMSettings._destDir 8
+            name      0x146c2 _destDir
+            type      0x176e9 @"NSString"
             alignment 2
             size      4
-            offset    0x16914 _OBJC_IVAR_$_OMSettings._nameConflict 12
-            name      0x108d8 _nameConflict
-            type      0x136f5 i
+            offset    0x1a9fc _OBJC_IVAR_$_OMSettings._nameConflict 12
+            name      0x14714 _nameConflict
+            type      0x176f5 i
             alignment 2
             size      4
         weakIvarLayout 0x0
-        baseProperties 0x152bc __OBJC_$_PROP_LIST_OMSettings
+        baseProperties 0x193a4 __OBJC_$_PROP_LIST_OMSettings
             entsize    8
             count      3
-            name       0x10734 destDir
-            attributes 0x1068c T@"NSString",&,N,V_destDir
-            name       0x10943 verifyAfterCopy
-            attributes 0x106c8 Tc,N,V_verifyAfterCopy
-            name       0x1194b nameConflict
-            attributes 0x10812 Ti,N,V_nameConflict
+            name       0x14570 destDir
+            attributes 0x144c8 T@"NSString",&,N,V_destDir
+            name       0x1477f verifyAfterCopy
+            attributes 0x14504 Tc,N,V_verifyAfterCopy
+            name       0x15787 nameConflict
+            attributes 0x1464e Ti,N,V_nameConflict
 Meta Class
     isa        0x0 _OBJC_METACLASS_$_NSObject
     superclass 0x0 _OBJC_METACLASS_$_NSObject
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x151e8 __OBJC_METACLASS_RO_$_OMSettings
+    data       0x192d0 __OBJC_METACLASS_RO_$_OMSettings
         flags          0x1 RO_META
         instanceStart  20
         instanceSize   20
         ivarLayout     0x0
-        name           0x13550 OMSettings
-        baseMethods    0x151c8 __OBJC_$_CLASS_METHODS_OMSettings
+        name           0x17550 OMSettings
+        baseMethods    0x192b0 __OBJC_$_CLASS_METHODS_OMSettings
             entsize 12
             count   2
-            name    0x11d5d shared
-            types   0x136a3 @8@0:4
-            imp     0x8e7d
-            name    0x113a5 conflictTitle:
-            types   0x136aa @12@0:4i8
-            imp     0x91ab
+            name    0x15b99 shared
+            types   0x176a3 @8@0:4
+            imp     0xc875
+            name    0x151e1 conflictTitle:
+            types   0x176aa @12@0:4i8
+            imp     0xcba3
         baseProtocols  0x0
         ivars          0x0
         weakIvarLayout 0x0
         baseProperties 0x0
-00015178 0x169d0 _OBJC_CLASS_$_OMRecord
-    isa        0x169e4 _OBJC_METACLASS_$_OMRecord
+00019260 0x1aab8 _OBJC_CLASS_$_OMRecord
+    isa        0x1aacc _OBJC_METACLASS_$_OMRecord
     superclass 0x0 _OBJC_CLASS_$_NSObject
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x15358 __OBJC_CLASS_RO_$_OMRecord
+    data       0x19440 __OBJC_CLASS_RO_$_OMRecord
         flags          0x0
         instanceStart  4
         instanceSize   4
         ivarLayout     0x0
-        name           0x1355b OMRecord
+        name           0x1755b OMRecord
         baseMethods    0x0
         baseProtocols  0x0
         ivars          0x0
@@ -112,39 +112,39 @@ Meta Class
     superclass 0x0 _OBJC_METACLASS_$_NSObject
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x15330 __OBJC_METACLASS_RO_$_OMRecord
+    data       0x19418 __OBJC_METACLASS_RO_$_OMRecord
         flags          0x1 RO_META
         instanceStart  20
         instanceSize   20
         ivarLayout     0x0
-        name           0x1355b OMRecord
-        baseMethods    0x15304 __OBJC_$_CLASS_METHODS_OMRecord
+        name           0x1755b OMRecord
+        baseMethods    0x193ec __OBJC_$_CLASS_METHODS_OMRecord
             entsize 12
             count   3
-            name    0x106fb all
-            types   0x136a3 @8@0:4
-            imp     0x9225
-            name    0x1097d addRecord:
-            types   0x136b4 v12@0:4@8
-            imp     0x9295
-            name    0x11388 clearAll
-            types   0x136d2 v8@0:4
-            imp     0x9429
+            name    0x14537 all
+            types   0x176a3 @8@0:4
+            imp     0xcc1d
+            name    0x147b9 addRecord:
+            types   0x176b4 v12@0:4@8
+            imp     0xcc8d
+            name    0x151c4 clearAll
+            types   0x176d2 v8@0:4
+            imp     0xce21
         baseProtocols  0x0
         ivars          0x0
         weakIvarLayout 0x0
         baseProperties 0x0
-0001517c 0x169f8 _OBJC_CLASS_$_OMProbe
-    isa        0x16a0c _OBJC_METACLASS_$_OMProbe
+00019264 0x1aae0 _OBJC_CLASS_$_OMProbe
+    isa        0x1aaf4 _OBJC_METACLASS_$_OMProbe
     superclass 0x0 _OBJC_CLASS_$_NSObject
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x153c8 __OBJC_CLASS_RO_$_OMProbe
+    data       0x194b0 __OBJC_CLASS_RO_$_OMProbe
         flags          0x0
         instanceStart  4
         instanceSize   4
         ivarLayout     0x0
-        name           0x13564 OMProbe
+        name           0x17564 OMProbe
         baseMethods    0x0
         baseProtocols  0x0
         ivars          0x0
@@ -155,621 +155,621 @@ Meta Class
     superclass 0x0 _OBJC_METACLASS_$_NSObject
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x153a0 __OBJC_METACLASS_RO_$_OMProbe
+    data       0x19488 __OBJC_METACLASS_RO_$_OMProbe
         flags          0x1 RO_META
         instanceStart  20
         instanceSize   20
         ivarLayout     0x0
-        name           0x13564 OMProbe
-        baseMethods    0x15380 __OBJC_$_CLASS_METHODS_OMProbe
+        name           0x17564 OMProbe
+        baseMethods    0x19468 __OBJC_$_CLASS_METHODS_OMProbe
             entsize 12
             count   2
-            name    0x11b2a probeOne:
-            types   0x136f7 @12@0:4@8
-            imp     0x9889
-            name    0x10787 run
-            types   0x136a3 @8@0:4
-            imp     0x9beb
+            name    0x15966 probeOne:
+            types   0x176f7 @12@0:4@8
+            imp     0xd281
+            name    0x145c3 run
+            types   0x176a3 @8@0:4
+            imp     0xd5e3
         baseProtocols  0x0
         ivars          0x0
         weakIvarLayout 0x0
         baseProperties 0x0
-00015180 0x16a9c _OBJC_CLASS_$_OMAppDelegate
-    isa        0x16ab0 _OBJC_METACLASS_$_OMAppDelegate
+00019268 0x1ab84 _OBJC_CLASS_$_OMAppDelegate
+    isa        0x1ab98 _OBJC_METACLASS_$_OMAppDelegate
     superclass 0x0 _OBJC_CLASS_$_UIResponder
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x1593c __OBJC_CLASS_RO_$_OMAppDelegate
+    data       0x19a24 __OBJC_CLASS_RO_$_OMAppDelegate
         flags          0x0
         instanceStart  4
         instanceSize   8
         ivarLayout     0x0
-        name           0x1356c OMAppDelegate
-        baseMethods    0x158b8 __OBJC_$_INSTANCE_METHODS_OMAppDelegate
+        name           0x1756c OMAppDelegate
+        baseMethods    0x199a0 __OBJC_$_INSTANCE_METHODS_OMAppDelegate
             entsize 12
             count   4
-            name    0x10b79 application:didFinishLaunchingWithOptions:
-            types   0x13792 c16@0:4@8@12
-            imp     0x9d25
-            name    0x1116d applicationDidEnterBackground:
-            types   0x136b4 v12@0:4@8
-            imp     0x9eff
-            name    0x11296 applicationWillTerminate:
-            types   0x136b4 v12@0:4@8
-            imp     0x9f0d
-            name    0x108a8 dealloc
-            types   0x136d2 v8@0:4
-            imp     0x9f1b
-        baseProtocols  0x15884 __OBJC_CLASS_PROTOCOLS_$_OMAppDelegate
+            name    0x149b5 application:didFinishLaunchingWithOptions:
+            types   0x17792 c16@0:4@8@12
+            imp     0xd71d
+            name    0x14fa9 applicationDidEnterBackground:
+            types   0x176b4 v12@0:4@8
+            imp     0xd8f7
+            name    0x150d2 applicationWillTerminate:
+            types   0x176b4 v12@0:4@8
+            imp     0xd905
+            name    0x146e4 dealloc
+            types   0x176d2 v8@0:4
+            imp     0xd913
+        baseProtocols  0x1996c __OBJC_CLASS_PROTOCOLS_$_OMAppDelegate
             count    1
-            list[0]  0x16c78 __OBJC_PROTOCOL_$_UIApplicationDelegate
+            list[0]  0x1ad60 __OBJC_PROTOCOL_$_UIApplicationDelegate
                 isa       0x0
-                name      0x1357a UIApplicationDelegate
-                protocols 0x15570 __OBJC_$_PROTOCOL_REFS_UIApplicationDelegate
+                name      0x1757a UIApplicationDelegate
+                protocols 0x19658 __OBJC_$_PROTOCOL_REFS_UIApplicationDelegate
                     count    1
-                    list[0]  0x16c44 __OBJC_PROTOCOL_$_NSObject
+                    list[0]  0x1ad2c __OBJC_PROTOCOL_$_NSObject
                         isa       0x0
-                        name      0x13590 NSObject
+                        name      0x17590 NSObject
                         protocols 0x0
-                        instanceMethods 0x153f8 __OBJC_$_PROTOCOL_INSTANCE_METHODS_NSObject
+                        instanceMethods 0x194e0 __OBJC_$_PROTOCOL_INSTANCE_METHODS_NSObject
                             entsize 12
                             count   19
-                            name    0x11882 isEqual:
-                            types   0x13701 c12@0:4@8
+                            name    0x156be isEqual:
+                            types   0x17701 c12@0:4@8
                             imp     0x0
-                            name    0x11382 class
-                            types   0x1370b #8@0:4
+                            name    0x151be class
+                            types   0x1770b #8@0:4
                             imp     0x0
-                            name    0x11bbf self
-                            types   0x136a3 @8@0:4
+                            name    0x159fb self
+                            types   0x176a3 @8@0:4
                             imp     0x0
-                            name    0x11a32 performSelector:
-                            types   0x13712 @12@0:4:8
+                            name    0x1586e performSelector:
+                            types   0x17712 @12@0:4:8
                             imp     0x0
-                            name    0x11a43 performSelector:withObject:
-                            types   0x1371c @16@0:4:8@12
+                            name    0x1587f performSelector:withObject:
+                            types   0x1771c @16@0:4:8@12
                             imp     0x0
-                            name    0x11a5f performSelector:withObject:withObject:
-                            types   0x13729 @20@0:4:8@12@16
+                            name    0x1589b performSelector:withObject:withObject:
+                            types   0x17729 @20@0:4:8@12@16
                             imp     0x0
-                            name    0x10761 isProxy
-                            types   0x136d9 c8@0:4
+                            name    0x1459d isProxy
+                            types   0x176d9 c8@0:4
                             imp     0x0
-                            name    0x1189c isKindOfClass:
-                            types   0x13739 c12@0:4#8
+                            name    0x156d8 isKindOfClass:
+                            types   0x17739 c12@0:4#8
                             imp     0x0
-                            name    0x118ab isMemberOfClass:
-                            types   0x13739 c12@0:4#8
+                            name    0x156e7 isMemberOfClass:
+                            types   0x17739 c12@0:4#8
                             imp     0x0
-                            name    0x113b4 conformsToProtocol:
-                            types   0x13701 c12@0:4@8
+                            name    0x151f0 conformsToProtocol:
+                            types   0x17701 c12@0:4@8
                             imp     0x0
-                            name    0x11b98 respondsToSelector:
-                            types   0x13743 c12@0:4:8
+                            name    0x159d4 respondsToSelector:
+                            types   0x17743 c12@0:4:8
                             imp     0x0
-                            name    0x11bac retain
-                            types   0x136a3 @8@0:4
+                            name    0x159e8 retain
+                            types   0x176a3 @8@0:4
                             imp     0x0
-                            name    0x10773 release
-                            types   0x1374d Vv8@0:4
+                            name    0x145af release
+                            types   0x1774d Vv8@0:4
                             imp     0x0
-                            name    0x112ff autorelease
-                            types   0x136a3 @8@0:4
+                            name    0x1513b autorelease
+                            types   0x176a3 @8@0:4
                             imp     0x0
-                            name    0x11bb3 retainCount
-                            types   0x13755 I8@0:4
+                            name    0x159ef retainCount
+                            types   0x17755 I8@0:4
                             imp     0x0
-                            name    0x12021 zone
-                            types   0x1375c ^{_NSZone=}8@0:4
+                            name    0x15e5d zone
+                            types   0x1775c ^{_NSZone=}8@0:4
                             imp     0x0
-                            name    0x1164b hash
-                            types   0x13755 I8@0:4
+                            name    0x15487 hash
+                            types   0x17755 I8@0:4
                             imp     0x0
-                            name    0x11eb6 superclass
-                            types   0x1370b #8@0:4
+                            name    0x15cf2 superclass
+                            types   0x1770b #8@0:4
                             imp     0x0
-                            name    0x114c3 description
-                            types   0x136a3 @8@0:4
+                            name    0x152ff description
+                            types   0x176a3 @8@0:4
                             imp     0x0
                         classMethods 0x0
-                        optionalInstanceMethods 0x154e4 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_NSObject
+                        optionalInstanceMethods 0x195cc __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_NSObject
                             entsize 12
                             count   1
-                            name    0x11480 debugDescription
-                            types   0x136a3 @8@0:4
+                            name    0x152bc debugDescription
+                            types   0x176a3 @8@0:4
                             imp     0x0
                         optionalClassMethods 0x0
-                        instanceProperties 0x154f8 __OBJC_$_PROP_LIST_NSObject
+                        instanceProperties 0x195e0 __OBJC_$_PROP_LIST_NSObject
                             entsize    8
                             count      4
-                            name       0x1164b hash
-                            attributes 0x10805 TI,R
-                            name       0x11eb6 superclass
-                            attributes 0x107df T#,R
-                            name       0x114c3 description
-                            attributes 0x107ec T@"NSString",R,C
-                            name       0x11480 debugDescription
-                            attributes 0x107ec T@"NSString",R,C
+                            name       0x15487 hash
+                            attributes 0x14641 TI,R
+                            name       0x15cf2 superclass
+                            attributes 0x1461b T#,R
+                            name       0x152ff description
+                            attributes 0x14628 T@"NSString",R,C
+                            name       0x152bc debugDescription
+                            attributes 0x14628 T@"NSString",R,C
                 instanceMethods 0x0
                 classMethods 0x0
-                optionalInstanceMethods 0x1557c __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_UIApplicationDelegate
+                optionalInstanceMethods 0x19664 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_UIApplicationDelegate
                     entsize 12
                     count   47
-                    name    0x1118c applicationDidFinishLaunching:
-                    types   0x136b4 v12@0:4@8
+                    name    0x14fc8 applicationDidFinishLaunching:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x11125 application:willFinishLaunchingWithOptions:
-                    types   0x13792 c16@0:4@8@12
+                    name    0x14f61 application:willFinishLaunchingWithOptions:
+                    types   0x17792 c16@0:4@8@12
                     imp     0x0
-                    name    0x10b79 application:didFinishLaunchingWithOptions:
-                    types   0x13792 c16@0:4@8@12
+                    name    0x149b5 application:didFinishLaunchingWithOptions:
+                    types   0x17792 c16@0:4@8@12
                     imp     0x0
-                    name    0x11151 applicationDidBecomeActive:
-                    types   0x136b4 v12@0:4@8
+                    name    0x14f8d applicationDidBecomeActive:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x11279 applicationWillResignActive:
-                    types   0x136b4 v12@0:4@8
+                    name    0x150b5 applicationWillResignActive:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x10e6d application:handleOpenURL:
-                    types   0x13792 c16@0:4@8@12
+                    name    0x14ca9 application:handleOpenURL:
+                    types   0x17792 c16@0:4@8@12
                     imp     0x0
-                    name    0x10ed7 application:openURL:sourceApplication:annotation:
-                    types   0x1379f c24@0:4@8@12@16@20
+                    name    0x14d13 application:openURL:sourceApplication:annotation:
+                    types   0x1779f c24@0:4@8@12@16@20
                     imp     0x0
-                    name    0x10eba application:openURL:options:
-                    types   0x137b2 c20@0:4@8@12@16
+                    name    0x14cf6 application:openURL:options:
+                    types   0x177b2 c20@0:4@8@12@16
                     imp     0x0
-                    name    0x111ab applicationDidReceiveMemoryWarning:
-                    types   0x136b4 v12@0:4@8
+                    name    0x14fe7 applicationDidReceiveMemoryWarning:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x11296 applicationWillTerminate:
-                    types   0x136b4 v12@0:4@8
+                    name    0x150d2 applicationWillTerminate:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x11257 applicationSignificantTimeChange:
-                    types   0x136b4 v12@0:4@8
+                    name    0x15093 applicationSignificantTimeChange:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x11092 application:willChangeStatusBarOrientation:duration:
-                    types   0x137c2 v24@0:4@8i12d16
+                    name    0x14ece application:willChangeStatusBarOrientation:duration:
+                    types   0x177c2 v24@0:4@8i12d16
                     imp     0x0
-                    name    0x10aa8 application:didChangeStatusBarOrientation:
-                    types   0x137d2 v16@0:4@8i12
+                    name    0x148e4 application:didChangeStatusBarOrientation:
+                    types   0x177d2 v16@0:4@8i12
                     imp     0x0
-                    name    0x1106c application:willChangeStatusBarFrame:
-                    types   0x137df v28@0:4@8{CGRect={CGPoint=ff}{CGSize=ff}}12
+                    name    0x14ea8 application:willChangeStatusBarFrame:
+                    types   0x177df v28@0:4@8{CGRect={CGPoint=ff}{CGSize=ff}}12
                     imp     0x0
-                    name    0x10a83 application:didChangeStatusBarFrame:
-                    types   0x137df v28@0:4@8{CGRect={CGPoint=ff}{CGSize=ff}}12
+                    name    0x148bf application:didChangeStatusBarFrame:
+                    types   0x177df v28@0:4@8{CGRect={CGPoint=ff}{CGSize=ff}}12
                     imp     0x0
-                    name    0x10c76 application:didRegisterUserNotificationSettings:
-                    types   0x1380b v16@0:4@8@12
+                    name    0x14ab2 application:didRegisterUserNotificationSettings:
+                    types   0x1780b v16@0:4@8@12
                     imp     0x0
-                    name    0x10c38 application:didRegisterForRemoteNotificationsWithDeviceToken:
-                    types   0x1380b v16@0:4@8@12
+                    name    0x14a74 application:didRegisterForRemoteNotificationsWithDeviceToken:
+                    types   0x1780b v16@0:4@8@12
                     imp     0x0
-                    name    0x10b3b application:didFailToRegisterForRemoteNotificationsWithError:
-                    types   0x1380b v16@0:4@8@12
+                    name    0x14977 application:didFailToRegisterForRemoteNotificationsWithError:
+                    types   0x1780b v16@0:4@8@12
                     imp     0x0
-                    name    0x10bcd application:didReceiveRemoteNotification:
-                    types   0x1380b v16@0:4@8@12
+                    name    0x14a09 application:didReceiveRemoteNotification:
+                    types   0x1780b v16@0:4@8@12
                     imp     0x0
-                    name    0x10ba4 application:didReceiveLocalNotification:
-                    types   0x1380b v16@0:4@8@12
+                    name    0x149e0 application:didReceiveLocalNotification:
+                    types   0x1780b v16@0:4@8@12
                     imp     0x0
-                    name    0x10cca application:handleActionWithIdentifier:forLocalNotification:completionHandler:
-                    types   0x13818 v24@0:4@8@12@16@?20
+                    name    0x14b06 application:handleActionWithIdentifier:forLocalNotification:completionHandler:
+                    types   0x17818 v24@0:4@8@12@16@?20
                     imp     0x0
-                    name    0x10dc9 application:handleActionWithIdentifier:forRemoteNotification:withResponseInfo:completionHandler:
-                    types   0x1382c v28@0:4@8@12@16@20@?24
+                    name    0x14c05 application:handleActionWithIdentifier:forRemoteNotification:withResponseInfo:completionHandler:
+                    types   0x1782c v28@0:4@8@12@16@20@?24
                     imp     0x0
-                    name    0x10d79 application:handleActionWithIdentifier:forRemoteNotification:completionHandler:
-                    types   0x13818 v24@0:4@8@12@16@?20
+                    name    0x14bb5 application:handleActionWithIdentifier:forRemoteNotification:completionHandler:
+                    types   0x17818 v24@0:4@8@12@16@?20
                     imp     0x0
-                    name    0x10d19 application:handleActionWithIdentifier:forLocalNotification:withResponseInfo:completionHandler:
-                    types   0x1382c v28@0:4@8@12@16@20@?24
+                    name    0x14b55 application:handleActionWithIdentifier:forLocalNotification:withResponseInfo:completionHandler:
+                    types   0x1782c v28@0:4@8@12@16@20@?24
                     imp     0x0
-                    name    0x10bf7 application:didReceiveRemoteNotification:fetchCompletionHandler:
-                    types   0x13843 v20@0:4@8@12@?16
+                    name    0x14a33 application:didReceiveRemoteNotification:fetchCompletionHandler:
+                    types   0x17843 v20@0:4@8@12@?16
                     imp     0x0
-                    name    0x10f45 application:performFetchWithCompletionHandler:
-                    types   0x13854 v16@0:4@8@?12
+                    name    0x14d81 application:performFetchWithCompletionHandler:
+                    types   0x17854 v16@0:4@8@?12
                     imp     0x0
-                    name    0x10f09 application:performActionForShortcutItem:completionHandler:
-                    types   0x13843 v20@0:4@8@12@?16
+                    name    0x14d45 application:performActionForShortcutItem:completionHandler:
+                    types   0x17843 v20@0:4@8@12@?16
                     imp     0x0
-                    name    0x10e2a application:handleEventsForBackgroundURLSession:completionHandler:
-                    types   0x13843 v20@0:4@8@12@?16
+                    name    0x14c66 application:handleEventsForBackgroundURLSession:completionHandler:
+                    types   0x17843 v20@0:4@8@12@?16
                     imp     0x0
-                    name    0x10e88 application:handleWatchKitExtensionRequest:reply:
-                    types   0x13843 v20@0:4@8@12@?16
+                    name    0x14cc4 application:handleWatchKitExtensionRequest:reply:
+                    types   0x17843 v20@0:4@8@12@?16
                     imp     0x0
-                    name    0x1122a applicationShouldRequestHealthAuthorization:
-                    types   0x136b4 v12@0:4@8
+                    name    0x15066 applicationShouldRequestHealthAuthorization:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x1116d applicationDidEnterBackground:
-                    types   0x136b4 v12@0:4@8
+                    name    0x14fa9 applicationDidEnterBackground:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x10866 applicationWillEnterForeground:
-                    types   0x136b4 v12@0:4@8
+                    name    0x146a2 applicationWillEnterForeground:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x111fb applicationProtectedDataWillBecomeUnavailable:
-                    types   0x136b4 v12@0:4@8
+                    name    0x15037 applicationProtectedDataWillBecomeUnavailable:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x111cf applicationProtectedDataDidBecomeAvailable:
-                    types   0x136b4 v12@0:4@8
+                    name    0x1500b applicationProtectedDataDidBecomeAvailable:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x10ff8 application:supportedInterfaceOrientationsForWindow:
-                    types   0x13862 I16@0:4@8@12
+                    name    0x14e34 application:supportedInterfaceOrientationsForWindow:
+                    types   0x17862 I16@0:4@8@12
                     imp     0x0
-                    name    0x10f74 application:shouldAllowExtensionPointIdentifier:
-                    types   0x13792 c16@0:4@8@12
+                    name    0x14db0 application:shouldAllowExtensionPointIdentifier:
+                    types   0x17792 c16@0:4@8@12
                     imp     0x0
-                    name    0x1102d application:viewControllerWithRestorationIdentifierPath:coder:
-                    types   0x1386f @20@0:4@8@12@16
+                    name    0x14e69 application:viewControllerWithRestorationIdentifierPath:coder:
+                    types   0x1786f @20@0:4@8@12@16
                     imp     0x0
-                    name    0x10fd0 application:shouldSaveApplicationState:
-                    types   0x13792 c16@0:4@8@12
+                    name    0x14e0c application:shouldSaveApplicationState:
+                    types   0x17792 c16@0:4@8@12
                     imp     0x0
-                    name    0x10fa5 application:shouldRestoreApplicationState:
-                    types   0x13792 c16@0:4@8@12
+                    name    0x14de1 application:shouldRestoreApplicationState:
+                    types   0x17792 c16@0:4@8@12
                     imp     0x0
-                    name    0x110f5 application:willEncodeRestorableStateWithCoder:
-                    types   0x1380b v16@0:4@8@12
+                    name    0x14f31 application:willEncodeRestorableStateWithCoder:
+                    types   0x1780b v16@0:4@8@12
                     imp     0x0
-                    name    0x10ad3 application:didDecodeRestorableStateWithCoder:
-                    types   0x1380b v16@0:4@8@12
+                    name    0x1490f application:didDecodeRestorableStateWithCoder:
+                    types   0x1780b v16@0:4@8@12
                     imp     0x0
-                    name    0x110c7 application:willContinueUserActivityWithType:
-                    types   0x13792 c16@0:4@8@12
+                    name    0x14f03 application:willContinueUserActivityWithType:
+                    types   0x17792 c16@0:4@8@12
                     imp     0x0
-                    name    0x10a4e application:continueUserActivity:restorationHandler:
-                    types   0x1387f c20@0:4@8@12@?16
+                    name    0x1488a application:continueUserActivity:restorationHandler:
+                    types   0x1787f c20@0:4@8@12@?16
                     imp     0x0
-                    name    0x10b02 application:didFailToContinueUserActivityWithType:error:
-                    types   0x13890 v20@0:4@8@12@16
+                    name    0x1493e application:didFailToContinueUserActivityWithType:error:
+                    types   0x17890 v20@0:4@8@12@16
                     imp     0x0
-                    name    0x10ca7 application:didUpdateUserActivity:
-                    types   0x1380b v16@0:4@8@12
+                    name    0x14ae3 application:didUpdateUserActivity:
+                    types   0x1780b v16@0:4@8@12
                     imp     0x0
-                    name    0x12002 window
-                    types   0x136a3 @8@0:4
+                    name    0x15e3e window
+                    types   0x176a3 @8@0:4
                     imp     0x0
-                    name    0x11d52 setWindow:
-                    types   0x136b4 v12@0:4@8
+                    name    0x15b8e setWindow:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
                 optionalClassMethods 0x0
-                instanceProperties 0x157b8 __OBJC_$_PROP_LIST_UIApplicationDelegate
+                instanceProperties 0x198a0 __OBJC_$_PROP_LIST_UIApplicationDelegate
                     entsize    8
                     count      1
-                    name       0x12002 window
-                    attributes 0x106af T@"UIWindow",&,N
-        ivars          0x158f0 __OBJC_$_INSTANCE_VARIABLES_OMAppDelegate
+                    name       0x15e3e window
+                    attributes 0x144eb T@"UIWindow",&,N
+        ivars          0x199d8 __OBJC_$_INSTANCE_VARIABLES_OMAppDelegate
             entsize   20
             count     1
-            offset    0x16918 _OBJC_IVAR_$_OMAppDelegate._window 4
-            name      0x106ee _window
-            type      0x13e93 @"UIWindow"
+            offset    0x1aa00 _OBJC_IVAR_$_OMAppDelegate._window 4
+            name      0x1452a _window
+            type      0x17e93 @"UIWindow"
             alignment 2
             size      4
         weakIvarLayout 0x0
-        baseProperties 0x1590c __OBJC_$_PROP_LIST_OMAppDelegate
+        baseProperties 0x199f4 __OBJC_$_PROP_LIST_OMAppDelegate
             entsize    8
             count      5
-            name       0x12002 window
-            attributes 0x106af T@"UIWindow",&,N
-            name       0x1164b hash
-            attributes 0x10805 TI,R
-            name       0x11eb6 superclass
-            attributes 0x107df T#,R
-            name       0x114c3 description
-            attributes 0x107ec T@"NSString",R,C
-            name       0x11480 debugDescription
-            attributes 0x107ec T@"NSString",R,C
+            name       0x15e3e window
+            attributes 0x144eb T@"UIWindow",&,N
+            name       0x15487 hash
+            attributes 0x14641 TI,R
+            name       0x15cf2 superclass
+            attributes 0x1461b T#,R
+            name       0x152ff description
+            attributes 0x14628 T@"NSString",R,C
+            name       0x152bc debugDescription
+            attributes 0x14628 T@"NSString",R,C
 Meta Class
     isa        0x0 _OBJC_METACLASS_$_NSObject
     superclass 0x0 _OBJC_METACLASS_$_UIResponder
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x15890 __OBJC_METACLASS_RO_$_OMAppDelegate
+    data       0x19978 __OBJC_METACLASS_RO_$_OMAppDelegate
         flags          0x1 RO_META
         instanceStart  20
         instanceSize   20
         ivarLayout     0x0
-        name           0x1356c OMAppDelegate
+        name           0x1756c OMAppDelegate
         baseMethods    0x0
-        baseProtocols  0x15884 __OBJC_CLASS_PROTOCOLS_$_OMAppDelegate
+        baseProtocols  0x1996c __OBJC_CLASS_PROTOCOLS_$_OMAppDelegate
             count    1
-            list[0]  0x16c78 __OBJC_PROTOCOL_$_UIApplicationDelegate
+            list[0]  0x1ad60 __OBJC_PROTOCOL_$_UIApplicationDelegate
                 isa       0x0
-                name      0x1357a UIApplicationDelegate
-                protocols 0x15570 __OBJC_$_PROTOCOL_REFS_UIApplicationDelegate
+                name      0x1757a UIApplicationDelegate
+                protocols 0x19658 __OBJC_$_PROTOCOL_REFS_UIApplicationDelegate
                     count    1
-                    list[0]  0x16c44 __OBJC_PROTOCOL_$_NSObject
+                    list[0]  0x1ad2c __OBJC_PROTOCOL_$_NSObject
                         isa       0x0
-                        name      0x13590 NSObject
+                        name      0x17590 NSObject
                         protocols 0x0
-                        instanceMethods 0x153f8 __OBJC_$_PROTOCOL_INSTANCE_METHODS_NSObject
+                        instanceMethods 0x194e0 __OBJC_$_PROTOCOL_INSTANCE_METHODS_NSObject
                             entsize 12
                             count   19
-                            name    0x11882 isEqual:
-                            types   0x13701 c12@0:4@8
+                            name    0x156be isEqual:
+                            types   0x17701 c12@0:4@8
                             imp     0x0
-                            name    0x11382 class
-                            types   0x1370b #8@0:4
+                            name    0x151be class
+                            types   0x1770b #8@0:4
                             imp     0x0
-                            name    0x11bbf self
-                            types   0x136a3 @8@0:4
+                            name    0x159fb self
+                            types   0x176a3 @8@0:4
                             imp     0x0
-                            name    0x11a32 performSelector:
-                            types   0x13712 @12@0:4:8
+                            name    0x1586e performSelector:
+                            types   0x17712 @12@0:4:8
                             imp     0x0
-                            name    0x11a43 performSelector:withObject:
-                            types   0x1371c @16@0:4:8@12
+                            name    0x1587f performSelector:withObject:
+                            types   0x1771c @16@0:4:8@12
                             imp     0x0
-                            name    0x11a5f performSelector:withObject:withObject:
-                            types   0x13729 @20@0:4:8@12@16
+                            name    0x1589b performSelector:withObject:withObject:
+                            types   0x17729 @20@0:4:8@12@16
                             imp     0x0
-                            name    0x10761 isProxy
-                            types   0x136d9 c8@0:4
+                            name    0x1459d isProxy
+                            types   0x176d9 c8@0:4
                             imp     0x0
-                            name    0x1189c isKindOfClass:
-                            types   0x13739 c12@0:4#8
+                            name    0x156d8 isKindOfClass:
+                            types   0x17739 c12@0:4#8
                             imp     0x0
-                            name    0x118ab isMemberOfClass:
-                            types   0x13739 c12@0:4#8
+                            name    0x156e7 isMemberOfClass:
+                            types   0x17739 c12@0:4#8
                             imp     0x0
-                            name    0x113b4 conformsToProtocol:
-                            types   0x13701 c12@0:4@8
+                            name    0x151f0 conformsToProtocol:
+                            types   0x17701 c12@0:4@8
                             imp     0x0
-                            name    0x11b98 respondsToSelector:
-                            types   0x13743 c12@0:4:8
+                            name    0x159d4 respondsToSelector:
+                            types   0x17743 c12@0:4:8
                             imp     0x0
-                            name    0x11bac retain
-                            types   0x136a3 @8@0:4
+                            name    0x159e8 retain
+                            types   0x176a3 @8@0:4
                             imp     0x0
-                            name    0x10773 release
-                            types   0x1374d Vv8@0:4
+                            name    0x145af release
+                            types   0x1774d Vv8@0:4
                             imp     0x0
-                            name    0x112ff autorelease
-                            types   0x136a3 @8@0:4
+                            name    0x1513b autorelease
+                            types   0x176a3 @8@0:4
                             imp     0x0
-                            name    0x11bb3 retainCount
-                            types   0x13755 I8@0:4
+                            name    0x159ef retainCount
+                            types   0x17755 I8@0:4
                             imp     0x0
-                            name    0x12021 zone
-                            types   0x1375c ^{_NSZone=}8@0:4
+                            name    0x15e5d zone
+                            types   0x1775c ^{_NSZone=}8@0:4
                             imp     0x0
-                            name    0x1164b hash
-                            types   0x13755 I8@0:4
+                            name    0x15487 hash
+                            types   0x17755 I8@0:4
                             imp     0x0
-                            name    0x11eb6 superclass
-                            types   0x1370b #8@0:4
+                            name    0x15cf2 superclass
+                            types   0x1770b #8@0:4
                             imp     0x0
-                            name    0x114c3 description
-                            types   0x136a3 @8@0:4
+                            name    0x152ff description
+                            types   0x176a3 @8@0:4
                             imp     0x0
                         classMethods 0x0
-                        optionalInstanceMethods 0x154e4 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_NSObject
+                        optionalInstanceMethods 0x195cc __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_NSObject
                             entsize 12
                             count   1
-                            name    0x11480 debugDescription
-                            types   0x136a3 @8@0:4
+                            name    0x152bc debugDescription
+                            types   0x176a3 @8@0:4
                             imp     0x0
                         optionalClassMethods 0x0
-                        instanceProperties 0x154f8 __OBJC_$_PROP_LIST_NSObject
+                        instanceProperties 0x195e0 __OBJC_$_PROP_LIST_NSObject
                             entsize    8
                             count      4
-                            name       0x1164b hash
-                            attributes 0x10805 TI,R
-                            name       0x11eb6 superclass
-                            attributes 0x107df T#,R
-                            name       0x114c3 description
-                            attributes 0x107ec T@"NSString",R,C
-                            name       0x11480 debugDescription
-                            attributes 0x107ec T@"NSString",R,C
+                            name       0x15487 hash
+                            attributes 0x14641 TI,R
+                            name       0x15cf2 superclass
+                            attributes 0x1461b T#,R
+                            name       0x152ff description
+                            attributes 0x14628 T@"NSString",R,C
+                            name       0x152bc debugDescription
+                            attributes 0x14628 T@"NSString",R,C
                 instanceMethods 0x0
                 classMethods 0x0
-                optionalInstanceMethods 0x1557c __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_UIApplicationDelegate
+                optionalInstanceMethods 0x19664 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_UIApplicationDelegate
                     entsize 12
                     count   47
-                    name    0x1118c applicationDidFinishLaunching:
-                    types   0x136b4 v12@0:4@8
+                    name    0x14fc8 applicationDidFinishLaunching:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x11125 application:willFinishLaunchingWithOptions:
-                    types   0x13792 c16@0:4@8@12
+                    name    0x14f61 application:willFinishLaunchingWithOptions:
+                    types   0x17792 c16@0:4@8@12
                     imp     0x0
-                    name    0x10b79 application:didFinishLaunchingWithOptions:
-                    types   0x13792 c16@0:4@8@12
+                    name    0x149b5 application:didFinishLaunchingWithOptions:
+                    types   0x17792 c16@0:4@8@12
                     imp     0x0
-                    name    0x11151 applicationDidBecomeActive:
-                    types   0x136b4 v12@0:4@8
+                    name    0x14f8d applicationDidBecomeActive:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x11279 applicationWillResignActive:
-                    types   0x136b4 v12@0:4@8
+                    name    0x150b5 applicationWillResignActive:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x10e6d application:handleOpenURL:
-                    types   0x13792 c16@0:4@8@12
+                    name    0x14ca9 application:handleOpenURL:
+                    types   0x17792 c16@0:4@8@12
                     imp     0x0
-                    name    0x10ed7 application:openURL:sourceApplication:annotation:
-                    types   0x1379f c24@0:4@8@12@16@20
+                    name    0x14d13 application:openURL:sourceApplication:annotation:
+                    types   0x1779f c24@0:4@8@12@16@20
                     imp     0x0
-                    name    0x10eba application:openURL:options:
-                    types   0x137b2 c20@0:4@8@12@16
+                    name    0x14cf6 application:openURL:options:
+                    types   0x177b2 c20@0:4@8@12@16
                     imp     0x0
-                    name    0x111ab applicationDidReceiveMemoryWarning:
-                    types   0x136b4 v12@0:4@8
+                    name    0x14fe7 applicationDidReceiveMemoryWarning:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x11296 applicationWillTerminate:
-                    types   0x136b4 v12@0:4@8
+                    name    0x150d2 applicationWillTerminate:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x11257 applicationSignificantTimeChange:
-                    types   0x136b4 v12@0:4@8
+                    name    0x15093 applicationSignificantTimeChange:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x11092 application:willChangeStatusBarOrientation:duration:
-                    types   0x137c2 v24@0:4@8i12d16
+                    name    0x14ece application:willChangeStatusBarOrientation:duration:
+                    types   0x177c2 v24@0:4@8i12d16
                     imp     0x0
-                    name    0x10aa8 application:didChangeStatusBarOrientation:
-                    types   0x137d2 v16@0:4@8i12
+                    name    0x148e4 application:didChangeStatusBarOrientation:
+                    types   0x177d2 v16@0:4@8i12
                     imp     0x0
-                    name    0x1106c application:willChangeStatusBarFrame:
-                    types   0x137df v28@0:4@8{CGRect={CGPoint=ff}{CGSize=ff}}12
+                    name    0x14ea8 application:willChangeStatusBarFrame:
+                    types   0x177df v28@0:4@8{CGRect={CGPoint=ff}{CGSize=ff}}12
                     imp     0x0
-                    name    0x10a83 application:didChangeStatusBarFrame:
-                    types   0x137df v28@0:4@8{CGRect={CGPoint=ff}{CGSize=ff}}12
+                    name    0x148bf application:didChangeStatusBarFrame:
+                    types   0x177df v28@0:4@8{CGRect={CGPoint=ff}{CGSize=ff}}12
                     imp     0x0
-                    name    0x10c76 application:didRegisterUserNotificationSettings:
-                    types   0x1380b v16@0:4@8@12
+                    name    0x14ab2 application:didRegisterUserNotificationSettings:
+                    types   0x1780b v16@0:4@8@12
                     imp     0x0
-                    name    0x10c38 application:didRegisterForRemoteNotificationsWithDeviceToken:
-                    types   0x1380b v16@0:4@8@12
+                    name    0x14a74 application:didRegisterForRemoteNotificationsWithDeviceToken:
+                    types   0x1780b v16@0:4@8@12
                     imp     0x0
-                    name    0x10b3b application:didFailToRegisterForRemoteNotificationsWithError:
-                    types   0x1380b v16@0:4@8@12
+                    name    0x14977 application:didFailToRegisterForRemoteNotificationsWithError:
+                    types   0x1780b v16@0:4@8@12
                     imp     0x0
-                    name    0x10bcd application:didReceiveRemoteNotification:
-                    types   0x1380b v16@0:4@8@12
+                    name    0x14a09 application:didReceiveRemoteNotification:
+                    types   0x1780b v16@0:4@8@12
                     imp     0x0
-                    name    0x10ba4 application:didReceiveLocalNotification:
-                    types   0x1380b v16@0:4@8@12
+                    name    0x149e0 application:didReceiveLocalNotification:
+                    types   0x1780b v16@0:4@8@12
                     imp     0x0
-                    name    0x10cca application:handleActionWithIdentifier:forLocalNotification:completionHandler:
-                    types   0x13818 v24@0:4@8@12@16@?20
+                    name    0x14b06 application:handleActionWithIdentifier:forLocalNotification:completionHandler:
+                    types   0x17818 v24@0:4@8@12@16@?20
                     imp     0x0
-                    name    0x10dc9 application:handleActionWithIdentifier:forRemoteNotification:withResponseInfo:completionHandler:
-                    types   0x1382c v28@0:4@8@12@16@20@?24
+                    name    0x14c05 application:handleActionWithIdentifier:forRemoteNotification:withResponseInfo:completionHandler:
+                    types   0x1782c v28@0:4@8@12@16@20@?24
                     imp     0x0
-                    name    0x10d79 application:handleActionWithIdentifier:forRemoteNotification:completionHandler:
-                    types   0x13818 v24@0:4@8@12@16@?20
+                    name    0x14bb5 application:handleActionWithIdentifier:forRemoteNotification:completionHandler:
+                    types   0x17818 v24@0:4@8@12@16@?20
                     imp     0x0
-                    name    0x10d19 application:handleActionWithIdentifier:forLocalNotification:withResponseInfo:completionHandler:
-                    types   0x1382c v28@0:4@8@12@16@20@?24
+                    name    0x14b55 application:handleActionWithIdentifier:forLocalNotification:withResponseInfo:completionHandler:
+                    types   0x1782c v28@0:4@8@12@16@20@?24
                     imp     0x0
-                    name    0x10bf7 application:didReceiveRemoteNotification:fetchCompletionHandler:
-                    types   0x13843 v20@0:4@8@12@?16
+                    name    0x14a33 application:didReceiveRemoteNotification:fetchCompletionHandler:
+                    types   0x17843 v20@0:4@8@12@?16
                     imp     0x0
-                    name    0x10f45 application:performFetchWithCompletionHandler:
-                    types   0x13854 v16@0:4@8@?12
+                    name    0x14d81 application:performFetchWithCompletionHandler:
+                    types   0x17854 v16@0:4@8@?12
                     imp     0x0
-                    name    0x10f09 application:performActionForShortcutItem:completionHandler:
-                    types   0x13843 v20@0:4@8@12@?16
+                    name    0x14d45 application:performActionForShortcutItem:completionHandler:
+                    types   0x17843 v20@0:4@8@12@?16
                     imp     0x0
-                    name    0x10e2a application:handleEventsForBackgroundURLSession:completionHandler:
-                    types   0x13843 v20@0:4@8@12@?16
+                    name    0x14c66 application:handleEventsForBackgroundURLSession:completionHandler:
+                    types   0x17843 v20@0:4@8@12@?16
                     imp     0x0
-                    name    0x10e88 application:handleWatchKitExtensionRequest:reply:
-                    types   0x13843 v20@0:4@8@12@?16
+                    name    0x14cc4 application:handleWatchKitExtensionRequest:reply:
+                    types   0x17843 v20@0:4@8@12@?16
                     imp     0x0
-                    name    0x1122a applicationShouldRequestHealthAuthorization:
-                    types   0x136b4 v12@0:4@8
+                    name    0x15066 applicationShouldRequestHealthAuthorization:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x1116d applicationDidEnterBackground:
-                    types   0x136b4 v12@0:4@8
+                    name    0x14fa9 applicationDidEnterBackground:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x10866 applicationWillEnterForeground:
-                    types   0x136b4 v12@0:4@8
+                    name    0x146a2 applicationWillEnterForeground:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x111fb applicationProtectedDataWillBecomeUnavailable:
-                    types   0x136b4 v12@0:4@8
+                    name    0x15037 applicationProtectedDataWillBecomeUnavailable:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x111cf applicationProtectedDataDidBecomeAvailable:
-                    types   0x136b4 v12@0:4@8
+                    name    0x1500b applicationProtectedDataDidBecomeAvailable:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x10ff8 application:supportedInterfaceOrientationsForWindow:
-                    types   0x13862 I16@0:4@8@12
+                    name    0x14e34 application:supportedInterfaceOrientationsForWindow:
+                    types   0x17862 I16@0:4@8@12
                     imp     0x0
-                    name    0x10f74 application:shouldAllowExtensionPointIdentifier:
-                    types   0x13792 c16@0:4@8@12
+                    name    0x14db0 application:shouldAllowExtensionPointIdentifier:
+                    types   0x17792 c16@0:4@8@12
                     imp     0x0
-                    name    0x1102d application:viewControllerWithRestorationIdentifierPath:coder:
-                    types   0x1386f @20@0:4@8@12@16
+                    name    0x14e69 application:viewControllerWithRestorationIdentifierPath:coder:
+                    types   0x1786f @20@0:4@8@12@16
                     imp     0x0
-                    name    0x10fd0 application:shouldSaveApplicationState:
-                    types   0x13792 c16@0:4@8@12
+                    name    0x14e0c application:shouldSaveApplicationState:
+                    types   0x17792 c16@0:4@8@12
                     imp     0x0
-                    name    0x10fa5 application:shouldRestoreApplicationState:
-                    types   0x13792 c16@0:4@8@12
+                    name    0x14de1 application:shouldRestoreApplicationState:
+                    types   0x17792 c16@0:4@8@12
                     imp     0x0
-                    name    0x110f5 application:willEncodeRestorableStateWithCoder:
-                    types   0x1380b v16@0:4@8@12
+                    name    0x14f31 application:willEncodeRestorableStateWithCoder:
+                    types   0x1780b v16@0:4@8@12
                     imp     0x0
-                    name    0x10ad3 application:didDecodeRestorableStateWithCoder:
-                    types   0x1380b v16@0:4@8@12
+                    name    0x1490f application:didDecodeRestorableStateWithCoder:
+                    types   0x1780b v16@0:4@8@12
                     imp     0x0
-                    name    0x110c7 application:willContinueUserActivityWithType:
-                    types   0x13792 c16@0:4@8@12
+                    name    0x14f03 application:willContinueUserActivityWithType:
+                    types   0x17792 c16@0:4@8@12
                     imp     0x0
-                    name    0x10a4e application:continueUserActivity:restorationHandler:
-                    types   0x1387f c20@0:4@8@12@?16
+                    name    0x1488a application:continueUserActivity:restorationHandler:
+                    types   0x1787f c20@0:4@8@12@?16
                     imp     0x0
-                    name    0x10b02 application:didFailToContinueUserActivityWithType:error:
-                    types   0x13890 v20@0:4@8@12@16
+                    name    0x1493e application:didFailToContinueUserActivityWithType:error:
+                    types   0x17890 v20@0:4@8@12@16
                     imp     0x0
-                    name    0x10ca7 application:didUpdateUserActivity:
-                    types   0x1380b v16@0:4@8@12
+                    name    0x14ae3 application:didUpdateUserActivity:
+                    types   0x1780b v16@0:4@8@12
                     imp     0x0
-                    name    0x12002 window
-                    types   0x136a3 @8@0:4
+                    name    0x15e3e window
+                    types   0x176a3 @8@0:4
                     imp     0x0
-                    name    0x11d52 setWindow:
-                    types   0x136b4 v12@0:4@8
+                    name    0x15b8e setWindow:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
                 optionalClassMethods 0x0
-                instanceProperties 0x157b8 __OBJC_$_PROP_LIST_UIApplicationDelegate
+                instanceProperties 0x198a0 __OBJC_$_PROP_LIST_UIApplicationDelegate
                     entsize    8
                     count      1
-                    name       0x12002 window
-                    attributes 0x106af T@"UIWindow",&,N
+                    name       0x15e3e window
+                    attributes 0x144eb T@"UIWindow",&,N
         ivars          0x0
         weakIvarLayout 0x0
         baseProperties 0x0
-00015184 0x16a88 _OBJC_CLASS_$_OMRootViewController
-    isa        0x16b14 _OBJC_METACLASS_$_OMRootViewController
+0001926c 0x1ab70 _OBJC_CLASS_$_OMRootViewController
+    isa        0x1abfc _OBJC_METACLASS_$_OMRootViewController
     superclass 0x0 _OBJC_CLASS_$_UITableViewController
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x1598c __OBJC_CLASS_RO_$_OMRootViewController
+    data       0x19a74 __OBJC_CLASS_RO_$_OMRootViewController
         flags          0x0
         instanceStart  4
         instanceSize   4
         ivarLayout     0x0
-        name           0x13599 OMRootViewController
-        baseMethods    0x16a20 __OBJC_$_INSTANCE_METHODS_OMRootViewController(Picker)
+        name           0x17599 OMRootViewController
+        baseMethods    0x1ab08 __OBJC_$_INSTANCE_METHODS_OMRootViewController(Picker)
             entsize 12
             count   8
-            name    0x1133e browser:didPickPath:isDirectory:
-            types   0x13ed0 v20@0:4@8@12c16
-            imp     0xa403
-            name    0x11fd5 viewDidLoad
-            types   0x136d2 v8@0:4
-            imp     0x9f67
-            name    0x1198a numberOfSectionsInTableView:
-            types   0x13e9f i12@0:4@8
-            imp     0xa063
-            name    0x11f2d tableView:numberOfRowsInSection:
-            types   0x13ea9 i16@0:4@8i12
-            imp     0xa067
-            name    0x11f71 tableView:titleForHeaderInSection:
-            types   0x13eb6 @16@0:4@8i12
-            imp     0xa06b
-            name    0x11f4e tableView:titleForFooterInSection:
-            types   0x13eb6 @16@0:4@8i12
-            imp     0xa077
-            name    0x11ee9 tableView:cellForRowAtIndexPath:
-            types   0x13ec3 @16@0:4@8@12
-            imp     0xa149
-            name    0x11f0a tableView:didSelectRowAtIndexPath:
-            types   0x1380b v16@0:4@8@12
-            imp     0xa291
-        baseProtocols  0x153f0 __OBJC_CLASS_PROTOCOLS_$_OMRootViewController(Picker)
+            name    0x1517a browser:didPickPath:isDirectory:
+            types   0x17ed0 v20@0:4@8@12c16
+            imp     0xddfb
+            name    0x15e11 viewDidLoad
+            types   0x176d2 v8@0:4
+            imp     0xd95f
+            name    0x157c6 numberOfSectionsInTableView:
+            types   0x17e9f i12@0:4@8
+            imp     0xda5b
+            name    0x15d69 tableView:numberOfRowsInSection:
+            types   0x17ea9 i16@0:4@8i12
+            imp     0xda5f
+            name    0x15dad tableView:titleForHeaderInSection:
+            types   0x17eb6 @16@0:4@8i12
+            imp     0xda63
+            name    0x15d8a tableView:titleForFooterInSection:
+            types   0x17eb6 @16@0:4@8i12
+            imp     0xda6f
+            name    0x15d25 tableView:cellForRowAtIndexPath:
+            types   0x17ec3 @16@0:4@8@12
+            imp     0xdb41
+            name    0x15d46 tableView:didSelectRowAtIndexPath:
+            types   0x1780b v16@0:4@8@12
+            imp     0xdc89
+        baseProtocols  0x194d8 __OBJC_CLASS_PROTOCOLS_$_OMRootViewController(Picker)
             count    1
-            list[0]  0x16cac __OBJC_PROTOCOL_$_OMPathPickerDelegate
+            list[0]  0x1ad94 __OBJC_PROTOCOL_$_OMPathPickerDelegate
                 isa       0x0
-                name      0x135b5 OMPathPickerDelegate
+                name      0x175b5 OMPathPickerDelegate
                 protocols 0x0
-                instanceMethods 0x159b4 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OMPathPickerDelegate
+                instanceMethods 0x19a9c __OBJC_$_PROTOCOL_INSTANCE_METHODS_OMPathPickerDelegate
                     entsize 12
                     count   1
-                    name    0x1133e browser:didPickPath:isDirectory:
-                    types   0x13ed0 v20@0:4@8@12c16
+                    name    0x1517a browser:didPickPath:isDirectory:
+                    types   0x17ed0 v20@0:4@8@12c16
                     imp     0x0
                 classMethods 0x0
                 optionalInstanceMethods 0x0
@@ -783,24 +783,24 @@ Meta Class
     superclass 0x0 _OBJC_METACLASS_$_UITableViewController
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x15964 __OBJC_METACLASS_RO_$_OMRootViewController
+    data       0x19a4c __OBJC_METACLASS_RO_$_OMRootViewController
         flags          0x1 RO_META
         instanceStart  20
         instanceSize   20
         ivarLayout     0x0
-        name           0x13599 OMRootViewController
+        name           0x17599 OMRootViewController
         baseMethods    0x0
-        baseProtocols  0x153f0 __OBJC_CLASS_PROTOCOLS_$_OMRootViewController(Picker)
+        baseProtocols  0x194d8 __OBJC_CLASS_PROTOCOLS_$_OMRootViewController(Picker)
             count    1
-            list[0]  0x16cac __OBJC_PROTOCOL_$_OMPathPickerDelegate
+            list[0]  0x1ad94 __OBJC_PROTOCOL_$_OMPathPickerDelegate
                 isa       0x0
-                name      0x135b5 OMPathPickerDelegate
+                name      0x175b5 OMPathPickerDelegate
                 protocols 0x0
-                instanceMethods 0x159b4 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OMPathPickerDelegate
+                instanceMethods 0x19a9c __OBJC_$_PROTOCOL_INSTANCE_METHODS_OMPathPickerDelegate
                     entsize 12
                     count   1
-                    name    0x1133e browser:didPickPath:isDirectory:
-                    types   0x13ed0 v20@0:4@8@12c16
+                    name    0x1517a browser:didPickPath:isDirectory:
+                    types   0x17ed0 v20@0:4@8@12c16
                     imp     0x0
                 classMethods 0x0
                 optionalInstanceMethods 0x0
@@ -809,45 +809,45 @@ Meta Class
         ivars          0x0
         weakIvarLayout 0x0
         baseProperties 0x0
-00015188 0x16ac4 _OBJC_CLASS_$_OMRecordsViewController
-    isa        0x16b3c _OBJC_METACLASS_$_OMRecordsViewController
+00019270 0x1abac _OBJC_CLASS_$_OMRecordsViewController
+    isa        0x1ac24 _OBJC_METACLASS_$_OMRecordsViewController
     superclass 0x0 _OBJC_CLASS_$_UITableViewController
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x15a60 __OBJC_CLASS_RO_$_OMRecordsViewController
+    data       0x19b48 __OBJC_CLASS_RO_$_OMRecordsViewController
         flags          0x0
         instanceStart  4
         instanceSize   8
         ivarLayout     0x0
-        name           0x135ca OMRecordsViewController
-        baseMethods    0x159f4 __OBJC_$_INSTANCE_METHODS_OMRecordsViewController
+        name           0x175ca OMRecordsViewController
+        baseMethods    0x19adc __OBJC_$_INSTANCE_METHODS_OMRecordsViewController
             entsize 12
             count   6
-            name    0x11fd5 viewDidLoad
-            types   0x136d2 v8@0:4
-            imp     0xa48f
-            name    0x11b5d reload
-            types   0x136d2 v8@0:4
-            imp     0xa5a7
-            name    0x11f2d tableView:numberOfRowsInSection:
-            types   0x13ea9 i16@0:4@8i12
-            imp     0xa61f
-            name    0x11ee9 tableView:cellForRowAtIndexPath:
-            types   0x13ec3 @16@0:4@8@12
-            imp     0xa63d
-            name    0x11f0a tableView:didSelectRowAtIndexPath:
-            types   0x1380b v16@0:4@8@12
-            imp     0xa8d5
-            name    0x108a8 dealloc
-            types   0x136d2 v8@0:4
-            imp     0xab0b
+            name    0x15e11 viewDidLoad
+            types   0x176d2 v8@0:4
+            imp     0xde87
+            name    0x15999 reload
+            types   0x176d2 v8@0:4
+            imp     0xdf9f
+            name    0x15d69 tableView:numberOfRowsInSection:
+            types   0x17ea9 i16@0:4@8i12
+            imp     0xe017
+            name    0x15d25 tableView:cellForRowAtIndexPath:
+            types   0x17ec3 @16@0:4@8@12
+            imp     0xe035
+            name    0x15d46 tableView:didSelectRowAtIndexPath:
+            types   0x1780b v16@0:4@8@12
+            imp     0xe2cd
+            name    0x146e4 dealloc
+            types   0x176d2 v8@0:4
+            imp     0xe503
         baseProtocols  0x0
-        ivars          0x15a44 __OBJC_$_INSTANCE_VARIABLES_OMRecordsViewController
+        ivars          0x19b2c __OBJC_$_INSTANCE_VARIABLES_OMRecordsViewController
             entsize   20
             count     1
-            offset    0x1691c _OBJC_IVAR_$_OMRecordsViewController._rows 4
-            name      0x1078b _rows
-            type      0x13f13 @"NSArray"
+            offset    0x1aa04 _OBJC_IVAR_$_OMRecordsViewController._rows 4
+            name      0x145c7 _rows
+            type      0x17f13 @"NSArray"
             alignment 2
             size      4
         weakIvarLayout 0x0
@@ -857,56 +857,56 @@ Meta Class
     superclass 0x0 _OBJC_METACLASS_$_UITableViewController
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x159cc __OBJC_METACLASS_RO_$_OMRecordsViewController
+    data       0x19ab4 __OBJC_METACLASS_RO_$_OMRecordsViewController
         flags          0x1 RO_META
         instanceStart  20
         instanceSize   20
         ivarLayout     0x0
-        name           0x135ca OMRecordsViewController
+        name           0x175ca OMRecordsViewController
         baseMethods    0x0
         baseProtocols  0x0
         ivars          0x0
         weakIvarLayout 0x0
         baseProperties 0x0
-0001518c 0x16aec _OBJC_CLASS_$_OMLogsViewController
-    isa        0x16b50 _OBJC_METACLASS_$_OMLogsViewController
+00019274 0x1abd4 _OBJC_CLASS_$_OMLogsViewController
+    isa        0x1ac38 _OBJC_METACLASS_$_OMLogsViewController
     superclass 0x0 _OBJC_CLASS_$_UITableViewController
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x15b1c __OBJC_CLASS_RO_$_OMLogsViewController
+    data       0x19c04 __OBJC_CLASS_RO_$_OMLogsViewController
         flags          0x0
         instanceStart  4
         instanceSize   8
         ivarLayout     0x0
-        name           0x135e2 OMLogsViewController
-        baseMethods    0x15ab0 __OBJC_$_INSTANCE_METHODS_OMLogsViewController
+        name           0x175e2 OMLogsViewController
+        baseMethods    0x19b98 __OBJC_$_INSTANCE_METHODS_OMLogsViewController
             entsize 12
             count   6
-            name    0x11fd5 viewDidLoad
-            types   0x136d2 v8@0:4
-            imp     0xab57
-            name    0x11b5d reload
-            types   0x136d2 v8@0:4
-            imp     0xacc5
-            name    0x11f2d tableView:numberOfRowsInSection:
-            types   0x13ea9 i16@0:4@8i12
-            imp     0xad41
-            name    0x11ee9 tableView:cellForRowAtIndexPath:
-            types   0x13ec3 @16@0:4@8@12
-            imp     0xad5f
-            name    0x11f0a tableView:didSelectRowAtIndexPath:
-            types   0x1380b v16@0:4@8@12
-            imp     0xaf37
-            name    0x108a8 dealloc
-            types   0x136d2 v8@0:4
-            imp     0xb069
+            name    0x15e11 viewDidLoad
+            types   0x176d2 v8@0:4
+            imp     0xe54f
+            name    0x15999 reload
+            types   0x176d2 v8@0:4
+            imp     0xe6bd
+            name    0x15d69 tableView:numberOfRowsInSection:
+            types   0x17ea9 i16@0:4@8i12
+            imp     0xe739
+            name    0x15d25 tableView:cellForRowAtIndexPath:
+            types   0x17ec3 @16@0:4@8@12
+            imp     0xe757
+            name    0x15d46 tableView:didSelectRowAtIndexPath:
+            types   0x1780b v16@0:4@8@12
+            imp     0xe92f
+            name    0x146e4 dealloc
+            types   0x176d2 v8@0:4
+            imp     0xea61
         baseProtocols  0x0
-        ivars          0x15b00 __OBJC_$_INSTANCE_VARIABLES_OMLogsViewController
+        ivars          0x19be8 __OBJC_$_INSTANCE_VARIABLES_OMLogsViewController
             entsize   20
             count     1
-            offset    0x16920 _OBJC_IVAR_$_OMLogsViewController._rows 4
-            name      0x1078b _rows
-            type      0x13f13 @"NSArray"
+            offset    0x1aa08 _OBJC_IVAR_$_OMLogsViewController._rows 4
+            name      0x145c7 _rows
+            type      0x17f13 @"NSArray"
             alignment 2
             size      4
         weakIvarLayout 0x0
@@ -916,57 +916,57 @@ Meta Class
     superclass 0x0 _OBJC_METACLASS_$_UITableViewController
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x15a88 __OBJC_METACLASS_RO_$_OMLogsViewController
+    data       0x19b70 __OBJC_METACLASS_RO_$_OMLogsViewController
         flags          0x1 RO_META
         instanceStart  20
         instanceSize   20
         ivarLayout     0x0
-        name           0x135e2 OMLogsViewController
+        name           0x175e2 OMLogsViewController
         baseMethods    0x0
         baseProtocols  0x0
         ivars          0x0
         weakIvarLayout 0x0
         baseProperties 0x0
-00015190 0x16b28 _OBJC_CLASS_$_OMTextViewController
-    isa        0x16b64 _OBJC_METACLASS_$_OMTextViewController
+00019278 0x1ac10 _OBJC_CLASS_$_OMTextViewController
+    isa        0x1ac4c _OBJC_METACLASS_$_OMTextViewController
     superclass 0x0 _OBJC_CLASS_$_UIViewController
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x15bdc __OBJC_CLASS_RO_$_OMTextViewController
+    data       0x19cc4 __OBJC_CLASS_RO_$_OMTextViewController
         flags          0x0
         instanceStart  4
         instanceSize   16
         ivarLayout     0x0
-        name           0x135f7 OMTextViewController
-        baseMethods    0x15b6c __OBJC_$_INSTANCE_METHODS_OMTextViewController
+        name           0x175f7 OMTextViewController
+        baseMethods    0x19c54 __OBJC_$_INSTANCE_METHODS_OMTextViewController
             entsize 12
             count   3
-            name    0x1183c initWithTitle:text:
-            types   0x13ec3 @16@0:4@8@12
-            imp     0xb0b5
-            name    0x11fd5 viewDidLoad
-            types   0x136d2 v8@0:4
-            imp     0xb12f
-            name    0x108a8 dealloc
-            types   0x136d2 v8@0:4
-            imp     0xb33b
+            name    0x15678 initWithTitle:text:
+            types   0x17ec3 @16@0:4@8@12
+            imp     0xeaad
+            name    0x15e11 viewDidLoad
+            types   0x176d2 v8@0:4
+            imp     0xeb27
+            name    0x146e4 dealloc
+            types   0x176d2 v8@0:4
+            imp     0xed33
         baseProtocols  0x0
-        ivars          0x15b98 __OBJC_$_INSTANCE_VARIABLES_OMTextViewController
+        ivars          0x19c80 __OBJC_$_INSTANCE_VARIABLES_OMTextViewController
             entsize   20
             count     3
-            offset    0x1692c _OBJC_IVAR_$_OMTextViewController._tv 4
-            name      0x106df _tv
-            type      0x13f1e @"UITextView"
+            offset    0x1aa14 _OBJC_IVAR_$_OMTextViewController._tv 4
+            name      0x1451b _tv
+            type      0x17f1e @"UITextView"
             alignment 2
             size      4
-            offset    0x16928 _OBJC_IVAR_$_OMTextViewController._text 8
-            name      0x107d9 _text
-            type      0x136e9 @"NSString"
+            offset    0x1aa10 _OBJC_IVAR_$_OMTextViewController._text 8
+            name      0x14615 _text
+            type      0x176e9 @"NSString"
             alignment 2
             size      4
-            offset    0x16924 _OBJC_IVAR_$_OMTextViewController._navTitle 12
-            name      0x10769 _navTitle
-            type      0x136e9 @"NSString"
+            offset    0x1aa0c _OBJC_IVAR_$_OMTextViewController._navTitle 12
+            name      0x145a5 _navTitle
+            type      0x176e9 @"NSString"
             alignment 2
             size      4
         weakIvarLayout 0x0
@@ -976,56 +976,56 @@ Meta Class
     superclass 0x0 _OBJC_METACLASS_$_UIViewController
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x15b44 __OBJC_METACLASS_RO_$_OMTextViewController
+    data       0x19c2c __OBJC_METACLASS_RO_$_OMTextViewController
         flags          0x1 RO_META
         instanceStart  20
         instanceSize   20
         ivarLayout     0x0
-        name           0x135f7 OMTextViewController
+        name           0x175f7 OMTextViewController
         baseMethods    0x0
         baseProtocols  0x0
         ivars          0x0
         weakIvarLayout 0x0
         baseProperties 0x0
-00015194 0x16b00 _OBJC_CLASS_$_OMStatusViewController
-    isa        0x16b78 _OBJC_METACLASS_$_OMStatusViewController
+0001927c 0x1abe8 _OBJC_CLASS_$_OMStatusViewController
+    isa        0x1ac60 _OBJC_METACLASS_$_OMStatusViewController
     superclass 0x0 _OBJC_CLASS_$_UITableViewController
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x15c98 __OBJC_CLASS_RO_$_OMStatusViewController
+    data       0x19d80 __OBJC_CLASS_RO_$_OMStatusViewController
         flags          0x0
         instanceStart  4
         instanceSize   8
         ivarLayout     0x0
-        name           0x1360c OMStatusViewController
-        baseMethods    0x15c2c __OBJC_$_INSTANCE_METHODS_OMStatusViewController
+        name           0x1760c OMStatusViewController
+        baseMethods    0x19d14 __OBJC_$_INSTANCE_METHODS_OMStatusViewController
             entsize 12
             count   6
-            name    0x11fd5 viewDidLoad
-            types   0x136d2 v8@0:4
-            imp     0xb3b1
-            name    0x1198a numberOfSectionsInTableView:
-            types   0x13e9f i12@0:4@8
-            imp     0xbfa9
-            name    0x11f2d tableView:numberOfRowsInSection:
-            types   0x13ea9 i16@0:4@8i12
-            imp     0xbfad
-            name    0x11f71 tableView:titleForHeaderInSection:
-            types   0x13eb6 @16@0:4@8i12
-            imp     0xbfcb
-            name    0x11ee9 tableView:cellForRowAtIndexPath:
-            types   0x13ec3 @16@0:4@8@12
-            imp     0xbfd7
-            name    0x108a8 dealloc
-            types   0x136d2 v8@0:4
-            imp     0xc11d
+            name    0x15e11 viewDidLoad
+            types   0x176d2 v8@0:4
+            imp     0xeda9
+            name    0x157c6 numberOfSectionsInTableView:
+            types   0x17e9f i12@0:4@8
+            imp     0xf9a1
+            name    0x15d69 tableView:numberOfRowsInSection:
+            types   0x17ea9 i16@0:4@8i12
+            imp     0xf9a5
+            name    0x15dad tableView:titleForHeaderInSection:
+            types   0x17eb6 @16@0:4@8i12
+            imp     0xf9c3
+            name    0x15d25 tableView:cellForRowAtIndexPath:
+            types   0x17ec3 @16@0:4@8@12
+            imp     0xf9cf
+            name    0x146e4 dealloc
+            types   0x176d2 v8@0:4
+            imp     0xfb15
         baseProtocols  0x0
-        ivars          0x15c7c __OBJC_$_INSTANCE_VARIABLES_OMStatusViewController
+        ivars          0x19d64 __OBJC_$_INSTANCE_VARIABLES_OMStatusViewController
             entsize   20
             count     1
-            offset    0x16930 _OBJC_IVAR_$_OMStatusViewController._rows 4
-            name      0x1078b _rows
-            type      0x13f13 @"NSArray"
+            offset    0x1aa18 _OBJC_IVAR_$_OMStatusViewController._rows 4
+            name      0x145c7 _rows
+            type      0x17f13 @"NSArray"
             alignment 2
             size      4
         weakIvarLayout 0x0
@@ -1035,86 +1035,86 @@ Meta Class
     superclass 0x0 _OBJC_METACLASS_$_UITableViewController
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x15c04 __OBJC_METACLASS_RO_$_OMStatusViewController
+    data       0x19cec __OBJC_METACLASS_RO_$_OMStatusViewController
         flags          0x1 RO_META
         instanceStart  20
         instanceSize   20
         ivarLayout     0x0
-        name           0x1360c OMStatusViewController
+        name           0x1760c OMStatusViewController
         baseMethods    0x0
         baseProtocols  0x0
         ivars          0x0
         weakIvarLayout 0x0
         baseProperties 0x0
-00015198 0x16ad8 _OBJC_CLASS_$_OMSettingsViewController
-    isa        0x16ba0 _OBJC_METACLASS_$_OMSettingsViewController
+00019280 0x1abc0 _OBJC_CLASS_$_OMSettingsViewController
+    isa        0x1ac88 _OBJC_METACLASS_$_OMSettingsViewController
     superclass 0x0 _OBJC_CLASS_$_UITableViewController
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x15d9c __OBJC_CLASS_RO_$_OMSettingsViewController
+    data       0x19e84 __OBJC_CLASS_RO_$_OMSettingsViewController
         flags          0x0
         instanceStart  4
         instanceSize   8
         ivarLayout     0x0
-        name           0x13623 OMSettingsViewController
-        baseMethods    0x15cf4 __OBJC_$_INSTANCE_METHODS_OMSettingsViewController
+        name           0x17623 OMSettingsViewController
+        baseMethods    0x19ddc __OBJC_$_INSTANCE_METHODS_OMSettingsViewController
             entsize 12
             count   11
-            name    0x11fd5 viewDidLoad
-            types   0x136d2 v8@0:4
-            imp     0xc169
-            name    0x1198a numberOfSectionsInTableView:
-            types   0x13e9f i12@0:4@8
-            imp     0xc1c1
-            name    0x11f2d tableView:numberOfRowsInSection:
-            types   0x13ea9 i16@0:4@8i12
-            imp     0xc1c5
-            name    0x11f71 tableView:titleForHeaderInSection:
-            types   0x13eb6 @16@0:4@8i12
-            imp     0xc1cf
-            name    0x11f4e tableView:titleForFooterInSection:
-            types   0x13eb6 @16@0:4@8i12
-            imp     0xc1fb
-            name    0x11ee9 tableView:cellForRowAtIndexPath:
-            types   0x13ec3 @16@0:4@8@12
-            imp     0xc20d
-            name    0x11fc1 verifyToggled:
-            types   0x136b4 v12@0:4@8
-            imp     0xc61b
-            name    0x11f0a tableView:didSelectRowAtIndexPath:
-            types   0x1380b v16@0:4@8@12
-            imp     0xc671
-            name    0x1071e conflictPicked:
-            types   0x136b4 v12@0:4@8
-            imp     0xc82b
-            name    0x1133e browser:didPickPath:isDirectory:
-            types   0x13ed0 v20@0:4@8@12c16
-            imp     0xc899
-            name    0x108a8 dealloc
-            types   0x136d2 v8@0:4
-            imp     0xcaab
-        baseProtocols  0x15cc0 __OBJC_CLASS_PROTOCOLS_$_OMSettingsViewController
+            name    0x15e11 viewDidLoad
+            types   0x176d2 v8@0:4
+            imp     0xfb61
+            name    0x157c6 numberOfSectionsInTableView:
+            types   0x17e9f i12@0:4@8
+            imp     0xfbb9
+            name    0x15d69 tableView:numberOfRowsInSection:
+            types   0x17ea9 i16@0:4@8i12
+            imp     0xfbbd
+            name    0x15dad tableView:titleForHeaderInSection:
+            types   0x17eb6 @16@0:4@8i12
+            imp     0xfbc7
+            name    0x15d8a tableView:titleForFooterInSection:
+            types   0x17eb6 @16@0:4@8i12
+            imp     0xfbf3
+            name    0x15d25 tableView:cellForRowAtIndexPath:
+            types   0x17ec3 @16@0:4@8@12
+            imp     0xfc05
+            name    0x15dfd verifyToggled:
+            types   0x176b4 v12@0:4@8
+            imp     0x10013
+            name    0x15d46 tableView:didSelectRowAtIndexPath:
+            types   0x1780b v16@0:4@8@12
+            imp     0x10069
+            name    0x1455a conflictPicked:
+            types   0x176b4 v12@0:4@8
+            imp     0x10223
+            name    0x1517a browser:didPickPath:isDirectory:
+            types   0x17ed0 v20@0:4@8@12c16
+            imp     0x10291
+            name    0x146e4 dealloc
+            types   0x176d2 v8@0:4
+            imp     0x104a3
+        baseProtocols  0x19da8 __OBJC_CLASS_PROTOCOLS_$_OMSettingsViewController
             count    1
-            list[0]  0x16cac __OBJC_PROTOCOL_$_OMPathPickerDelegate
+            list[0]  0x1ad94 __OBJC_PROTOCOL_$_OMPathPickerDelegate
                 isa       0x0
-                name      0x135b5 OMPathPickerDelegate
+                name      0x175b5 OMPathPickerDelegate
                 protocols 0x0
-                instanceMethods 0x159b4 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OMPathPickerDelegate
+                instanceMethods 0x19a9c __OBJC_$_PROTOCOL_INSTANCE_METHODS_OMPathPickerDelegate
                     entsize 12
                     count   1
-                    name    0x1133e browser:didPickPath:isDirectory:
-                    types   0x13ed0 v20@0:4@8@12c16
+                    name    0x1517a browser:didPickPath:isDirectory:
+                    types   0x17ed0 v20@0:4@8@12c16
                     imp     0x0
                 classMethods 0x0
                 optionalInstanceMethods 0x0
                 optionalClassMethods 0x0
                 instanceProperties 0x0
-        ivars          0x15d80 __OBJC_$_INSTANCE_VARIABLES_OMSettingsViewController
+        ivars          0x19e68 __OBJC_$_INSTANCE_VARIABLES_OMSettingsViewController
             entsize   20
             count     1
-            offset    0x16934 _OBJC_IVAR_$_OMSettingsViewController._verifySwitch 4
-            name      0x10964 _verifySwitch
-            type      0x13f2c @"UISwitch"
+            offset    0x1aa1c _OBJC_IVAR_$_OMSettingsViewController._verifySwitch 4
+            name      0x147a0 _verifySwitch
+            type      0x17f2c @"UISwitch"
             alignment 2
             size      4
         weakIvarLayout 0x0
@@ -1124,24 +1124,24 @@ Meta Class
     superclass 0x0 _OBJC_METACLASS_$_UITableViewController
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x15ccc __OBJC_METACLASS_RO_$_OMSettingsViewController
+    data       0x19db4 __OBJC_METACLASS_RO_$_OMSettingsViewController
         flags          0x1 RO_META
         instanceStart  20
         instanceSize   20
         ivarLayout     0x0
-        name           0x13623 OMSettingsViewController
+        name           0x17623 OMSettingsViewController
         baseMethods    0x0
-        baseProtocols  0x15cc0 __OBJC_CLASS_PROTOCOLS_$_OMSettingsViewController
+        baseProtocols  0x19da8 __OBJC_CLASS_PROTOCOLS_$_OMSettingsViewController
             count    1
-            list[0]  0x16cac __OBJC_PROTOCOL_$_OMPathPickerDelegate
+            list[0]  0x1ad94 __OBJC_PROTOCOL_$_OMPathPickerDelegate
                 isa       0x0
-                name      0x135b5 OMPathPickerDelegate
+                name      0x175b5 OMPathPickerDelegate
                 protocols 0x0
-                instanceMethods 0x159b4 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OMPathPickerDelegate
+                instanceMethods 0x19a9c __OBJC_$_PROTOCOL_INSTANCE_METHODS_OMPathPickerDelegate
                     entsize 12
                     count   1
-                    name    0x1133e browser:didPickPath:isDirectory:
-                    types   0x13ed0 v20@0:4@8@12c16
+                    name    0x1517a browser:didPickPath:isDirectory:
+                    types   0x17ed0 v20@0:4@8@12c16
                     imp     0x0
                 classMethods 0x0
                 optionalInstanceMethods 0x0
@@ -1150,65 +1150,65 @@ Meta Class
         ivars          0x0
         weakIvarLayout 0x0
         baseProperties 0x0
-0001519c 0x16b8c _OBJC_CLASS_$_OMChoiceViewController
-    isa        0x16bb4 _OBJC_METACLASS_$_OMChoiceViewController
+00019284 0x1ac74 _OBJC_CLASS_$_OMChoiceViewController
+    isa        0x1ac9c _OBJC_METACLASS_$_OMChoiceViewController
     superclass 0x0 _OBJC_CLASS_$_UITableViewController
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x15ea8 __OBJC_CLASS_RO_$_OMChoiceViewController
+    data       0x19f90 __OBJC_CLASS_RO_$_OMChoiceViewController
         flags          0x0
         instanceStart  4
         instanceSize   24
         ivarLayout     0x0
-        name           0x1363c OMChoiceViewController
-        baseMethods    0x15dec __OBJC_$_INSTANCE_METHODS_OMChoiceViewController
+        name           0x1763c OMChoiceViewController
+        baseMethods    0x19ed4 __OBJC_$_INSTANCE_METHODS_OMChoiceViewController
             entsize 12
             count   6
-            name    0x117eb initWithTitle:options:selected:target:action:
-            types   0x13f38 @28@0:4@8@12i16@20:24
-            imp     0xcaf7
-            name    0x11fd5 viewDidLoad
-            types   0x136d2 v8@0:4
-            imp     0xcbaf
-            name    0x11f2d tableView:numberOfRowsInSection:
-            types   0x13ea9 i16@0:4@8i12
-            imp     0xcbfd
-            name    0x11ee9 tableView:cellForRowAtIndexPath:
-            types   0x13ec3 @16@0:4@8@12
-            imp     0xcc1b
-            name    0x11f0a tableView:didSelectRowAtIndexPath:
-            types   0x1380b v16@0:4@8@12
-            imp     0xcd2b
-            name    0x108a8 dealloc
-            types   0x136d2 v8@0:4
-            imp     0xce07
+            name    0x15627 initWithTitle:options:selected:target:action:
+            types   0x17f38 @28@0:4@8@12i16@20:24
+            imp     0x104ef
+            name    0x15e11 viewDidLoad
+            types   0x176d2 v8@0:4
+            imp     0x105a7
+            name    0x15d69 tableView:numberOfRowsInSection:
+            types   0x17ea9 i16@0:4@8i12
+            imp     0x105f5
+            name    0x15d25 tableView:cellForRowAtIndexPath:
+            types   0x17ec3 @16@0:4@8@12
+            imp     0x10613
+            name    0x15d46 tableView:didSelectRowAtIndexPath:
+            types   0x1780b v16@0:4@8@12
+            imp     0x10723
+            name    0x146e4 dealloc
+            types   0x176d2 v8@0:4
+            imp     0x107ff
         baseProtocols  0x0
-        ivars          0x15e3c __OBJC_$_INSTANCE_VARIABLES_OMChoiceViewController
+        ivars          0x19f24 __OBJC_$_INSTANCE_VARIABLES_OMChoiceViewController
             entsize   20
             count     5
-            offset    0x1693c _OBJC_IVAR_$_OMChoiceViewController._options 4
-            name      0x108ee _options
-            type      0x13f13 @"NSArray"
+            offset    0x1aa24 _OBJC_IVAR_$_OMChoiceViewController._options 4
+            name      0x1472a _options
+            type      0x17f13 @"NSArray"
             alignment 2
             size      4
-            offset    0x16940 _OBJC_IVAR_$_OMChoiceViewController._selected 8
-            name      0x107a1 _selected
-            type      0x136f5 i
+            offset    0x1aa28 _OBJC_IVAR_$_OMChoiceViewController._selected 8
+            name      0x145dd _selected
+            type      0x176f5 i
             alignment 2
             size      4
-            offset    0x16944 _OBJC_IVAR_$_OMChoiceViewController._target 12
-            name      0x1080a _target
-            type      0x13f4e @
+            offset    0x1aa2c _OBJC_IVAR_$_OMChoiceViewController._target 12
+            name      0x14646 _target
+            type      0x17f4e @
             alignment 2
             size      4
-            offset    0x16948 _OBJC_IVAR_$_OMChoiceViewController._action 16
-            name      0x10684 _action
-            type      0x13f50 :
+            offset    0x1aa30 _OBJC_IVAR_$_OMChoiceViewController._action 16
+            name      0x144c0 _action
+            type      0x17f50 :
             alignment 2
             size      4
-            offset    0x16938 _OBJC_IVAR_$_OMChoiceViewController._navTitle 20
-            name      0x10769 _navTitle
-            type      0x136e9 @"NSString"
+            offset    0x1aa20 _OBJC_IVAR_$_OMChoiceViewController._navTitle 20
+            name      0x145a5 _navTitle
+            type      0x176e9 @"NSString"
             alignment 2
             size      4
         weakIvarLayout 0x0
@@ -1218,96 +1218,96 @@ Meta Class
     superclass 0x0 _OBJC_METACLASS_$_UITableViewController
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x15dc4 __OBJC_METACLASS_RO_$_OMChoiceViewController
+    data       0x19eac __OBJC_METACLASS_RO_$_OMChoiceViewController
         flags          0x1 RO_META
         instanceStart  20
         instanceSize   20
         ivarLayout     0x0
-        name           0x1363c OMChoiceViewController
+        name           0x1763c OMChoiceViewController
         baseMethods    0x0
         baseProtocols  0x0
         ivars          0x0
         weakIvarLayout 0x0
         baseProperties 0x0
-000151a0 0x16bc8 _OBJC_CLASS_$_OMBrowserViewController
-    isa        0x16bdc _OBJC_METACLASS_$_OMBrowserViewController
+00019288 0x1acb0 _OBJC_CLASS_$_OMBrowserViewController
+    isa        0x1acc4 _OBJC_METACLASS_$_OMBrowserViewController
     superclass 0x0 _OBJC_CLASS_$_UITableViewController
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x16004 __OBJC_CLASS_RO_$_OMBrowserViewController
+    data       0x1a0ec __OBJC_CLASS_RO_$_OMBrowserViewController
         flags          0x0
         instanceStart  4
         instanceSize   28
         ivarLayout     0x0
-        name           0x13653 OMBrowserViewController
-        baseMethods    0x15ef8 __OBJC_$_INSTANCE_METHODS_OMBrowserViewController
+        name           0x17653 OMBrowserViewController
+        baseMethods    0x19fe0 __OBJC_$_INSTANCE_METHODS_OMBrowserViewController
             entsize 12
             count   11
-            name    0x116e7 initWithPath:directoryMode:delegate:
-            types   0x13f52 @20@0:4@8c12@16
-            imp     0xce69
-            name    0x11fd5 viewDidLoad
-            types   0x136d2 v8@0:4
-            imp     0xcf5b
-            name    0x108e6 loadDir
-            types   0x136d2 v8@0:4
-            imp     0xd18d
-            name    0x11612 goUp
-            types   0x136d2 v8@0:4
-            imp     0xd57b
-            name    0x11abc pickCurrentDir
-            types   0x136d2 v8@0:4
-            imp     0xd631
-            name    0x1198a numberOfSectionsInTableView:
-            types   0x13e9f i12@0:4@8
-            imp     0xd689
-            name    0x11f71 tableView:titleForHeaderInSection:
-            types   0x13eb6 @16@0:4@8i12
-            imp     0xd6a1
-            name    0x11f2d tableView:numberOfRowsInSection:
-            types   0x13ea9 i16@0:4@8i12
-            imp     0xd6dd
-            name    0x11ee9 tableView:cellForRowAtIndexPath:
-            types   0x13ec3 @16@0:4@8@12
-            imp     0xd721
-            name    0x11f0a tableView:didSelectRowAtIndexPath:
-            types   0x1380b v16@0:4@8@12
-            imp     0xda05
-            name    0x108a8 dealloc
-            types   0x136d2 v8@0:4
-            imp     0xdc3d
+            name    0x15523 initWithPath:directoryMode:delegate:
+            types   0x17f52 @20@0:4@8c12@16
+            imp     0x10861
+            name    0x15e11 viewDidLoad
+            types   0x176d2 v8@0:4
+            imp     0x10953
+            name    0x14722 loadDir
+            types   0x176d2 v8@0:4
+            imp     0x10b85
+            name    0x1544e goUp
+            types   0x176d2 v8@0:4
+            imp     0x10f73
+            name    0x158f8 pickCurrentDir
+            types   0x176d2 v8@0:4
+            imp     0x11029
+            name    0x157c6 numberOfSectionsInTableView:
+            types   0x17e9f i12@0:4@8
+            imp     0x11081
+            name    0x15dad tableView:titleForHeaderInSection:
+            types   0x17eb6 @16@0:4@8i12
+            imp     0x11099
+            name    0x15d69 tableView:numberOfRowsInSection:
+            types   0x17ea9 i16@0:4@8i12
+            imp     0x110d5
+            name    0x15d25 tableView:cellForRowAtIndexPath:
+            types   0x17ec3 @16@0:4@8@12
+            imp     0x11119
+            name    0x15d46 tableView:didSelectRowAtIndexPath:
+            types   0x1780b v16@0:4@8@12
+            imp     0x113fd
+            name    0x146e4 dealloc
+            types   0x176d2 v8@0:4
+            imp     0x11635
         baseProtocols  0x0
-        ivars          0x15f84 __OBJC_$_INSTANCE_VARIABLES_OMBrowserViewController
+        ivars          0x1a06c __OBJC_$_INSTANCE_VARIABLES_OMBrowserViewController
             entsize   20
             count     6
-            offset    0x1694c _OBJC_IVAR_$_OMBrowserViewController._dir 4
-            name      0x10719 _dir
-            type      0x136e9 @"NSString"
+            offset    0x1aa34 _OBJC_IVAR_$_OMBrowserViewController._dir 4
+            name      0x14555 _dir
+            type      0x176e9 @"NSString"
             alignment 2
             size      4
-            offset    0x16958 _OBJC_IVAR_$_OMBrowserViewController._dirs 8
-            name      0x1072e _dirs
-            type      0x13f13 @"NSArray"
+            offset    0x1aa40 _OBJC_IVAR_$_OMBrowserViewController._dirs 8
+            name      0x1456a _dirs
+            type      0x17f13 @"NSArray"
             alignment 2
             size      4
-            offset    0x1695c _OBJC_IVAR_$_OMBrowserViewController._files 12
-            name      0x108c9 _files
-            type      0x13f13 @"NSArray"
+            offset    0x1aa44 _OBJC_IVAR_$_OMBrowserViewController._files 12
+            name      0x14705 _files
+            type      0x17f13 @"NSArray"
             alignment 2
             size      4
-            offset    0x16950 _OBJC_IVAR_$_OMBrowserViewController._dirMode 16
-            name      0x1089f _dirMode
-            type      0x136e7 c
+            offset    0x1aa38 _OBJC_IVAR_$_OMBrowserViewController._dirMode 16
+            name      0x146db _dirMode
+            type      0x176e7 c
             alignment 0
             size      1
-            offset    0x16954 _OBJC_IVAR_$_OMBrowserViewController._delegate 20
-            name      0x106ff _delegate
-            type      0x13f4e @
+            offset    0x1aa3c _OBJC_IVAR_$_OMBrowserViewController._delegate 20
+            name      0x1453b _delegate
+            type      0x17f4e @
             alignment 2
             size      4
-            offset    0x16960 _OBJC_IVAR_$_OMBrowserViewController._loadError 24
-            name      0x10756 _loadError
-            type      0x136e9 @"NSString"
+            offset    0x1aa48 _OBJC_IVAR_$_OMBrowserViewController._loadError 24
+            name      0x14592 _loadError
+            type      0x176e9 @"NSString"
             alignment 2
             size      4
         weakIvarLayout 0x0
@@ -1317,94 +1317,94 @@ Meta Class
     superclass 0x0 _OBJC_METACLASS_$_UITableViewController
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x15ed0 __OBJC_METACLASS_RO_$_OMBrowserViewController
+    data       0x19fb8 __OBJC_METACLASS_RO_$_OMBrowserViewController
         flags          0x1 RO_META
         instanceStart  20
         instanceSize   20
         ivarLayout     0x0
-        name           0x13653 OMBrowserViewController
+        name           0x17653 OMBrowserViewController
         baseMethods    0x0
         baseProtocols  0x0
         ivars          0x0
         weakIvarLayout 0x0
         baseProperties 0x0
-000151a4 0x16bf0 _OBJC_CLASS_$_OMCopyEngine
-    isa        0x16c04 _OBJC_METACLASS_$_OMCopyEngine
+0001928c 0x1acd8 _OBJC_CLASS_$_OMCopyEngine
+    isa        0x1acec _OBJC_METACLASS_$_OMCopyEngine
     superclass 0x0 _OBJC_CLASS_$_NSObject
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x16158 __OBJC_CLASS_RO_$_OMCopyEngine
+    data       0x1a240 __OBJC_CLASS_RO_$_OMCopyEngine
         flags          0x0
         instanceStart  4
         instanceSize   36
         ivarLayout     0x0
-        name           0x1366b OMCopyEngine
-        baseMethods    0x16054 __OBJC_$_INSTANCE_METHODS_OMCopyEngine
+        name           0x1766b OMCopyEngine
+        baseMethods    0x1a13c __OBJC_$_INSTANCE_METHODS_OMCopyEngine
             entsize 12
             count   7
-            name    0x11728 initWithSource:destDir:verify:conflict:target:progress:done:
-            types   0x13f62 @36@0:4@8@12c16i20@24:28:32
-            imp     0xdcc9
-            name    0x11dba start
-            types   0x136d2 v8@0:4
-            imp     0xdd3f
-            name    0x1137b cancel
-            types   0x136d2 v8@0:4
-            imp     0xdd7b
-            name    0x11af1 postProgress:
-            types   0x136b4 v12@0:4@8
-            imp     0xdd8f
-            name    0x108d0 finish:
-            types   0x136b4 v12@0:4@8
-            imp     0xddcf
-            name    0x10787 run
-            types   0x136d2 v8@0:4
-            imp     0xde0f
-            name    0x108a8 dealloc
-            types   0x136d2 v8@0:4
-            imp     0xeeb5
+            name    0x15564 initWithSource:destDir:verify:conflict:target:progress:done:
+            types   0x17f62 @36@0:4@8@12c16i20@24:28:32
+            imp     0x116c1
+            name    0x15bf6 start
+            types   0x176d2 v8@0:4
+            imp     0x11737
+            name    0x151b7 cancel
+            types   0x176d2 v8@0:4
+            imp     0x11773
+            name    0x1592d postProgress:
+            types   0x176b4 v12@0:4@8
+            imp     0x11787
+            name    0x1470c finish:
+            types   0x176b4 v12@0:4@8
+            imp     0x117c7
+            name    0x145c3 run
+            types   0x176d2 v8@0:4
+            imp     0x11809
+            name    0x146e4 dealloc
+            types   0x176d2 v8@0:4
+            imp     0x1299d
         baseProtocols  0x0
-        ivars          0x160b0 __OBJC_$_INSTANCE_VARIABLES_OMCopyEngine
+        ivars          0x1a198 __OBJC_$_INSTANCE_VARIABLES_OMCopyEngine
             entsize   20
             count     8
-            offset    0x16964 _OBJC_IVAR_$_OMCopyEngine._src 4
-            name      0x10921 _src
-            type      0x136e9 @"NSString"
+            offset    0x1aa4c _OBJC_IVAR_$_OMCopyEngine._src 4
+            name      0x1475d _src
+            type      0x176e9 @"NSString"
             alignment 2
             size      4
-            offset    0x16968 _OBJC_IVAR_$_OMCopyEngine._dstDir 8
-            name      0x106a7 _dstDir
-            type      0x136e9 @"NSString"
+            offset    0x1aa50 _OBJC_IVAR_$_OMCopyEngine._dstDir 8
+            name      0x144e3 _dstDir
+            type      0x176e9 @"NSString"
             alignment 2
             size      4
-            offset    0x1696c _OBJC_IVAR_$_OMCopyEngine._verify 12
-            name      0x10826 _verify
-            type      0x136e7 c
+            offset    0x1aa54 _OBJC_IVAR_$_OMCopyEngine._verify 12
+            name      0x14662 _verify
+            type      0x176e7 c
             alignment 0
             size      1
-            offset    0x16970 _OBJC_IVAR_$_OMCopyEngine._conflict 16
-            name      0x1085c _conflict
-            type      0x136f5 i
+            offset    0x1aa58 _OBJC_IVAR_$_OMCopyEngine._conflict 16
+            name      0x14698 _conflict
+            type      0x176f5 i
             alignment 2
             size      4
-            offset    0x16974 _OBJC_IVAR_$_OMCopyEngine._target 20
-            name      0x1080a _target
-            type      0x13f4e @
+            offset    0x1aa5c _OBJC_IVAR_$_OMCopyEngine._target 20
+            name      0x14646 _target
+            type      0x17f4e @
             alignment 2
             size      4
-            offset    0x16978 _OBJC_IVAR_$_OMCopyEngine._progressSel 24
-            name      0x108fb _progressSel
-            type      0x13f50 :
+            offset    0x1aa60 _OBJC_IVAR_$_OMCopyEngine._progressSel 24
+            name      0x14737 _progressSel
+            type      0x17f50 :
             alignment 2
             size      4
-            offset    0x1697c _OBJC_IVAR_$_OMCopyEngine._doneSel 28
-            name      0x108b0 _doneSel
-            type      0x13f50 :
+            offset    0x1aa64 _OBJC_IVAR_$_OMCopyEngine._doneSel 28
+            name      0x146ec _doneSel
+            type      0x17f50 :
             alignment 2
             size      4
-            offset    0x16980 _OBJC_IVAR_$_OMCopyEngine._cancel 32
-            name      0x107e4 _cancel
-            type      0x136f5 i
+            offset    0x1aa68 _OBJC_IVAR_$_OMCopyEngine._cancel 32
+            name      0x14620 _cancel
+            type      0x176f5 i
             alignment 2
             size      4
         weakIvarLayout 0x0
@@ -1414,394 +1414,394 @@ Meta Class
     superclass 0x0 _OBJC_METACLASS_$_NSObject
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x1602c __OBJC_METACLASS_RO_$_OMCopyEngine
+    data       0x1a114 __OBJC_METACLASS_RO_$_OMCopyEngine
         flags          0x1 RO_META
         instanceStart  20
         instanceSize   20
         ivarLayout     0x0
-        name           0x1366b OMCopyEngine
+        name           0x1766b OMCopyEngine
         baseMethods    0x0
         baseProtocols  0x0
         ivars          0x0
         weakIvarLayout 0x0
         baseProperties 0x0
-000151a8 0x16c18 _OBJC_CLASS_$_OMImportViewController
-    isa        0x16c2c _OBJC_METACLASS_$_OMImportViewController
+00019290 0x1ad00 _OBJC_CLASS_$_OMImportViewController
+    isa        0x1ad14 _OBJC_METACLASS_$_OMImportViewController
     superclass 0x0 _OBJC_CLASS_$_UIViewController
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x16530 __OBJC_CLASS_RO_$_OMImportViewController
+    data       0x1a618 __OBJC_CLASS_RO_$_OMImportViewController
         flags          0x0
         instanceStart  4
         instanceSize   37
         ivarLayout     0x0
-        name           0x13678 OMImportViewController
-        baseMethods    0x163cc __OBJC_$_INSTANCE_METHODS_OMImportViewController
+        name           0x17678 OMImportViewController
+        baseMethods    0x1a4b4 __OBJC_$_INSTANCE_METHODS_OMImportViewController
             entsize 12
             count   10
-            name    0x11765 initWithSourcePath:
-            types   0x136f7 @12@0:4@8
-            imp     0xeeff
-            name    0x11fd5 viewDidLoad
-            types   0x136d2 v8@0:4
-            imp     0xef59
-            name    0x11acb pickSource
-            types   0x136d2 v8@0:4
-            imp     0xf649
-            name    0x1133e browser:didPickPath:isDirectory:
-            types   0x13ed0 v20@0:4@8@12c16
-            imp     0xf73b
-            name    0x11dc0 startOrCancel
-            types   0x136d2 v8@0:4
-            imp     0xf815
-            name    0x1130b beginCopy
-            types   0x136d2 v8@0:4
-            imp     0xfaa9
-            name    0x1083c alertView:clickedButtonAtIndex:
-            types   0x137d2 v16@0:4@8i12
-            imp     0xfd01
-            name    0x10746 engineProgress:
-            types   0x136b4 v12@0:4@8
-            imp     0xfdb1
-            name    0x1159f engineDone:
-            types   0x136b4 v12@0:4@8
-            imp     0xfee9
-            name    0x108a8 dealloc
-            types   0x136d2 v8@0:4
-            imp     0x101d9
-        baseProtocols  0x16394 __OBJC_CLASS_PROTOCOLS_$_OMImportViewController
+            name    0x155a1 initWithSourcePath:
+            types   0x176f7 @12@0:4@8
+            imp     0x129e7
+            name    0x15e11 viewDidLoad
+            types   0x176d2 v8@0:4
+            imp     0x12a41
+            name    0x15907 pickSource
+            types   0x176d2 v8@0:4
+            imp     0x13131
+            name    0x1517a browser:didPickPath:isDirectory:
+            types   0x17ed0 v20@0:4@8@12c16
+            imp     0x13223
+            name    0x15bfc startOrCancel
+            types   0x176d2 v8@0:4
+            imp     0x132fd
+            name    0x15147 beginCopy
+            types   0x176d2 v8@0:4
+            imp     0x13591
+            name    0x14678 alertView:clickedButtonAtIndex:
+            types   0x177d2 v16@0:4@8i12
+            imp     0x137e9
+            name    0x14582 engineProgress:
+            types   0x176b4 v12@0:4@8
+            imp     0x13899
+            name    0x153db engineDone:
+            types   0x176b4 v12@0:4@8
+            imp     0x139d1
+            name    0x146e4 dealloc
+            types   0x176d2 v8@0:4
+            imp     0x13cc1
+        baseProtocols  0x1a47c __OBJC_CLASS_PROTOCOLS_$_OMImportViewController
             count    2
-            list[0]  0x16cac __OBJC_PROTOCOL_$_OMPathPickerDelegate
+            list[0]  0x1ad94 __OBJC_PROTOCOL_$_OMPathPickerDelegate
                 isa       0x0
-                name      0x135b5 OMPathPickerDelegate
+                name      0x175b5 OMPathPickerDelegate
                 protocols 0x0
-                instanceMethods 0x159b4 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OMPathPickerDelegate
+                instanceMethods 0x19a9c __OBJC_$_PROTOCOL_INSTANCE_METHODS_OMPathPickerDelegate
                     entsize 12
                     count   1
-                    name    0x1133e browser:didPickPath:isDirectory:
-                    types   0x13ed0 v20@0:4@8@12c16
+                    name    0x1517a browser:didPickPath:isDirectory:
+                    types   0x17ed0 v20@0:4@8@12c16
                     imp     0x0
                 classMethods 0x0
                 optionalInstanceMethods 0x0
                 optionalClassMethods 0x0
                 instanceProperties 0x0
-            list[1]  0x16ce0 __OBJC_PROTOCOL_$_UIAlertViewDelegate
+            list[1]  0x1adc8 __OBJC_PROTOCOL_$_UIAlertViewDelegate
                 isa       0x0
-                name      0x1368f UIAlertViewDelegate
-                protocols 0x16310 __OBJC_$_PROTOCOL_REFS_UIAlertViewDelegate
+                name      0x1768f UIAlertViewDelegate
+                protocols 0x1a3f8 __OBJC_$_PROTOCOL_REFS_UIAlertViewDelegate
                     count    1
-                    list[0]  0x16c44 __OBJC_PROTOCOL_$_NSObject
+                    list[0]  0x1ad2c __OBJC_PROTOCOL_$_NSObject
                         isa       0x0
-                        name      0x13590 NSObject
+                        name      0x17590 NSObject
                         protocols 0x0
-                        instanceMethods 0x153f8 __OBJC_$_PROTOCOL_INSTANCE_METHODS_NSObject
+                        instanceMethods 0x194e0 __OBJC_$_PROTOCOL_INSTANCE_METHODS_NSObject
                             entsize 12
                             count   19
-                            name    0x11882 isEqual:
-                            types   0x13701 c12@0:4@8
+                            name    0x156be isEqual:
+                            types   0x17701 c12@0:4@8
                             imp     0x0
-                            name    0x11382 class
-                            types   0x1370b #8@0:4
+                            name    0x151be class
+                            types   0x1770b #8@0:4
                             imp     0x0
-                            name    0x11bbf self
-                            types   0x136a3 @8@0:4
+                            name    0x159fb self
+                            types   0x176a3 @8@0:4
                             imp     0x0
-                            name    0x11a32 performSelector:
-                            types   0x13712 @12@0:4:8
+                            name    0x1586e performSelector:
+                            types   0x17712 @12@0:4:8
                             imp     0x0
-                            name    0x11a43 performSelector:withObject:
-                            types   0x1371c @16@0:4:8@12
+                            name    0x1587f performSelector:withObject:
+                            types   0x1771c @16@0:4:8@12
                             imp     0x0
-                            name    0x11a5f performSelector:withObject:withObject:
-                            types   0x13729 @20@0:4:8@12@16
+                            name    0x1589b performSelector:withObject:withObject:
+                            types   0x17729 @20@0:4:8@12@16
                             imp     0x0
-                            name    0x10761 isProxy
-                            types   0x136d9 c8@0:4
+                            name    0x1459d isProxy
+                            types   0x176d9 c8@0:4
                             imp     0x0
-                            name    0x1189c isKindOfClass:
-                            types   0x13739 c12@0:4#8
+                            name    0x156d8 isKindOfClass:
+                            types   0x17739 c12@0:4#8
                             imp     0x0
-                            name    0x118ab isMemberOfClass:
-                            types   0x13739 c12@0:4#8
+                            name    0x156e7 isMemberOfClass:
+                            types   0x17739 c12@0:4#8
                             imp     0x0
-                            name    0x113b4 conformsToProtocol:
-                            types   0x13701 c12@0:4@8
+                            name    0x151f0 conformsToProtocol:
+                            types   0x17701 c12@0:4@8
                             imp     0x0
-                            name    0x11b98 respondsToSelector:
-                            types   0x13743 c12@0:4:8
+                            name    0x159d4 respondsToSelector:
+                            types   0x17743 c12@0:4:8
                             imp     0x0
-                            name    0x11bac retain
-                            types   0x136a3 @8@0:4
+                            name    0x159e8 retain
+                            types   0x176a3 @8@0:4
                             imp     0x0
-                            name    0x10773 release
-                            types   0x1374d Vv8@0:4
+                            name    0x145af release
+                            types   0x1774d Vv8@0:4
                             imp     0x0
-                            name    0x112ff autorelease
-                            types   0x136a3 @8@0:4
+                            name    0x1513b autorelease
+                            types   0x176a3 @8@0:4
                             imp     0x0
-                            name    0x11bb3 retainCount
-                            types   0x13755 I8@0:4
+                            name    0x159ef retainCount
+                            types   0x17755 I8@0:4
                             imp     0x0
-                            name    0x12021 zone
-                            types   0x1375c ^{_NSZone=}8@0:4
+                            name    0x15e5d zone
+                            types   0x1775c ^{_NSZone=}8@0:4
                             imp     0x0
-                            name    0x1164b hash
-                            types   0x13755 I8@0:4
+                            name    0x15487 hash
+                            types   0x17755 I8@0:4
                             imp     0x0
-                            name    0x11eb6 superclass
-                            types   0x1370b #8@0:4
+                            name    0x15cf2 superclass
+                            types   0x1770b #8@0:4
                             imp     0x0
-                            name    0x114c3 description
-                            types   0x136a3 @8@0:4
+                            name    0x152ff description
+                            types   0x176a3 @8@0:4
                             imp     0x0
                         classMethods 0x0
-                        optionalInstanceMethods 0x154e4 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_NSObject
+                        optionalInstanceMethods 0x195cc __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_NSObject
                             entsize 12
                             count   1
-                            name    0x11480 debugDescription
-                            types   0x136a3 @8@0:4
+                            name    0x152bc debugDescription
+                            types   0x176a3 @8@0:4
                             imp     0x0
                         optionalClassMethods 0x0
-                        instanceProperties 0x154f8 __OBJC_$_PROP_LIST_NSObject
+                        instanceProperties 0x195e0 __OBJC_$_PROP_LIST_NSObject
                             entsize    8
                             count      4
-                            name       0x1164b hash
-                            attributes 0x10805 TI,R
-                            name       0x11eb6 superclass
-                            attributes 0x107df T#,R
-                            name       0x114c3 description
-                            attributes 0x107ec T@"NSString",R,C
-                            name       0x11480 debugDescription
-                            attributes 0x107ec T@"NSString",R,C
+                            name       0x15487 hash
+                            attributes 0x14641 TI,R
+                            name       0x15cf2 superclass
+                            attributes 0x1461b T#,R
+                            name       0x152ff description
+                            attributes 0x14628 T@"NSString",R,C
+                            name       0x152bc debugDescription
+                            attributes 0x14628 T@"NSString",R,C
                 instanceMethods 0x0
                 classMethods 0x0
-                optionalInstanceMethods 0x1631c __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_UIAlertViewDelegate
+                optionalInstanceMethods 0x1a404 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_UIAlertViewDelegate
                     entsize 12
                     count   7
-                    name    0x1083c alertView:clickedButtonAtIndex:
-                    types   0x137d2 v16@0:4@8i12
+                    name    0x14678 alertView:clickedButtonAtIndex:
+                    types   0x177d2 v16@0:4@8i12
                     imp     0x0
-                    name    0x10a02 alertViewCancel:
-                    types   0x136b4 v12@0:4@8
+                    name    0x1483e alertViewCancel:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x11fec willPresentAlertView:
-                    types   0x136b4 v12@0:4@8
+                    name    0x15e28 willPresentAlertView:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x11560 didPresentAlertView:
-                    types   0x136b4 v12@0:4@8
+                    name    0x1539c didPresentAlertView:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x109dc alertView:willDismissWithButtonIndex:
-                    types   0x137d2 v16@0:4@8i12
+                    name    0x14818 alertView:willDismissWithButtonIndex:
+                    types   0x177d2 v16@0:4@8i12
                     imp     0x0
-                    name    0x109b7 alertView:didDismissWithButtonIndex:
-                    types   0x137d2 v16@0:4@8i12
+                    name    0x147f3 alertView:didDismissWithButtonIndex:
+                    types   0x177d2 v16@0:4@8i12
                     imp     0x0
-                    name    0x10a13 alertViewShouldEnableFirstOtherButton:
-                    types   0x13701 c12@0:4@8
+                    name    0x1484f alertViewShouldEnableFirstOtherButton:
+                    types   0x17701 c12@0:4@8
                     imp     0x0
                 optionalClassMethods 0x0
                 instanceProperties 0x0
-        ivars          0x1644c __OBJC_$_INSTANCE_VARIABLES_OMImportViewController
+        ivars          0x1a534 __OBJC_$_INSTANCE_VARIABLES_OMImportViewController
             entsize   20
             count     9
-            offset    0x16984 _OBJC_IVAR_$_OMImportViewController._source 4
-            name      0x106c0 _source
-            type      0x136e9 @"NSString"
+            offset    0x1aa6c _OBJC_IVAR_$_OMImportViewController._source 4
+            name      0x144fc _source
+            type      0x176e9 @"NSString"
             alignment 2
             size      4
-            offset    0x16988 _OBJC_IVAR_$_OMImportViewController._srcLabel 8
-            name      0x107cb _srcLabel
-            type      0x13fc6 @"UILabel"
+            offset    0x1aa70 _OBJC_IVAR_$_OMImportViewController._srcLabel 8
+            name      0x14607 _srcLabel
+            type      0x17fc6 @"UILabel"
             alignment 2
             size      4
-            offset    0x1698c _OBJC_IVAR_$_OMImportViewController._dstLabel 12
-            name      0x1073c _dstLabel
-            type      0x13fc6 @"UILabel"
+            offset    0x1aa74 _OBJC_IVAR_$_OMImportViewController._dstLabel 12
+            name      0x14578 _dstLabel
+            type      0x17fc6 @"UILabel"
             alignment 2
             size      4
-            offset    0x16994 _OBJC_IVAR_$_OMImportViewController._statusLabel 16
-            name      0x10936 _statusLabel
-            type      0x13fc6 @"UILabel"
+            offset    0x1aa7c _OBJC_IVAR_$_OMImportViewController._statusLabel 16
+            name      0x14772 _statusLabel
+            type      0x17fc6 @"UILabel"
             alignment 2
             size      4
-            offset    0x16990 _OBJC_IVAR_$_OMImportViewController._bar 20
-            name      0x106f6 _bar
-            type      0x13fd1 @"UIProgressView"
+            offset    0x1aa78 _OBJC_IVAR_$_OMImportViewController._bar 20
+            name      0x14532 _bar
+            type      0x17fd1 @"UIProgressView"
             alignment 2
             size      4
-            offset    0x16998 _OBJC_IVAR_$_OMImportViewController._pickButton 24
-            name      0x1077b _pickButton
-            type      0x13fe3 @"UIButton"
+            offset    0x1aa80 _OBJC_IVAR_$_OMImportViewController._pickButton 24
+            name      0x145b7 _pickButton
+            type      0x17fe3 @"UIButton"
             alignment 2
             size      4
-            offset    0x1699c _OBJC_IVAR_$_OMImportViewController._actionButton 28
-            name      0x1082e _actionButton
-            type      0x13fe3 @"UIButton"
+            offset    0x1aa84 _OBJC_IVAR_$_OMImportViewController._actionButton 28
+            name      0x1466a _actionButton
+            type      0x17fe3 @"UIButton"
             alignment 2
             size      4
-            offset    0x169a4 _OBJC_IVAR_$_OMImportViewController._engine 32
-            name      0x107fd _engine
-            type      0x13fef @"OMCopyEngine"
+            offset    0x1aa8c _OBJC_IVAR_$_OMImportViewController._engine 32
+            name      0x14639 _engine
+            type      0x17fef @"OMCopyEngine"
             alignment 2
             size      4
-            offset    0x169a0 _OBJC_IVAR_$_OMImportViewController._running 36
-            name      0x10910 _running
-            type      0x136e7 c
+            offset    0x1aa88 _OBJC_IVAR_$_OMImportViewController._running 36
+            name      0x1474c _running
+            type      0x176e7 c
             alignment 0
             size      1
         weakIvarLayout 0x0
-        baseProperties 0x16508 __OBJC_$_PROP_LIST_OMImportViewController
+        baseProperties 0x1a5f0 __OBJC_$_PROP_LIST_OMImportViewController
             entsize    8
             count      4
-            name       0x1164b hash
-            attributes 0x10805 TI,R
-            name       0x11eb6 superclass
-            attributes 0x107df T#,R
-            name       0x114c3 description
-            attributes 0x107ec T@"NSString",R,C
-            name       0x11480 debugDescription
-            attributes 0x107ec T@"NSString",R,C
+            name       0x15487 hash
+            attributes 0x14641 TI,R
+            name       0x15cf2 superclass
+            attributes 0x1461b T#,R
+            name       0x152ff description
+            attributes 0x14628 T@"NSString",R,C
+            name       0x152bc debugDescription
+            attributes 0x14628 T@"NSString",R,C
 Meta Class
     isa        0x0 _OBJC_METACLASS_$_NSObject
     superclass 0x0 _OBJC_METACLASS_$_UIViewController
     cache      0x0 __objc_empty_cache
     vtable     0x0
-    data       0x163a4 __OBJC_METACLASS_RO_$_OMImportViewController
+    data       0x1a48c __OBJC_METACLASS_RO_$_OMImportViewController
         flags          0x1 RO_META
         instanceStart  20
         instanceSize   20
         ivarLayout     0x0
-        name           0x13678 OMImportViewController
+        name           0x17678 OMImportViewController
         baseMethods    0x0
-        baseProtocols  0x16394 __OBJC_CLASS_PROTOCOLS_$_OMImportViewController
+        baseProtocols  0x1a47c __OBJC_CLASS_PROTOCOLS_$_OMImportViewController
             count    2
-            list[0]  0x16cac __OBJC_PROTOCOL_$_OMPathPickerDelegate
+            list[0]  0x1ad94 __OBJC_PROTOCOL_$_OMPathPickerDelegate
                 isa       0x0
-                name      0x135b5 OMPathPickerDelegate
+                name      0x175b5 OMPathPickerDelegate
                 protocols 0x0
-                instanceMethods 0x159b4 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OMPathPickerDelegate
+                instanceMethods 0x19a9c __OBJC_$_PROTOCOL_INSTANCE_METHODS_OMPathPickerDelegate
                     entsize 12
                     count   1
-                    name    0x1133e browser:didPickPath:isDirectory:
-                    types   0x13ed0 v20@0:4@8@12c16
+                    name    0x1517a browser:didPickPath:isDirectory:
+                    types   0x17ed0 v20@0:4@8@12c16
                     imp     0x0
                 classMethods 0x0
                 optionalInstanceMethods 0x0
                 optionalClassMethods 0x0
                 instanceProperties 0x0
-            list[1]  0x16ce0 __OBJC_PROTOCOL_$_UIAlertViewDelegate
+            list[1]  0x1adc8 __OBJC_PROTOCOL_$_UIAlertViewDelegate
                 isa       0x0
-                name      0x1368f UIAlertViewDelegate
-                protocols 0x16310 __OBJC_$_PROTOCOL_REFS_UIAlertViewDelegate
+                name      0x1768f UIAlertViewDelegate
+                protocols 0x1a3f8 __OBJC_$_PROTOCOL_REFS_UIAlertViewDelegate
                     count    1
-                    list[0]  0x16c44 __OBJC_PROTOCOL_$_NSObject
+                    list[0]  0x1ad2c __OBJC_PROTOCOL_$_NSObject
                         isa       0x0
-                        name      0x13590 NSObject
+                        name      0x17590 NSObject
                         protocols 0x0
-                        instanceMethods 0x153f8 __OBJC_$_PROTOCOL_INSTANCE_METHODS_NSObject
+                        instanceMethods 0x194e0 __OBJC_$_PROTOCOL_INSTANCE_METHODS_NSObject
                             entsize 12
                             count   19
-                            name    0x11882 isEqual:
-                            types   0x13701 c12@0:4@8
+                            name    0x156be isEqual:
+                            types   0x17701 c12@0:4@8
                             imp     0x0
-                            name    0x11382 class
-                            types   0x1370b #8@0:4
+                            name    0x151be class
+                            types   0x1770b #8@0:4
                             imp     0x0
-                            name    0x11bbf self
-                            types   0x136a3 @8@0:4
+                            name    0x159fb self
+                            types   0x176a3 @8@0:4
                             imp     0x0
-                            name    0x11a32 performSelector:
-                            types   0x13712 @12@0:4:8
+                            name    0x1586e performSelector:
+                            types   0x17712 @12@0:4:8
                             imp     0x0
-                            name    0x11a43 performSelector:withObject:
-                            types   0x1371c @16@0:4:8@12
+                            name    0x1587f performSelector:withObject:
+                            types   0x1771c @16@0:4:8@12
                             imp     0x0
-                            name    0x11a5f performSelector:withObject:withObject:
-                            types   0x13729 @20@0:4:8@12@16
+                            name    0x1589b performSelector:withObject:withObject:
+                            types   0x17729 @20@0:4:8@12@16
                             imp     0x0
-                            name    0x10761 isProxy
-                            types   0x136d9 c8@0:4
+                            name    0x1459d isProxy
+                            types   0x176d9 c8@0:4
                             imp     0x0
-                            name    0x1189c isKindOfClass:
-                            types   0x13739 c12@0:4#8
+                            name    0x156d8 isKindOfClass:
+                            types   0x17739 c12@0:4#8
                             imp     0x0
-                            name    0x118ab isMemberOfClass:
-                            types   0x13739 c12@0:4#8
+                            name    0x156e7 isMemberOfClass:
+                            types   0x17739 c12@0:4#8
                             imp     0x0
-                            name    0x113b4 conformsToProtocol:
-                            types   0x13701 c12@0:4@8
+                            name    0x151f0 conformsToProtocol:
+                            types   0x17701 c12@0:4@8
                             imp     0x0
-                            name    0x11b98 respondsToSelector:
-                            types   0x13743 c12@0:4:8
+                            name    0x159d4 respondsToSelector:
+                            types   0x17743 c12@0:4:8
                             imp     0x0
-                            name    0x11bac retain
-                            types   0x136a3 @8@0:4
+                            name    0x159e8 retain
+                            types   0x176a3 @8@0:4
                             imp     0x0
-                            name    0x10773 release
-                            types   0x1374d Vv8@0:4
+                            name    0x145af release
+                            types   0x1774d Vv8@0:4
                             imp     0x0
-                            name    0x112ff autorelease
-                            types   0x136a3 @8@0:4
+                            name    0x1513b autorelease
+                            types   0x176a3 @8@0:4
                             imp     0x0
-                            name    0x11bb3 retainCount
-                            types   0x13755 I8@0:4
+                            name    0x159ef retainCount
+                            types   0x17755 I8@0:4
                             imp     0x0
-                            name    0x12021 zone
-                            types   0x1375c ^{_NSZone=}8@0:4
+                            name    0x15e5d zone
+                            types   0x1775c ^{_NSZone=}8@0:4
                             imp     0x0
-                            name    0x1164b hash
-                            types   0x13755 I8@0:4
+                            name    0x15487 hash
+                            types   0x17755 I8@0:4
                             imp     0x0
-                            name    0x11eb6 superclass
-                            types   0x1370b #8@0:4
+                            name    0x15cf2 superclass
+                            types   0x1770b #8@0:4
                             imp     0x0
-                            name    0x114c3 description
-                            types   0x136a3 @8@0:4
+                            name    0x152ff description
+                            types   0x176a3 @8@0:4
                             imp     0x0
                         classMethods 0x0
-                        optionalInstanceMethods 0x154e4 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_NSObject
+                        optionalInstanceMethods 0x195cc __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_NSObject
                             entsize 12
                             count   1
-                            name    0x11480 debugDescription
-                            types   0x136a3 @8@0:4
+                            name    0x152bc debugDescription
+                            types   0x176a3 @8@0:4
                             imp     0x0
                         optionalClassMethods 0x0
-                        instanceProperties 0x154f8 __OBJC_$_PROP_LIST_NSObject
+                        instanceProperties 0x195e0 __OBJC_$_PROP_LIST_NSObject
                             entsize    8
                             count      4
-                            name       0x1164b hash
-                            attributes 0x10805 TI,R
-                            name       0x11eb6 superclass
-                            attributes 0x107df T#,R
-                            name       0x114c3 description
-                            attributes 0x107ec T@"NSString",R,C
-                            name       0x11480 debugDescription
-                            attributes 0x107ec T@"NSString",R,C
+                            name       0x15487 hash
+                            attributes 0x14641 TI,R
+                            name       0x15cf2 superclass
+                            attributes 0x1461b T#,R
+                            name       0x152ff description
+                            attributes 0x14628 T@"NSString",R,C
+                            name       0x152bc debugDescription
+                            attributes 0x14628 T@"NSString",R,C
                 instanceMethods 0x0
                 classMethods 0x0
-                optionalInstanceMethods 0x1631c __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_UIAlertViewDelegate
+                optionalInstanceMethods 0x1a404 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_UIAlertViewDelegate
                     entsize 12
                     count   7
-                    name    0x1083c alertView:clickedButtonAtIndex:
-                    types   0x137d2 v16@0:4@8i12
+                    name    0x14678 alertView:clickedButtonAtIndex:
+                    types   0x177d2 v16@0:4@8i12
                     imp     0x0
-                    name    0x10a02 alertViewCancel:
-                    types   0x136b4 v12@0:4@8
+                    name    0x1483e alertViewCancel:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x11fec willPresentAlertView:
-                    types   0x136b4 v12@0:4@8
+                    name    0x15e28 willPresentAlertView:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x11560 didPresentAlertView:
-                    types   0x136b4 v12@0:4@8
+                    name    0x1539c didPresentAlertView:
+                    types   0x176b4 v12@0:4@8
                     imp     0x0
-                    name    0x109dc alertView:willDismissWithButtonIndex:
-                    types   0x137d2 v16@0:4@8i12
+                    name    0x14818 alertView:willDismissWithButtonIndex:
+                    types   0x177d2 v16@0:4@8i12
                     imp     0x0
-                    name    0x109b7 alertView:didDismissWithButtonIndex:
-                    types   0x137d2 v16@0:4@8i12
+                    name    0x147f3 alertView:didDismissWithButtonIndex:
+                    types   0x177d2 v16@0:4@8i12
                     imp     0x0
-                    name    0x10a13 alertViewShouldEnableFirstOtherButton:
-                    types   0x13701 c12@0:4@8
+                    name    0x1484f alertViewShouldEnableFirstOtherButton:
+                    types   0x17701 c12@0:4@8
                     imp     0x0
                 optionalClassMethods 0x0
                 instanceProperties 0x0
@@ -1809,700 +1809,700 @@ Meta Class
         weakIvarLayout 0x0
         baseProperties 0x0
 Contents of (__DATA,__objc_classrefs) section
-00016830 0x0 _OBJC_CLASS_$_NSAutoreleasePool
-00016834 0x0 _OBJC_CLASS_$_NSLock
-00016838 0x0 _OBJC_CLASS_$_NSFileManager
-0001683c 0x0 _OBJC_CLASS_$_NSString
-00016840 0x0 _OBJC_CLASS_$_NSDateFormatter
-00016844 0x0 _OBJC_CLASS_$_NSDate
-00016848 0x0 _OBJC_CLASS_$_NSBundle
-0001684c 0x0 _OBJC_CLASS_$_NSProcessInfo
-00016850 0x0 _OBJC_CLASS_$_NSMutableArray
-00016854 0x0 _OBJC_CLASS_$_NSDictionary
-00016858 0x0 _OBJC_CLASS_$_NSNumber
-0001685c 0x0 _OBJC_CLASS_$_NSData
-00016860 0x169a8 _OBJC_CLASS_$_OMSettings
-00016864 0x0 _OBJC_CLASS_$_NSUserDefaults
-00016868 0x0 _OBJC_CLASS_$_NSArray
-0001686c 0x169d0 _OBJC_CLASS_$_OMRecord
-00016870 0x0 _OBJC_CLASS_$_NSMutableString
-00016874 0x169f8 _OBJC_CLASS_$_OMProbe
-00016878 0x0 _OBJC_CLASS_$_UIWindow
-0001687c 0x0 _OBJC_CLASS_$_UIScreen
-00016880 0x16a88 _OBJC_CLASS_$_OMRootViewController
-00016884 0x0 _OBJC_CLASS_$_UINavigationController
-00016888 0x0 _OBJC_CLASS_$_UITableViewCell
-0001688c 0x16c18 _OBJC_CLASS_$_OMImportViewController
-00016890 0x16bc8 _OBJC_CLASS_$_OMBrowserViewController
-00016894 0x16ac4 _OBJC_CLASS_$_OMRecordsViewController
-00016898 0x16ad8 _OBJC_CLASS_$_OMSettingsViewController
-0001689c 0x16aec _OBJC_CLASS_$_OMLogsViewController
-000168a0 0x16b00 _OBJC_CLASS_$_OMStatusViewController
-000168a4 0x0 _OBJC_CLASS_$_UIBarButtonItem
-000168a8 0x0 _OBJC_CLASS_$_UIFont
-000168ac 0x16b28 _OBJC_CLASS_$_OMTextViewController
-000168b0 0x0 _OBJC_CLASS_$_UIColor
-000168b4 0x0 _OBJC_CLASS_$_UITextView
-000168b8 0x0 _OBJC_CLASS_$_UISwitch
-000168bc 0x16b8c _OBJC_CLASS_$_OMChoiceViewController
-000168c0 0x0 _OBJC_CLASS_$_UIAlertView
-000168c4 0x0 _OBJC_CLASS_$_NSThread
-000168c8 0x0 _OBJC_CLASS_$_NSMutableDictionary
-000168cc 0x0 _OBJC_CLASS_$_UILabel
-000168d0 0x0 _OBJC_CLASS_$_UIProgressView
-000168d4 0x0 _OBJC_CLASS_$_UIButton
-000168d8 0x16bf0 _OBJC_CLASS_$_OMCopyEngine
+0001a918 0x0 _OBJC_CLASS_$_NSAutoreleasePool
+0001a91c 0x0 _OBJC_CLASS_$_NSLock
+0001a920 0x0 _OBJC_CLASS_$_NSFileManager
+0001a924 0x0 _OBJC_CLASS_$_NSString
+0001a928 0x0 _OBJC_CLASS_$_NSDateFormatter
+0001a92c 0x0 _OBJC_CLASS_$_NSDate
+0001a930 0x0 _OBJC_CLASS_$_NSBundle
+0001a934 0x0 _OBJC_CLASS_$_NSProcessInfo
+0001a938 0x0 _OBJC_CLASS_$_NSMutableArray
+0001a93c 0x0 _OBJC_CLASS_$_NSDictionary
+0001a940 0x0 _OBJC_CLASS_$_NSNumber
+0001a944 0x0 _OBJC_CLASS_$_NSData
+0001a948 0x1aa90 _OBJC_CLASS_$_OMSettings
+0001a94c 0x0 _OBJC_CLASS_$_NSUserDefaults
+0001a950 0x0 _OBJC_CLASS_$_NSArray
+0001a954 0x1aab8 _OBJC_CLASS_$_OMRecord
+0001a958 0x0 _OBJC_CLASS_$_NSMutableString
+0001a95c 0x1aae0 _OBJC_CLASS_$_OMProbe
+0001a960 0x0 _OBJC_CLASS_$_UIWindow
+0001a964 0x0 _OBJC_CLASS_$_UIScreen
+0001a968 0x1ab70 _OBJC_CLASS_$_OMRootViewController
+0001a96c 0x0 _OBJC_CLASS_$_UINavigationController
+0001a970 0x0 _OBJC_CLASS_$_UITableViewCell
+0001a974 0x1ad00 _OBJC_CLASS_$_OMImportViewController
+0001a978 0x1acb0 _OBJC_CLASS_$_OMBrowserViewController
+0001a97c 0x1abac _OBJC_CLASS_$_OMRecordsViewController
+0001a980 0x1abc0 _OBJC_CLASS_$_OMSettingsViewController
+0001a984 0x1abd4 _OBJC_CLASS_$_OMLogsViewController
+0001a988 0x1abe8 _OBJC_CLASS_$_OMStatusViewController
+0001a98c 0x0 _OBJC_CLASS_$_UIBarButtonItem
+0001a990 0x0 _OBJC_CLASS_$_UIFont
+0001a994 0x1ac10 _OBJC_CLASS_$_OMTextViewController
+0001a998 0x0 _OBJC_CLASS_$_UIColor
+0001a99c 0x0 _OBJC_CLASS_$_UITextView
+0001a9a0 0x0 _OBJC_CLASS_$_UISwitch
+0001a9a4 0x1ac74 _OBJC_CLASS_$_OMChoiceViewController
+0001a9a8 0x0 _OBJC_CLASS_$_UIAlertView
+0001a9ac 0x0 _OBJC_CLASS_$_NSThread
+0001a9b0 0x0 _OBJC_CLASS_$_NSMutableDictionary
+0001a9b4 0x0 _OBJC_CLASS_$_UILabel
+0001a9b8 0x0 _OBJC_CLASS_$_UIProgressView
+0001a9bc 0x0 _OBJC_CLASS_$_UIButton
+0001a9c0 0x1acd8 _OBJC_CLASS_$_OMCopyEngine
 Contents of (__DATA,__objc_superrefs) section
-000168dc 0x169a8 _OBJC_CLASS_$_OMSettings
-000168e0 0x16a9c _OBJC_CLASS_$_OMAppDelegate
-000168e4 0x16a88 _OBJC_CLASS_$_OMRootViewController
-000168e8 0x16ac4 _OBJC_CLASS_$_OMRecordsViewController
-000168ec 0x16aec _OBJC_CLASS_$_OMLogsViewController
-000168f0 0x16b28 _OBJC_CLASS_$_OMTextViewController
-000168f4 0x16b00 _OBJC_CLASS_$_OMStatusViewController
-000168f8 0x16ad8 _OBJC_CLASS_$_OMSettingsViewController
-000168fc 0x16b8c _OBJC_CLASS_$_OMChoiceViewController
-00016900 0x16bc8 _OBJC_CLASS_$_OMBrowserViewController
-00016904 0x16bf0 _OBJC_CLASS_$_OMCopyEngine
-00016908 0x16c18 _OBJC_CLASS_$_OMImportViewController
+0001a9c4 0x1aa90 _OBJC_CLASS_$_OMSettings
+0001a9c8 0x1ab84 _OBJC_CLASS_$_OMAppDelegate
+0001a9cc 0x1ab70 _OBJC_CLASS_$_OMRootViewController
+0001a9d0 0x1abac _OBJC_CLASS_$_OMRecordsViewController
+0001a9d4 0x1abd4 _OBJC_CLASS_$_OMLogsViewController
+0001a9d8 0x1ac10 _OBJC_CLASS_$_OMTextViewController
+0001a9dc 0x1abe8 _OBJC_CLASS_$_OMStatusViewController
+0001a9e0 0x1abc0 _OBJC_CLASS_$_OMSettingsViewController
+0001a9e4 0x1ac74 _OBJC_CLASS_$_OMChoiceViewController
+0001a9e8 0x1acb0 _OBJC_CLASS_$_OMBrowserViewController
+0001a9ec 0x1acd8 _OBJC_CLASS_$_OMCopyEngine
+0001a9f0 0x1ad00 _OBJC_CLASS_$_OMImportViewController
 Contents of (__DATA,__objc_catlist) section
 Contents of (__DATA,__objc_protolist) section
-000151ac 0x16c44 __OBJC_PROTOCOL_$_NSObject
+00019294 0x1ad2c __OBJC_PROTOCOL_$_NSObject
     isa       0x0
-    name      0x13590 NSObject
+    name      0x17590 NSObject
     protocols 0x0
-    instanceMethods 0x153f8 __OBJC_$_PROTOCOL_INSTANCE_METHODS_NSObject
+    instanceMethods 0x194e0 __OBJC_$_PROTOCOL_INSTANCE_METHODS_NSObject
         entsize 12
         count   19
-        name    0x11882 isEqual:
-        types   0x13701 c12@0:4@8
+        name    0x156be isEqual:
+        types   0x17701 c12@0:4@8
         imp     0x0
-        name    0x11382 class
-        types   0x1370b #8@0:4
+        name    0x151be class
+        types   0x1770b #8@0:4
         imp     0x0
-        name    0x11bbf self
-        types   0x136a3 @8@0:4
+        name    0x159fb self
+        types   0x176a3 @8@0:4
         imp     0x0
-        name    0x11a32 performSelector:
-        types   0x13712 @12@0:4:8
+        name    0x1586e performSelector:
+        types   0x17712 @12@0:4:8
         imp     0x0
-        name    0x11a43 performSelector:withObject:
-        types   0x1371c @16@0:4:8@12
+        name    0x1587f performSelector:withObject:
+        types   0x1771c @16@0:4:8@12
         imp     0x0
-        name    0x11a5f performSelector:withObject:withObject:
-        types   0x13729 @20@0:4:8@12@16
+        name    0x1589b performSelector:withObject:withObject:
+        types   0x17729 @20@0:4:8@12@16
         imp     0x0
-        name    0x10761 isProxy
-        types   0x136d9 c8@0:4
+        name    0x1459d isProxy
+        types   0x176d9 c8@0:4
         imp     0x0
-        name    0x1189c isKindOfClass:
-        types   0x13739 c12@0:4#8
+        name    0x156d8 isKindOfClass:
+        types   0x17739 c12@0:4#8
         imp     0x0
-        name    0x118ab isMemberOfClass:
-        types   0x13739 c12@0:4#8
+        name    0x156e7 isMemberOfClass:
+        types   0x17739 c12@0:4#8
         imp     0x0
-        name    0x113b4 conformsToProtocol:
-        types   0x13701 c12@0:4@8
+        name    0x151f0 conformsToProtocol:
+        types   0x17701 c12@0:4@8
         imp     0x0
-        name    0x11b98 respondsToSelector:
-        types   0x13743 c12@0:4:8
+        name    0x159d4 respondsToSelector:
+        types   0x17743 c12@0:4:8
         imp     0x0
-        name    0x11bac retain
-        types   0x136a3 @8@0:4
+        name    0x159e8 retain
+        types   0x176a3 @8@0:4
         imp     0x0
-        name    0x10773 release
-        types   0x1374d Vv8@0:4
+        name    0x145af release
+        types   0x1774d Vv8@0:4
         imp     0x0
-        name    0x112ff autorelease
-        types   0x136a3 @8@0:4
+        name    0x1513b autorelease
+        types   0x176a3 @8@0:4
         imp     0x0
-        name    0x11bb3 retainCount
-        types   0x13755 I8@0:4
+        name    0x159ef retainCount
+        types   0x17755 I8@0:4
         imp     0x0
-        name    0x12021 zone
-        types   0x1375c ^{_NSZone=}8@0:4
+        name    0x15e5d zone
+        types   0x1775c ^{_NSZone=}8@0:4
         imp     0x0
-        name    0x1164b hash
-        types   0x13755 I8@0:4
+        name    0x15487 hash
+        types   0x17755 I8@0:4
         imp     0x0
-        name    0x11eb6 superclass
-        types   0x1370b #8@0:4
+        name    0x15cf2 superclass
+        types   0x1770b #8@0:4
         imp     0x0
-        name    0x114c3 description
-        types   0x136a3 @8@0:4
+        name    0x152ff description
+        types   0x176a3 @8@0:4
         imp     0x0
     classMethods 0x0
-    optionalInstanceMethods 0x154e4 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_NSObject
+    optionalInstanceMethods 0x195cc __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_NSObject
         entsize 12
         count   1
-        name    0x11480 debugDescription
-        types   0x136a3 @8@0:4
+        name    0x152bc debugDescription
+        types   0x176a3 @8@0:4
         imp     0x0
     optionalClassMethods 0x0
-    instanceProperties 0x154f8 __OBJC_$_PROP_LIST_NSObject
+    instanceProperties 0x195e0 __OBJC_$_PROP_LIST_NSObject
         entsize    8
         count      4
-        name       0x1164b hash
-        attributes 0x10805 TI,R
-        name       0x11eb6 superclass
-        attributes 0x107df T#,R
-        name       0x114c3 description
-        attributes 0x107ec T@"NSString",R,C
-        name       0x11480 debugDescription
-        attributes 0x107ec T@"NSString",R,C
-000151b0 0x16c78 __OBJC_PROTOCOL_$_UIApplicationDelegate
+        name       0x15487 hash
+        attributes 0x14641 TI,R
+        name       0x15cf2 superclass
+        attributes 0x1461b T#,R
+        name       0x152ff description
+        attributes 0x14628 T@"NSString",R,C
+        name       0x152bc debugDescription
+        attributes 0x14628 T@"NSString",R,C
+00019298 0x1ad60 __OBJC_PROTOCOL_$_UIApplicationDelegate
     isa       0x0
-    name      0x1357a UIApplicationDelegate
-    protocols 0x15570 __OBJC_$_PROTOCOL_REFS_UIApplicationDelegate
+    name      0x1757a UIApplicationDelegate
+    protocols 0x19658 __OBJC_$_PROTOCOL_REFS_UIApplicationDelegate
         count    1
-        list[0]  0x16c44 __OBJC_PROTOCOL_$_NSObject
+        list[0]  0x1ad2c __OBJC_PROTOCOL_$_NSObject
             isa       0x0
-            name      0x13590 NSObject
+            name      0x17590 NSObject
             protocols 0x0
-            instanceMethods 0x153f8 __OBJC_$_PROTOCOL_INSTANCE_METHODS_NSObject
+            instanceMethods 0x194e0 __OBJC_$_PROTOCOL_INSTANCE_METHODS_NSObject
                 entsize 12
                 count   19
-                name    0x11882 isEqual:
-                types   0x13701 c12@0:4@8
+                name    0x156be isEqual:
+                types   0x17701 c12@0:4@8
                 imp     0x0
-                name    0x11382 class
-                types   0x1370b #8@0:4
+                name    0x151be class
+                types   0x1770b #8@0:4
                 imp     0x0
-                name    0x11bbf self
-                types   0x136a3 @8@0:4
+                name    0x159fb self
+                types   0x176a3 @8@0:4
                 imp     0x0
-                name    0x11a32 performSelector:
-                types   0x13712 @12@0:4:8
+                name    0x1586e performSelector:
+                types   0x17712 @12@0:4:8
                 imp     0x0
-                name    0x11a43 performSelector:withObject:
-                types   0x1371c @16@0:4:8@12
+                name    0x1587f performSelector:withObject:
+                types   0x1771c @16@0:4:8@12
                 imp     0x0
-                name    0x11a5f performSelector:withObject:withObject:
-                types   0x13729 @20@0:4:8@12@16
+                name    0x1589b performSelector:withObject:withObject:
+                types   0x17729 @20@0:4:8@12@16
                 imp     0x0
-                name    0x10761 isProxy
-                types   0x136d9 c8@0:4
+                name    0x1459d isProxy
+                types   0x176d9 c8@0:4
                 imp     0x0
-                name    0x1189c isKindOfClass:
-                types   0x13739 c12@0:4#8
+                name    0x156d8 isKindOfClass:
+                types   0x17739 c12@0:4#8
                 imp     0x0
-                name    0x118ab isMemberOfClass:
-                types   0x13739 c12@0:4#8
+                name    0x156e7 isMemberOfClass:
+                types   0x17739 c12@0:4#8
                 imp     0x0
-                name    0x113b4 conformsToProtocol:
-                types   0x13701 c12@0:4@8
+                name    0x151f0 conformsToProtocol:
+                types   0x17701 c12@0:4@8
                 imp     0x0
-                name    0x11b98 respondsToSelector:
-                types   0x13743 c12@0:4:8
+                name    0x159d4 respondsToSelector:
+                types   0x17743 c12@0:4:8
                 imp     0x0
-                name    0x11bac retain
-                types   0x136a3 @8@0:4
+                name    0x159e8 retain
+                types   0x176a3 @8@0:4
                 imp     0x0
-                name    0x10773 release
-                types   0x1374d Vv8@0:4
+                name    0x145af release
+                types   0x1774d Vv8@0:4
                 imp     0x0
-                name    0x112ff autorelease
-                types   0x136a3 @8@0:4
+                name    0x1513b autorelease
+                types   0x176a3 @8@0:4
                 imp     0x0
-                name    0x11bb3 retainCount
-                types   0x13755 I8@0:4
+                name    0x159ef retainCount
+                types   0x17755 I8@0:4
                 imp     0x0
-                name    0x12021 zone
-                types   0x1375c ^{_NSZone=}8@0:4
+                name    0x15e5d zone
+                types   0x1775c ^{_NSZone=}8@0:4
                 imp     0x0
-                name    0x1164b hash
-                types   0x13755 I8@0:4
+                name    0x15487 hash
+                types   0x17755 I8@0:4
                 imp     0x0
-                name    0x11eb6 superclass
-                types   0x1370b #8@0:4
+                name    0x15cf2 superclass
+                types   0x1770b #8@0:4
                 imp     0x0
-                name    0x114c3 description
-                types   0x136a3 @8@0:4
+                name    0x152ff description
+                types   0x176a3 @8@0:4
                 imp     0x0
             classMethods 0x0
-            optionalInstanceMethods 0x154e4 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_NSObject
+            optionalInstanceMethods 0x195cc __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_NSObject
                 entsize 12
                 count   1
-                name    0x11480 debugDescription
-                types   0x136a3 @8@0:4
+                name    0x152bc debugDescription
+                types   0x176a3 @8@0:4
                 imp     0x0
             optionalClassMethods 0x0
-            instanceProperties 0x154f8 __OBJC_$_PROP_LIST_NSObject
+            instanceProperties 0x195e0 __OBJC_$_PROP_LIST_NSObject
                 entsize    8
                 count      4
-                name       0x1164b hash
-                attributes 0x10805 TI,R
-                name       0x11eb6 superclass
-                attributes 0x107df T#,R
-                name       0x114c3 description
-                attributes 0x107ec T@"NSString",R,C
-                name       0x11480 debugDescription
-                attributes 0x107ec T@"NSString",R,C
+                name       0x15487 hash
+                attributes 0x14641 TI,R
+                name       0x15cf2 superclass
+                attributes 0x1461b T#,R
+                name       0x152ff description
+                attributes 0x14628 T@"NSString",R,C
+                name       0x152bc debugDescription
+                attributes 0x14628 T@"NSString",R,C
     instanceMethods 0x0
     classMethods 0x0
-    optionalInstanceMethods 0x1557c __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_UIApplicationDelegate
+    optionalInstanceMethods 0x19664 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_UIApplicationDelegate
         entsize 12
         count   47
-        name    0x1118c applicationDidFinishLaunching:
-        types   0x136b4 v12@0:4@8
+        name    0x14fc8 applicationDidFinishLaunching:
+        types   0x176b4 v12@0:4@8
         imp     0x0
-        name    0x11125 application:willFinishLaunchingWithOptions:
-        types   0x13792 c16@0:4@8@12
+        name    0x14f61 application:willFinishLaunchingWithOptions:
+        types   0x17792 c16@0:4@8@12
         imp     0x0
-        name    0x10b79 application:didFinishLaunchingWithOptions:
-        types   0x13792 c16@0:4@8@12
+        name    0x149b5 application:didFinishLaunchingWithOptions:
+        types   0x17792 c16@0:4@8@12
         imp     0x0
-        name    0x11151 applicationDidBecomeActive:
-        types   0x136b4 v12@0:4@8
+        name    0x14f8d applicationDidBecomeActive:
+        types   0x176b4 v12@0:4@8
         imp     0x0
-        name    0x11279 applicationWillResignActive:
-        types   0x136b4 v12@0:4@8
+        name    0x150b5 applicationWillResignActive:
+        types   0x176b4 v12@0:4@8
         imp     0x0
-        name    0x10e6d application:handleOpenURL:
-        types   0x13792 c16@0:4@8@12
+        name    0x14ca9 application:handleOpenURL:
+        types   0x17792 c16@0:4@8@12
         imp     0x0
-        name    0x10ed7 application:openURL:sourceApplication:annotation:
-        types   0x1379f c24@0:4@8@12@16@20
+        name    0x14d13 application:openURL:sourceApplication:annotation:
+        types   0x1779f c24@0:4@8@12@16@20
         imp     0x0
-        name    0x10eba application:openURL:options:
-        types   0x137b2 c20@0:4@8@12@16
+        name    0x14cf6 application:openURL:options:
+        types   0x177b2 c20@0:4@8@12@16
         imp     0x0
-        name    0x111ab applicationDidReceiveMemoryWarning:
-        types   0x136b4 v12@0:4@8
+        name    0x14fe7 applicationDidReceiveMemoryWarning:
+        types   0x176b4 v12@0:4@8
         imp     0x0
-        name    0x11296 applicationWillTerminate:
-        types   0x136b4 v12@0:4@8
+        name    0x150d2 applicationWillTerminate:
+        types   0x176b4 v12@0:4@8
         imp     0x0
-        name    0x11257 applicationSignificantTimeChange:
-        types   0x136b4 v12@0:4@8
+        name    0x15093 applicationSignificantTimeChange:
+        types   0x176b4 v12@0:4@8
         imp     0x0
-        name    0x11092 application:willChangeStatusBarOrientation:duration:
-        types   0x137c2 v24@0:4@8i12d16
+        name    0x14ece application:willChangeStatusBarOrientation:duration:
+        types   0x177c2 v24@0:4@8i12d16
         imp     0x0
-        name    0x10aa8 application:didChangeStatusBarOrientation:
-        types   0x137d2 v16@0:4@8i12
+        name    0x148e4 application:didChangeStatusBarOrientation:
+        types   0x177d2 v16@0:4@8i12
         imp     0x0
-        name    0x1106c application:willChangeStatusBarFrame:
-        types   0x137df v28@0:4@8{CGRect={CGPoint=ff}{CGSize=ff}}12
+        name    0x14ea8 application:willChangeStatusBarFrame:
+        types   0x177df v28@0:4@8{CGRect={CGPoint=ff}{CGSize=ff}}12
         imp     0x0
-        name    0x10a83 application:didChangeStatusBarFrame:
-        types   0x137df v28@0:4@8{CGRect={CGPoint=ff}{CGSize=ff}}12
+        name    0x148bf application:didChangeStatusBarFrame:
+        types   0x177df v28@0:4@8{CGRect={CGPoint=ff}{CGSize=ff}}12
         imp     0x0
-        name    0x10c76 application:didRegisterUserNotificationSettings:
-        types   0x1380b v16@0:4@8@12
+        name    0x14ab2 application:didRegisterUserNotificationSettings:
+        types   0x1780b v16@0:4@8@12
         imp     0x0
-        name    0x10c38 application:didRegisterForRemoteNotificationsWithDeviceToken:
-        types   0x1380b v16@0:4@8@12
+        name    0x14a74 application:didRegisterForRemoteNotificationsWithDeviceToken:
+        types   0x1780b v16@0:4@8@12
         imp     0x0
-        name    0x10b3b application:didFailToRegisterForRemoteNotificationsWithError:
-        types   0x1380b v16@0:4@8@12
+        name    0x14977 application:didFailToRegisterForRemoteNotificationsWithError:
+        types   0x1780b v16@0:4@8@12
         imp     0x0
-        name    0x10bcd application:didReceiveRemoteNotification:
-        types   0x1380b v16@0:4@8@12
+        name    0x14a09 application:didReceiveRemoteNotification:
+        types   0x1780b v16@0:4@8@12
         imp     0x0
-        name    0x10ba4 application:didReceiveLocalNotification:
-        types   0x1380b v16@0:4@8@12
+        name    0x149e0 application:didReceiveLocalNotification:
+        types   0x1780b v16@0:4@8@12
         imp     0x0
-        name    0x10cca application:handleActionWithIdentifier:forLocalNotification:completionHandler:
-        types   0x13818 v24@0:4@8@12@16@?20
+        name    0x14b06 application:handleActionWithIdentifier:forLocalNotification:completionHandler:
+        types   0x17818 v24@0:4@8@12@16@?20
         imp     0x0
-        name    0x10dc9 application:handleActionWithIdentifier:forRemoteNotification:withResponseInfo:completionHandler:
-        types   0x1382c v28@0:4@8@12@16@20@?24
+        name    0x14c05 application:handleActionWithIdentifier:forRemoteNotification:withResponseInfo:completionHandler:
+        types   0x1782c v28@0:4@8@12@16@20@?24
         imp     0x0
-        name    0x10d79 application:handleActionWithIdentifier:forRemoteNotification:completionHandler:
-        types   0x13818 v24@0:4@8@12@16@?20
+        name    0x14bb5 application:handleActionWithIdentifier:forRemoteNotification:completionHandler:
+        types   0x17818 v24@0:4@8@12@16@?20
         imp     0x0
-        name    0x10d19 application:handleActionWithIdentifier:forLocalNotification:withResponseInfo:completionHandler:
-        types   0x1382c v28@0:4@8@12@16@20@?24
+        name    0x14b55 application:handleActionWithIdentifier:forLocalNotification:withResponseInfo:completionHandler:
+        types   0x1782c v28@0:4@8@12@16@20@?24
         imp     0x0
-        name    0x10bf7 application:didReceiveRemoteNotification:fetchCompletionHandler:
-        types   0x13843 v20@0:4@8@12@?16
+        name    0x14a33 application:didReceiveRemoteNotification:fetchCompletionHandler:
+        types   0x17843 v20@0:4@8@12@?16
         imp     0x0
-        name    0x10f45 application:performFetchWithCompletionHandler:
-        types   0x13854 v16@0:4@8@?12
+        name    0x14d81 application:performFetchWithCompletionHandler:
+        types   0x17854 v16@0:4@8@?12
         imp     0x0
-        name    0x10f09 application:performActionForShortcutItem:completionHandler:
-        types   0x13843 v20@0:4@8@12@?16
+        name    0x14d45 application:performActionForShortcutItem:completionHandler:
+        types   0x17843 v20@0:4@8@12@?16
         imp     0x0
-        name    0x10e2a application:handleEventsForBackgroundURLSession:completionHandler:
-        types   0x13843 v20@0:4@8@12@?16
+        name    0x14c66 application:handleEventsForBackgroundURLSession:completionHandler:
+        types   0x17843 v20@0:4@8@12@?16
         imp     0x0
-        name    0x10e88 application:handleWatchKitExtensionRequest:reply:
-        types   0x13843 v20@0:4@8@12@?16
+        name    0x14cc4 application:handleWatchKitExtensionRequest:reply:
+        types   0x17843 v20@0:4@8@12@?16
         imp     0x0
-        name    0x1122a applicationShouldRequestHealthAuthorization:
-        types   0x136b4 v12@0:4@8
+        name    0x15066 applicationShouldRequestHealthAuthorization:
+        types   0x176b4 v12@0:4@8
         imp     0x0
-        name    0x1116d applicationDidEnterBackground:
-        types   0x136b4 v12@0:4@8
+        name    0x14fa9 applicationDidEnterBackground:
+        types   0x176b4 v12@0:4@8
         imp     0x0
-        name    0x10866 applicationWillEnterForeground:
-        types   0x136b4 v12@0:4@8
+        name    0x146a2 applicationWillEnterForeground:
+        types   0x176b4 v12@0:4@8
         imp     0x0
-        name    0x111fb applicationProtectedDataWillBecomeUnavailable:
-        types   0x136b4 v12@0:4@8
+        name    0x15037 applicationProtectedDataWillBecomeUnavailable:
+        types   0x176b4 v12@0:4@8
         imp     0x0
-        name    0x111cf applicationProtectedDataDidBecomeAvailable:
-        types   0x136b4 v12@0:4@8
+        name    0x1500b applicationProtectedDataDidBecomeAvailable:
+        types   0x176b4 v12@0:4@8
         imp     0x0
-        name    0x10ff8 application:supportedInterfaceOrientationsForWindow:
-        types   0x13862 I16@0:4@8@12
+        name    0x14e34 application:supportedInterfaceOrientationsForWindow:
+        types   0x17862 I16@0:4@8@12
         imp     0x0
-        name    0x10f74 application:shouldAllowExtensionPointIdentifier:
-        types   0x13792 c16@0:4@8@12
+        name    0x14db0 application:shouldAllowExtensionPointIdentifier:
+        types   0x17792 c16@0:4@8@12
         imp     0x0
-        name    0x1102d application:viewControllerWithRestorationIdentifierPath:coder:
-        types   0x1386f @20@0:4@8@12@16
+        name    0x14e69 application:viewControllerWithRestorationIdentifierPath:coder:
+        types   0x1786f @20@0:4@8@12@16
         imp     0x0
-        name    0x10fd0 application:shouldSaveApplicationState:
-        types   0x13792 c16@0:4@8@12
+        name    0x14e0c application:shouldSaveApplicationState:
+        types   0x17792 c16@0:4@8@12
         imp     0x0
-        name    0x10fa5 application:shouldRestoreApplicationState:
-        types   0x13792 c16@0:4@8@12
+        name    0x14de1 application:shouldRestoreApplicationState:
+        types   0x17792 c16@0:4@8@12
         imp     0x0
-        name    0x110f5 application:willEncodeRestorableStateWithCoder:
-        types   0x1380b v16@0:4@8@12
+        name    0x14f31 application:willEncodeRestorableStateWithCoder:
+        types   0x1780b v16@0:4@8@12
         imp     0x0
-        name    0x10ad3 application:didDecodeRestorableStateWithCoder:
-        types   0x1380b v16@0:4@8@12
+        name    0x1490f application:didDecodeRestorableStateWithCoder:
+        types   0x1780b v16@0:4@8@12
         imp     0x0
-        name    0x110c7 application:willContinueUserActivityWithType:
-        types   0x13792 c16@0:4@8@12
+        name    0x14f03 application:willContinueUserActivityWithType:
+        types   0x17792 c16@0:4@8@12
         imp     0x0
-        name    0x10a4e application:continueUserActivity:restorationHandler:
-        types   0x1387f c20@0:4@8@12@?16
+        name    0x1488a application:continueUserActivity:restorationHandler:
+        types   0x1787f c20@0:4@8@12@?16
         imp     0x0
-        name    0x10b02 application:didFailToContinueUserActivityWithType:error:
-        types   0x13890 v20@0:4@8@12@16
+        name    0x1493e application:didFailToContinueUserActivityWithType:error:
+        types   0x17890 v20@0:4@8@12@16
         imp     0x0
-        name    0x10ca7 application:didUpdateUserActivity:
-        types   0x1380b v16@0:4@8@12
+        name    0x14ae3 application:didUpdateUserActivity:
+        types   0x1780b v16@0:4@8@12
         imp     0x0
-        name    0x12002 window
-        types   0x136a3 @8@0:4
+        name    0x15e3e window
+        types   0x176a3 @8@0:4
         imp     0x0
-        name    0x11d52 setWindow:
-        types   0x136b4 v12@0:4@8
+        name    0x15b8e setWindow:
+        types   0x176b4 v12@0:4@8
         imp     0x0
     optionalClassMethods 0x0
-    instanceProperties 0x157b8 __OBJC_$_PROP_LIST_UIApplicationDelegate
+    instanceProperties 0x198a0 __OBJC_$_PROP_LIST_UIApplicationDelegate
         entsize    8
         count      1
-        name       0x12002 window
-        attributes 0x106af T@"UIWindow",&,N
-000151b4 0x16cac __OBJC_PROTOCOL_$_OMPathPickerDelegate
+        name       0x15e3e window
+        attributes 0x144eb T@"UIWindow",&,N
+0001929c 0x1ad94 __OBJC_PROTOCOL_$_OMPathPickerDelegate
     isa       0x0
-    name      0x135b5 OMPathPickerDelegate
+    name      0x175b5 OMPathPickerDelegate
     protocols 0x0
-    instanceMethods 0x159b4 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OMPathPickerDelegate
+    instanceMethods 0x19a9c __OBJC_$_PROTOCOL_INSTANCE_METHODS_OMPathPickerDelegate
         entsize 12
         count   1
-        name    0x1133e browser:didPickPath:isDirectory:
-        types   0x13ed0 v20@0:4@8@12c16
+        name    0x1517a browser:didPickPath:isDirectory:
+        types   0x17ed0 v20@0:4@8@12c16
         imp     0x0
     classMethods 0x0
     optionalInstanceMethods 0x0
     optionalClassMethods 0x0
     instanceProperties 0x0
-000151b8 0x16ce0 __OBJC_PROTOCOL_$_UIAlertViewDelegate
+000192a0 0x1adc8 __OBJC_PROTOCOL_$_UIAlertViewDelegate
     isa       0x0
-    name      0x1368f UIAlertViewDelegate
-    protocols 0x16310 __OBJC_$_PROTOCOL_REFS_UIAlertViewDelegate
+    name      0x1768f UIAlertViewDelegate
+    protocols 0x1a3f8 __OBJC_$_PROTOCOL_REFS_UIAlertViewDelegate
         count    1
-        list[0]  0x16c44 __OBJC_PROTOCOL_$_NSObject
+        list[0]  0x1ad2c __OBJC_PROTOCOL_$_NSObject
             isa       0x0
-            name      0x13590 NSObject
+            name      0x17590 NSObject
             protocols 0x0
-            instanceMethods 0x153f8 __OBJC_$_PROTOCOL_INSTANCE_METHODS_NSObject
+            instanceMethods 0x194e0 __OBJC_$_PROTOCOL_INSTANCE_METHODS_NSObject
                 entsize 12
                 count   19
-                name    0x11882 isEqual:
-                types   0x13701 c12@0:4@8
+                name    0x156be isEqual:
+                types   0x17701 c12@0:4@8
                 imp     0x0
-                name    0x11382 class
-                types   0x1370b #8@0:4
+                name    0x151be class
+                types   0x1770b #8@0:4
                 imp     0x0
-                name    0x11bbf self
-                types   0x136a3 @8@0:4
+                name    0x159fb self
+                types   0x176a3 @8@0:4
                 imp     0x0
-                name    0x11a32 performSelector:
-                types   0x13712 @12@0:4:8
+                name    0x1586e performSelector:
+                types   0x17712 @12@0:4:8
                 imp     0x0
-                name    0x11a43 performSelector:withObject:
-                types   0x1371c @16@0:4:8@12
+                name    0x1587f performSelector:withObject:
+                types   0x1771c @16@0:4:8@12
                 imp     0x0
-                name    0x11a5f performSelector:withObject:withObject:
-                types   0x13729 @20@0:4:8@12@16
+                name    0x1589b performSelector:withObject:withObject:
+                types   0x17729 @20@0:4:8@12@16
                 imp     0x0
-                name    0x10761 isProxy
-                types   0x136d9 c8@0:4
+                name    0x1459d isProxy
+                types   0x176d9 c8@0:4
                 imp     0x0
-                name    0x1189c isKindOfClass:
-                types   0x13739 c12@0:4#8
+                name    0x156d8 isKindOfClass:
+                types   0x17739 c12@0:4#8
                 imp     0x0
-                name    0x118ab isMemberOfClass:
-                types   0x13739 c12@0:4#8
+                name    0x156e7 isMemberOfClass:
+                types   0x17739 c12@0:4#8
                 imp     0x0
-                name    0x113b4 conformsToProtocol:
-                types   0x13701 c12@0:4@8
+                name    0x151f0 conformsToProtocol:
+                types   0x17701 c12@0:4@8
                 imp     0x0
-                name    0x11b98 respondsToSelector:
-                types   0x13743 c12@0:4:8
+                name    0x159d4 respondsToSelector:
+                types   0x17743 c12@0:4:8
                 imp     0x0
-                name    0x11bac retain
-                types   0x136a3 @8@0:4
+                name    0x159e8 retain
+                types   0x176a3 @8@0:4
                 imp     0x0
-                name    0x10773 release
-                types   0x1374d Vv8@0:4
+                name    0x145af release
+                types   0x1774d Vv8@0:4
                 imp     0x0
-                name    0x112ff autorelease
-                types   0x136a3 @8@0:4
+                name    0x1513b autorelease
+                types   0x176a3 @8@0:4
                 imp     0x0
-                name    0x11bb3 retainCount
-                types   0x13755 I8@0:4
+                name    0x159ef retainCount
+                types   0x17755 I8@0:4
                 imp     0x0
-                name    0x12021 zone
-                types   0x1375c ^{_NSZone=}8@0:4
+                name    0x15e5d zone
+                types   0x1775c ^{_NSZone=}8@0:4
                 imp     0x0
-                name    0x1164b hash
-                types   0x13755 I8@0:4
+                name    0x15487 hash
+                types   0x17755 I8@0:4
                 imp     0x0
-                name    0x11eb6 superclass
-                types   0x1370b #8@0:4
+                name    0x15cf2 superclass
+                types   0x1770b #8@0:4
                 imp     0x0
-                name    0x114c3 description
-                types   0x136a3 @8@0:4
+                name    0x152ff description
+                types   0x176a3 @8@0:4
                 imp     0x0
             classMethods 0x0
-            optionalInstanceMethods 0x154e4 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_NSObject
+            optionalInstanceMethods 0x195cc __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_NSObject
                 entsize 12
                 count   1
-                name    0x11480 debugDescription
-                types   0x136a3 @8@0:4
+                name    0x152bc debugDescription
+                types   0x176a3 @8@0:4
                 imp     0x0
             optionalClassMethods 0x0
-            instanceProperties 0x154f8 __OBJC_$_PROP_LIST_NSObject
+            instanceProperties 0x195e0 __OBJC_$_PROP_LIST_NSObject
                 entsize    8
                 count      4
-                name       0x1164b hash
-                attributes 0x10805 TI,R
-                name       0x11eb6 superclass
-                attributes 0x107df T#,R
-                name       0x114c3 description
-                attributes 0x107ec T@"NSString",R,C
-                name       0x11480 debugDescription
-                attributes 0x107ec T@"NSString",R,C
+                name       0x15487 hash
+                attributes 0x14641 TI,R
+                name       0x15cf2 superclass
+                attributes 0x1461b T#,R
+                name       0x152ff description
+                attributes 0x14628 T@"NSString",R,C
+                name       0x152bc debugDescription
+                attributes 0x14628 T@"NSString",R,C
     instanceMethods 0x0
     classMethods 0x0
-    optionalInstanceMethods 0x1631c __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_UIAlertViewDelegate
+    optionalInstanceMethods 0x1a404 __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_UIAlertViewDelegate
         entsize 12
         count   7
-        name    0x1083c alertView:clickedButtonAtIndex:
-        types   0x137d2 v16@0:4@8i12
+        name    0x14678 alertView:clickedButtonAtIndex:
+        types   0x177d2 v16@0:4@8i12
         imp     0x0
-        name    0x10a02 alertViewCancel:
-        types   0x136b4 v12@0:4@8
+        name    0x1483e alertViewCancel:
+        types   0x176b4 v12@0:4@8
         imp     0x0
-        name    0x11fec willPresentAlertView:
-        types   0x136b4 v12@0:4@8
+        name    0x15e28 willPresentAlertView:
+        types   0x176b4 v12@0:4@8
         imp     0x0
-        name    0x11560 didPresentAlertView:
-        types   0x136b4 v12@0:4@8
+        name    0x1539c didPresentAlertView:
+        types   0x176b4 v12@0:4@8
         imp     0x0
-        name    0x109dc alertView:willDismissWithButtonIndex:
-        types   0x137d2 v16@0:4@8i12
+        name    0x14818 alertView:willDismissWithButtonIndex:
+        types   0x177d2 v16@0:4@8i12
         imp     0x0
-        name    0x109b7 alertView:didDismissWithButtonIndex:
-        types   0x137d2 v16@0:4@8i12
+        name    0x147f3 alertView:didDismissWithButtonIndex:
+        types   0x177d2 v16@0:4@8i12
         imp     0x0
-        name    0x10a13 alertViewShouldEnableFirstOtherButton:
-        types   0x13701 c12@0:4@8
+        name    0x1484f alertViewShouldEnableFirstOtherButton:
+        types   0x17701 c12@0:4@8
         imp     0x0
     optionalClassMethods 0x0
     instanceProperties 0x0
 Contents of (__DATA,__objc_selrefs) section
-    0x106e3 UTF8String
-    0x10972 addObject:
-    0x1097d addRecord:
-    0x10988 addSubview:
-    0x10994 addTarget:action:forControlEvents:
-    0x106fb all
-    0x10a3a alloc
-    0x10a40 appendFormat:
-    0x112b0 array
-    0x10709 arrayWithArray:
-    0x112b6 arrayWithContentsOfFile:
-    0x112cf arrayWithObjects:
-    0x112e1 attributesOfItemAtPath:error:
-    0x112ff autorelease
-    0x1130b beginCopy
-    0x11315 boldSystemFontOfSize:
-    0x1132b boolForKey:
-    0x11337 bounds
-    0x1133e browser:didPickPath:isDirectory:
-    0x1135f bundleIdentifier
-    0x11370 bundlePath
-    0x1088f buttonWithType:
-    0x1137b cancel
-    0x11391 clearColor
-    0x1139c compare:
-    0x1071e conflictPicked:
-    0x113a5 conflictTitle:
-    0x113c8 contentsOfDirectoryAtPath:error:
-    0x113e9 copy
-    0x113ee count
-    0x113f4 countByEnumeratingWithState:objects:count:
-    0x1141f createDirectoryAtPath:withIntermediateDirectories:attributes:error:
-    0x11463 dataWithContentsOfFile:
-    0x1147b date
-    0x108a8 dealloc
-    0x11491 defaultManager
-    0x114a0 dequeueReusableCellWithIdentifier:
-    0x114cf deselectRowAtIndexPath:animated:
-    0x10734 destDir
-    0x114f0 detachNewThreadSelector:toTarget:withObject:
-    0x108b9 detailTextLabel
-    0x1151d dictionary
-    0x11528 dictionaryWithDictionary:
-    0x11542 dictionaryWithObjectsAndKeys:
-    0x11575 dismissViewControllerAnimated:completion:
-    0x1159f engineDone:
-    0x10746 engineProgress:
-    0x115ab fileExistsAtPath:
-    0x115bd fileExistsAtPath:isDirectory:
-    0x115db fileSystemRepresentation
-    0x108d0 finish:
-    0x115f4 font
-    0x115f9 fontWithName:size:
-    0x1160c frame
-    0x11612 goUp
-    0x11617 groupTableViewBackgroundColor
-    0x11635 hasPrefix:
-    0x11640 hasSuffix:
-    0x11650 infoDictionary
-    0x1165f init
-    0x11664 initWithBarButtonSystemItem:target:action:
-    0x1168f initWithData:encoding:
-    0x116a6 initWithFormat:arguments:
-    0x116c0 initWithFrame:
-    0x116cf initWithNibName:bundle:
-    0x116e7 initWithPath:directoryMode:delegate:
-    0x1170c initWithRootViewController:
-    0x11728 initWithSource:destDir:verify:conflict:target:progress:done:
-    0x11765 initWithSourcePath:
-    0x11779 initWithStyle:
-    0x11788 initWithStyle:reuseIdentifier:
-    0x117a7 initWithTitle:message:delegate:cancelButtonTitle:otherButtonTitles:
-    0x117eb initWithTitle:options:selected:target:action:
-    0x11819 initWithTitle:style:target:action:
-    0x1183c initWithTitle:text:
-    0x11850 insertObject:atIndex:
-    0x11866 integerForKey:
-    0x11875 integerValue
-    0x1188b isEqualToString:
-    0x118bc isOn
-    0x118c1 lastPathComponent
-    0x118d3 length
-    0x108e6 loadDir
-    0x118da localizedCaseInsensitiveCompare:
-    0x118fb localizedDescription
-    0x11910 lock
-    0x11915 longLongValue
-    0x11923 mainBundle
-    0x1192e mainScreen
-    0x11939 makeKeyAndVisible
-    0x1194b nameConflict
-    0x11958 navigationBar
-    0x11966 navigationController
-    0x1197b navigationItem
-    0x119a7 numberWithInteger:
-    0x119ba numberWithLongLong:
-    0x119ce numberWithUnsignedLongLong:
-    0x119ea objectAtIndex:
-    0x119f9 objectForKey:
-    0x11a07 operatingSystemVersionString
-    0x11a24 pathExtension
-    0x11a43 performSelector:withObject:
-    0x11a86 performSelectorOnMainThread:withObject:waitUntilDone:
-    0x11abc pickCurrentDir
-    0x11acb pickSource
-    0x11ad6 popViewControllerAnimated:
-    0x11af1 postProgress:
-    0x11aff presentViewController:animated:completion:
-    0x11b2a probeOne:
-    0x11b34 processInfo
-    0x11b40 pushViewController:animated:
-    0x10773 release
-    0x11b5d reload
-    0x11b64 reloadData
-    0x11b6f removeItemAtPath:error:
-    0x11b87 removeLastObject
-    0x11b98 respondsToSelector:
-    0x11bac retain
-    0x108f7 row
-    0x10787 run
-    0x10908 section
-    0x11bc4 setAccessoryType:
-    0x11bd6 setAccessoryView:
-    0x11be8 setAutoresizingMask:
-    0x11bfd setBackgroundColor:
-    0x11c11 setBarStyle:
-    0x10791 setBool:forKey:
-    0x11c1e setDateFormat:
-    0x11c2d setDestDir:
-    0x11c39 setEditable:
-    0x11c46 setEnabled:
-    0x11c52 setFont:
-    0x11c5b setFrame:
-    0x11c65 setInteger:forKey:
-    0x11c78 setLeftBarButtonItem:
-    0x11c8e setNameConflict:
-    0x11c9f setNumberOfLines:
-    0x11cb1 setObject:forKey:
-    0x11cc3 setOn:
-    0x11cca setProgress:
-    0x11cd7 setRightBarButtonItem:
-    0x11cee setRootViewController:
-    0x11d05 setSelectionStyle:
-    0x10919 setTag:
-    0x11d18 setText:
-    0x11d21 setTitle:
-    0x11d2b setTitle:forState:
-    0x11d3e setVerifyAfterCopy:
-    0x11d5d shared
-    0x11d64 show
-    0x11d69 sortedArrayUsingFunction:context:
-    0x11d8b sortedArrayUsingSelector:
-    0x11da5 standardUserDefaults
-    0x11dba start
-    0x11dc0 startOrCancel
-    0x11dce string
-    0x107ab stringByAppendingPathComponent:
-    0x11dd5 stringByAppendingString:
-    0x11dee stringByDeletingLastPathComponent
-    0x11e10 stringByDeletingPathExtension
-    0x11e2e stringByStandardizingPath
-    0x11e48 stringForKey:
-    0x10926 stringFromDate:
-    0x11e56 stringWithCapacity:
-    0x11e6a stringWithFormat:
-    0x11e7c stringWithUTF8String:
-    0x11e92 subdataWithRange:
-    0x11ea4 substringToIndex:
-    0x11ec1 synchronize
-    0x11ecd systemFontOfSize:
-    0x11edf tableView
-    0x107d5 tag
-    0x11f94 textLabel
-    0x11f9e title
-    0x11fa4 unlock
-    0x11fab unsignedLongLongValue
-    0x10943 verifyAfterCopy
-    0x11fc1 verifyToggled:
-    0x11fd0 view
-    0x11fd5 viewDidLoad
-    0x11fe1 whiteColor
-    0x12009 writeToFile:atomically:
+    0x1451f UTF8String
+    0x147ae addObject:
+    0x147b9 addRecord:
+    0x147c4 addSubview:
+    0x147d0 addTarget:action:forControlEvents:
+    0x14537 all
+    0x14876 alloc
+    0x1487c appendFormat:
+    0x150ec array
+    0x14545 arrayWithArray:
+    0x150f2 arrayWithContentsOfFile:
+    0x1510b arrayWithObjects:
+    0x1511d attributesOfItemAtPath:error:
+    0x1513b autorelease
+    0x15147 beginCopy
+    0x15151 boldSystemFontOfSize:
+    0x15167 boolForKey:
+    0x15173 bounds
+    0x1517a browser:didPickPath:isDirectory:
+    0x1519b bundleIdentifier
+    0x151ac bundlePath
+    0x146cb buttonWithType:
+    0x151b7 cancel
+    0x151cd clearColor
+    0x151d8 compare:
+    0x1455a conflictPicked:
+    0x151e1 conflictTitle:
+    0x15204 contentsOfDirectoryAtPath:error:
+    0x15225 copy
+    0x1522a count
+    0x15230 countByEnumeratingWithState:objects:count:
+    0x1525b createDirectoryAtPath:withIntermediateDirectories:attributes:error:
+    0x1529f dataWithContentsOfFile:
+    0x152b7 date
+    0x146e4 dealloc
+    0x152cd defaultManager
+    0x152dc dequeueReusableCellWithIdentifier:
+    0x1530b deselectRowAtIndexPath:animated:
+    0x14570 destDir
+    0x1532c detachNewThreadSelector:toTarget:withObject:
+    0x146f5 detailTextLabel
+    0x15359 dictionary
+    0x15364 dictionaryWithDictionary:
+    0x1537e dictionaryWithObjectsAndKeys:
+    0x153b1 dismissViewControllerAnimated:completion:
+    0x153db engineDone:
+    0x14582 engineProgress:
+    0x153e7 fileExistsAtPath:
+    0x153f9 fileExistsAtPath:isDirectory:
+    0x15417 fileSystemRepresentation
+    0x1470c finish:
+    0x15430 font
+    0x15435 fontWithName:size:
+    0x15448 frame
+    0x1544e goUp
+    0x15453 groupTableViewBackgroundColor
+    0x15471 hasPrefix:
+    0x1547c hasSuffix:
+    0x1548c infoDictionary
+    0x1549b init
+    0x154a0 initWithBarButtonSystemItem:target:action:
+    0x154cb initWithData:encoding:
+    0x154e2 initWithFormat:arguments:
+    0x154fc initWithFrame:
+    0x1550b initWithNibName:bundle:
+    0x15523 initWithPath:directoryMode:delegate:
+    0x15548 initWithRootViewController:
+    0x15564 initWithSource:destDir:verify:conflict:target:progress:done:
+    0x155a1 initWithSourcePath:
+    0x155b5 initWithStyle:
+    0x155c4 initWithStyle:reuseIdentifier:
+    0x155e3 initWithTitle:message:delegate:cancelButtonTitle:otherButtonTitles:
+    0x15627 initWithTitle:options:selected:target:action:
+    0x15655 initWithTitle:style:target:action:
+    0x15678 initWithTitle:text:
+    0x1568c insertObject:atIndex:
+    0x156a2 integerForKey:
+    0x156b1 integerValue
+    0x156c7 isEqualToString:
+    0x156f8 isOn
+    0x156fd lastPathComponent
+    0x1570f length
+    0x14722 loadDir
+    0x15716 localizedCaseInsensitiveCompare:
+    0x15737 localizedDescription
+    0x1574c lock
+    0x15751 longLongValue
+    0x1575f mainBundle
+    0x1576a mainScreen
+    0x15775 makeKeyAndVisible
+    0x15787 nameConflict
+    0x15794 navigationBar
+    0x157a2 navigationController
+    0x157b7 navigationItem
+    0x157e3 numberWithInteger:
+    0x157f6 numberWithLongLong:
+    0x1580a numberWithUnsignedLongLong:
+    0x15826 objectAtIndex:
+    0x15835 objectForKey:
+    0x15843 operatingSystemVersionString
+    0x15860 pathExtension
+    0x1587f performSelector:withObject:
+    0x158c2 performSelectorOnMainThread:withObject:waitUntilDone:
+    0x158f8 pickCurrentDir
+    0x15907 pickSource
+    0x15912 popViewControllerAnimated:
+    0x1592d postProgress:
+    0x1593b presentViewController:animated:completion:
+    0x15966 probeOne:
+    0x15970 processInfo
+    0x1597c pushViewController:animated:
+    0x145af release
+    0x15999 reload
+    0x159a0 reloadData
+    0x159ab removeItemAtPath:error:
+    0x159c3 removeLastObject
+    0x159d4 respondsToSelector:
+    0x159e8 retain
+    0x14733 row
+    0x145c3 run
+    0x14744 section
+    0x15a00 setAccessoryType:
+    0x15a12 setAccessoryView:
+    0x15a24 setAutoresizingMask:
+    0x15a39 setBackgroundColor:
+    0x15a4d setBarStyle:
+    0x145cd setBool:forKey:
+    0x15a5a setDateFormat:
+    0x15a69 setDestDir:
+    0x15a75 setEditable:
+    0x15a82 setEnabled:
+    0x15a8e setFont:
+    0x15a97 setFrame:
+    0x15aa1 setInteger:forKey:
+    0x15ab4 setLeftBarButtonItem:
+    0x15aca setNameConflict:
+    0x15adb setNumberOfLines:
+    0x15aed setObject:forKey:
+    0x15aff setOn:
+    0x15b06 setProgress:
+    0x15b13 setRightBarButtonItem:
+    0x15b2a setRootViewController:
+    0x15b41 setSelectionStyle:
+    0x14755 setTag:
+    0x15b54 setText:
+    0x15b5d setTitle:
+    0x15b67 setTitle:forState:
+    0x15b7a setVerifyAfterCopy:
+    0x15b99 shared
+    0x15ba0 show
+    0x15ba5 sortedArrayUsingFunction:context:
+    0x15bc7 sortedArrayUsingSelector:
+    0x15be1 standardUserDefaults
+    0x15bf6 start
+    0x15bfc startOrCancel
+    0x15c0a string
+    0x145e7 stringByAppendingPathComponent:
+    0x15c11 stringByAppendingString:
+    0x15c2a stringByDeletingLastPathComponent
+    0x15c4c stringByDeletingPathExtension
+    0x15c6a stringByStandardizingPath
+    0x15c84 stringForKey:
+    0x14762 stringFromDate:
+    0x15c92 stringWithCapacity:
+    0x15ca6 stringWithFormat:
+    0x15cb8 stringWithUTF8String:
+    0x15cce subdataWithRange:
+    0x15ce0 substringToIndex:
+    0x15cfd synchronize
+    0x15d09 systemFontOfSize:
+    0x15d1b tableView
+    0x14611 tag
+    0x15dd0 textLabel
+    0x15dda title
+    0x15de0 unlock
+    0x15de7 unsignedLongLongValue
+    0x1477f verifyAfterCopy
+    0x15dfd verifyToggled:
+    0x15e0c view
+    0x15e11 viewDidLoad
+    0x15e1d whiteColor
+    0x15e45 writeToFile:atomically:
 Contents of (__DATA,__objc_imageinfo) section
     version 0
     flags   0x40

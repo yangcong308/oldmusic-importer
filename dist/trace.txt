@@ -10,25 +10,29 @@ cc src4/OMCore.m -> build/OMCore.o
 cc src4/OMRoot.m -> build/OMRoot.o
 cc src4/OMBrowse.m -> build/OMBrowse.o
 cc src4/OMImport.m -> build/OMImport.o
-目标文件： build/crt0.o build/main.o build/OMCore.o build/OMRoot.o build/OMBrowse.o build/OMImport.o
+cc src4/OMCopyCore.c -> build/OMCopyCore.o
+目标文件： build/crt0.o build/main.o build/OMCore.o build/OMRoot.o build/OMBrowse.o build/OMImport.o build/OMCopyCore.o
+----- 3b. 复制内核错误路径单测（宿主机真实执行）
+=== 汇总：40 项断言，失败 0 ===
+单测结论：RESULT: PASS
 ----- 4. 存根与链接
 STUB_OK libSystem.B.dylib install_name=/usr/lib/libSystem.B.dylib symbols=7089 extra=1 bytes=236202 tbd_files=33
 STUB_OK libobjc.A.dylib install_name=/usr/lib/libobjc.A.dylib symbols=272 extra=0 bytes=13426 tbd_files=1
 STUB_OK Foundation.dylib install_name=/System/Library/Frameworks/Foundation.framework/Foundation symbols=4737 extra=0 bytes=213619 tbd_files=4
 STUB_OK UIKit.dylib install_name=/System/Library/Frameworks/UIKit.framework/UIKit symbols=5835 extra=2 bytes=306486 tbd_files=2
 STUB_OK CoreGraphics.dylib install_name=/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics symbols=1761 extra=0 bytes=70398 tbd_files=1
-[twolevel+stubs] /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld -arch armv7 -platform_version ios 6.1 6.1 -e _start -pie -o /home/runner/work/oldmusic-importer/oldmusic-importer/build/oldmusicimport4 build/crt0.o build/main.o build/OMCore.o build/OMRoot.o build/OMBrowse.o build/OMImport.o /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/libSystem.B.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/libobjc.A.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/Foundation.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/UIKit.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/CoreGraphics.dylib
+[twolevel+stubs] /home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld -arch armv7 -platform_version ios 6.1 6.1 -e _start -pie -o /home/runner/work/oldmusic-importer/oldmusic-importer/build/oldmusicimport4 build/crt0.o build/main.o build/OMCore.o build/OMRoot.o build/OMBrowse.o build/OMImport.o build/OMCopyCore.o /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/libSystem.B.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/libobjc.A.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/Foundation.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/UIKit.dylib /home/runner/work/oldmusic-importer/oldmusic-importer/build/stubs/CoreGraphics.dylib
 [twolevel+stubs] 链接与关键检查通过
 link 策略 = twolevel+stubs
 bind 审计结论：## 结论：[OK] 所有绑定都指向具体 LC_LOAD_DYLIB 序号，无 FLAT_LOOKUP / SELF / 越界
-符号来源审计通过：未定义符号总数: 77
+符号来源审计通过：未定义符号总数: 80
 ----- 4c. 原始工具输出
 otool=/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-otool nm=/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-nm llvm-objdump=/usr/bin/llvm-objdump llvm-nm=/usr/bin/llvm-nm --- ct/install/bin 实际内容 --- arm-apple-darwin-ObjectDump arm-apple-darwin-ar arm-apple-darwin-as arm-apple-darwin-bitcode_strip arm-apple-darwin-check_dylib arm-apple-darwin-checksyms arm-apple-darwin-cmpdylib arm-apple-darwin-codesign_allocate arm-apple-darwin-ctf_insert arm-apple-darwin-inout arm-apple-darwin-install_name_tool arm-apple-darwin-ld arm-apple-darwin-libtool arm-apple-darwin-lipo arm-apple-darwin-makerelocs arm-apple-darwin-mtoc arm-apple-darwin-mtor arm-apple-darwin-nm arm-apple-darwin-nmedit arm-apple-darwin-otool arm-apple-darwin-pagestuff arm-apple-darwin-ranlib arm-apple-darwin-redo_prebinding arm-apple-darwin-seg_addr_table arm-apple-darwin-seg_hack arm-apple-darwin-segedit arm-apple-darwin-size arm-apple-darwin-strings arm-apple-darwin-strip arm-apple-darwin-unwinddump arm-apple-darwin-vtool --- ct/cctools 是否存在 --- yes 
 原始输出文件：dist/raw-llvm-h.txt dist/raw-llvm-l.txt dist/raw-llvm-nm-m.txt dist/raw-llvm-objc-meta.txt dist/raw-nm-m.txt dist/raw-otool-hv.txt dist/raw-otool-l.txt dist/raw-otool-ov.txt dist/raw-tools.txt 
 ----- 4d. ObjC 类清单
 # 汇总：14 条 / 14 个唯一类名 / 重复：无
 ----- 4e. API 兼容性
-API_AUDIT: sym OK=22 NO_ANNOT=46 INTRINSIC=5 LATER=0 NOT_FOUND=0 | sel OK=153 OWN=29 LATER=0 UNKNOWN=0 | blocked_cls=0
+API_AUDIT: sym OK=22 NO_ANNOT=49 INTRINSIC=5 LATER=0 NOT_FOUND=0 | sel OK=153 OWN=29 LATER=0 UNKNOWN=0 | blocked_cls=0
 ----- 4f. 重复构建比对
 结论: REPRODUCIBLE（两次独立链接字节完全一致）
 ----- 5. 图标
@@ -36,7 +40,7 @@ API_AUDIT: sym OK=22 NO_ANNOT=46 INTRINSIC=5 LATER=0 NOT_FOUND=0 | sel OK=153 OW
 图标已归位到 pkg4/icons（Icon-72.png Icon-72@2x.png Icon-Small.png Icon-Small@2x.png Icon.png Icon@2x.png ）
 ----- 6. 组装 .app
 ----- 7. 打包 deb
-binary = 103464 字节 sha256=eaae10ae6402c60b63a0493e057836bafa5fc2ce5c8004064d4aff9276926acc
-deb    = 101626 字节 sha256=a15cd30b215a0a759b88cca3ba6d993f7c83250612f0a9a2c46ec8bab50d3994
+binary = 120524 字节 sha256=c33a8389241378b9a7b69f9965b1c6e67c74a686d8b2d61e169e0ed5f6b98d25
+deb    = 102966 字节 sha256=ad9ca8730a2140a44dcd12b8201c6d311f78e270ba6a0b0f7b0d71ea6daac2a7
 完成
 CI_EXIT=0

@@ -2,7 +2,7 @@ fix4 API 兼容性静态核验（api_audit4.py）
 二进制 : /home/runner/work/oldmusic-importer/oldmusic-importer/build/oldmusicimport4
 SDK    : /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
 扫描规模: 2540 个头文件 / 556645 行（只认声明行）
-符号表 : nsyms=357 symoff=0x152e0 未定义=77 已定义=280
+符号表 : nsyms=379 symoff=0x19368 未定义=80 已定义=299
 依赖   : /usr/lib/libSystem.B.dylib, /usr/lib/libobjc.A.dylib, /System/Library/Frameworks/Foundation.framework/Foundation, /System/Library/Frameworks/UIKit.framework/UIKit, /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
 selector: __objc_selrefs 引用 182 个唯一值（__objc_methname 段共 300 个字符串，含 ivar/属性串，不用它判定）
 
@@ -31,8 +31,10 @@ SYM   | _exit                                    | libSystem.B  | usr/include/st
 SYM   | _fflush                                  | libSystem.B  | usr/include/stdio.h:235 [usr/include]                      | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
 SYM   | _fopen                                   | libSystem.B  | usr/include/stdio.h:240 [usr/include]                      | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
 SYM   | _fprintf                                 | libSystem.B  | usr/include/stdio.h:244 [usr/include]                      | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _free                                    | libSystem.B  | usr/include/stdlib.h:143 [usr/include]                     | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
 SYM   | _fsync                                   | libSystem.B  | usr/include/unistd.h:608 [usr/include]                     | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
 SYM   | _getpid                                  | libSystem.B  | usr/include/unistd.h:459 [usr/include]                     | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _malloc                                  | libSystem.B  | usr/include/stdlib.h:152 [usr/include]                     | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
 SYM   | _memset                                  | usr/include  | usr/include/string.h:74 [usr/include]                      | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
 SYM   | _objc_enumerationMutation                | libobjc.A    | usr/include/objc/runtime.h:1398 [usr/include/objc]         | __OSX_AVAILABLE_STARTING(__MAC_10_5, __IPHONE_2_0) | 2.0    | OK
 SYM   | _objc_msgSend                            | libobjc.A    | usr/include/objc/message.h:64 [usr/include/objc]           | __OSX_AVAILABLE_STARTING(__MAC_10_0, __IPHONE_2_0) | 2.0    | OK
@@ -42,6 +44,7 @@ SYM   | _open                                    | libSystem.B  | usr/include/sy
 SYM   | _read                                    | libSystem.B  | usr/include/unistd.h:471 [usr/include]                     | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
 SYM   | _realpath$DARWIN_EXTSN                   | libSystem.B  | usr/include/stdlib.h:210 [usr/include]                     | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK；符号名后缀 $DARWIN_EXTSN 来自头文件的 __DARWIN_EXTSN/__DARWIN_ALIAS 宏）
 SYM   | _rename                                  | libSystem.B  | usr/include/stdio.h:264 [usr/include]                      | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _snprintf                                | libSystem.B  | usr/include/stdio.h:420 [usr/include]                      | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
 SYM   | _stat                                    | libSystem.B  | usr/include/sys/stat.h:358 [usr/include]                   | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
 SYM   | _statfs                                  | libSystem.B  | usr/include/sys/mount.h:396 [usr/include]                  | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
 SYM   | _strerror                                | libSystem.B  | usr/include/string.h:81 [usr/include]                      | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
@@ -272,7 +275,7 @@ whiteColor                                           | System/Library/Frameworks
 writeToFile:atomically:                              | System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:51 [Foundation] | 无可用性注解                                   | -      | OK
 
 ---------- 汇总 ----------
-符号/类：OK=22  NO_ANNOT=46  INTRINSIC=5  LATER=0  NOT_FOUND=0
+符号/类：OK=22  NO_ANNOT=49  INTRINSIC=5  LATER=0  NOT_FOUND=0
 selector：OK(SDK)=153  OK_OWN(自有)=29  LATER=0  UNKNOWN=0
 iOS7/8/9 黑名单类命中：无
 没有来源记录的符号（异常）：_memset, dyld_stub_binder

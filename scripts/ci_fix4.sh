@@ -67,7 +67,7 @@ sect "3. 编译目标文件"
 CFLAGS="-target armv7-apple-ios6.1.0 -isysroot $SDK -fno-objc-arc -fno-stack-protector -O2 \
 -Wall -Wno-deprecated-declarations -Wno-unused-variable -Wno-objc-method-access -I$ROOT/src4"
 OBJS=""
-for src in src4/crt0.S src4/main.m src4/OMCore.m src4/OMRoot.m src4/OMBrowse.m src4/OMImport.m; do
+for src in src4/crt0.S src4/main.m src4/OMCore.m src4/OMRoot.m src4/OMBrowse.m src4/OMImport.m src4/OMCopyCore.c; do
   obj="build/$(basename "${src%.*}").o"
   say "cc $src -> $obj"
   # shellcheck disable=SC2086
@@ -80,6 +80,26 @@ for src in src4/crt0.S src4/main.m src4/OMCore.m src4/OMRoot.m src4/OMBrowse.m s
   OBJS="$OBJS $obj"
 done
 say "目标文件：$OBJS"
+
+# ---------- 3b. 复制内核错误路径单测（宿主机 gcc 真实执行）----------
+# 目的：fsync 失败、write 返回 0、write/read 失败、close 失败、临时文件冲突、
+#       取消、重试上限耗尽这些错误路径，靠真机偶发是测不出来的。
+# 做法：用 Linux gcc 编译**同一份 src4/OMCopyCore.c** + 注入失败桩的测试程序，真实跑。
+sect "3b. 复制内核错误路径单测（宿主机真实执行）"
+HOSTCC="${HOSTCC:-gcc}"
+command -v "$HOSTCC" >/dev/null 2>&1 || fail no-hostcc
+if ! "$HOSTCC" -O2 -Wall -Wextra -I src4 src4/OMCopyCore.c tests/om_copy_core_test.c \
+      -o build/copy_core_test >> "$LOG" 2>&1; then
+  say "单测编译失败（原始日志见 build.log）"
+  fail copy-core-test-compile
+fi
+if ! ./build/copy_core_test > dist/copy-core-test.txt 2>&1; then
+  say "单测有断言失败（见 dist/copy-core-test.txt）"
+  tail -40 dist/copy-core-test.txt >> "$LOG" 2>&1
+  fail copy-core-test
+fi
+say "$(tail -2 dist/copy-core-test.txt | head -1)"
+say "单测结论：$(tail -1 dist/copy-core-test.txt)"
 
 # ---------- 4. 按 SDK .tbd 造 5 个存根 + 严格两级绑定链接 ----------
 sect "4. 存根与链接"
