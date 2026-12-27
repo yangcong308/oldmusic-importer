@@ -37,8 +37,23 @@ CLANG="$(command -v clang || true)"
 [ -n "$CLANG" ] || fail no-clang
 "$CLANG" --version >> "$LOG" 2>&1
 say "clang = $CLANG"
+# Ubuntu 的 lld 包把 ld64.lld 放在 /usr/lib/llvm-*/bin 下，不一定会软链到 /usr/bin
 LD="$(command -v ld64.lld || true)"
-[ -n "$LD" ] || fail no-ld64-lld
+if [ -z "$LD" ]; then
+  for c in /usr/lib/llvm-*/bin/ld64.lld /usr/lib/llvm-*/bin/ld64; do
+    [ -x "$c" ] || continue
+    LD="$c"; break
+  done
+fi
+if [ -z "$LD" ]; then
+  LLD_BIN="$(command -v lld || command -v lld-14 || true)"
+  [ -n "$LLD_BIN" ] || fail no-ld64-lld
+  mkdir -p "$ROOT/build/bin"
+  printf '#!/bin/sh\nexec %s -flavor darwin "$@"\n' "$LLD_BIN" > "$ROOT/build/bin/ld64.lld"
+  chmod +x "$ROOT/build/bin/ld64.lld"
+  LD="$ROOT/build/bin/ld64.lld"
+  say "用 lld -flavor darwin 包装成 ld64：$LLD_BIN"
+fi
 say "ld64 = $LD"
 "$LD" --version >> "$LOG" 2>&1 || true
 python3 -c "import PIL, sys; print('PIL', PIL.__version__)" >> "$LOG" 2>&1 || fail no-pillow
