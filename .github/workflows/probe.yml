@@ -1,0 +1,47 @@
+name: probe
+
+on:
+  push:
+    branches: [fix4]
+    paths:
+      - ".probe/**"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang git
+      - name: sdk
+        run: |
+          git clone --depth 1 --filter=blob:none --no-checkout https://github.com/theos/sdks.git sdks
+          cd sdks && git sparse-checkout init --cone && git sparse-checkout set iPhoneOS9.3.sdk && git checkout
+      - name: syntax probe
+        run: |
+          set +e
+          SDK="$PWD/sdks/iPhoneOS9.3.sdk"
+          CF="-target armv7-apple-ios6.1.0 -isysroot $SDK -fsyntax-only -fno-objc-arc -fno-stack-protector -Wall -Wno-deprecated-declarations -Wno-unused-variable -Wno-objc-method-access -I$PWD/src4"
+          : > probe.log
+          for f in src4/crt0.S src4/main.m src4/OMCore.m src4/OMRoot.m src4/OMBrowse.m src4/OMImport.m; do
+            echo "===== $f" >> probe.log
+            clang $CF -c "$f" -o /dev/null >> probe.log 2>&1
+            echo "RC=$?" >> probe.log
+          done
+          grep -c "error:" probe.log >> probe.log 2>&1
+          cat probe.log
+      - name: commit
+        if: always()
+        run: |
+          set +e
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add probe.log
+          git commit -m "probe log [skip ci]"
+          git push origin HEAD:fix4
