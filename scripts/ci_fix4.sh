@@ -1,6 +1,12 @@
 #!/bin/bash
-# OldMusic Importer 4（fix4）CI 构建：clang 交叉编 armv7 ObjC -> ld64.lld 链接 -> 检查 -> 打 deb
+# OldMusic Importer 4（fix4）CI 构建：clang 交叉编 armv7 ObjC -> cctools ld64 链接 -> 检查 -> 打 deb
 # 只做构建与静态检查，不接触任何真机。
+#
+# 为什么用 cctools 的 ld64 而不是 lld：
+# clang 给 armv7 Mach-O 生成的是 ARM_RELOC_HALF_SECTDIFF + ARM_RELOC_PAIR（Thumb-2 movw/movt
+# 引用本对象内符号时的标准写法），而 lld（LLVM 13/14）对 32 位 ARM 的 HALF/PAIR 只拒绝，
+# 报 “HALF relocation must be extern”。这是 lld 的能力边界，不是参数问题。
+# ld64（cctools-port 构建，保留 armv7 Mach-O）完整支持这些重定位。
 
 set -uo pipefail
 ROOT="$PWD"
@@ -37,25 +43,23 @@ CLANG="$(command -v clang || true)"
 [ -n "$CLANG" ] || fail no-clang
 "$CLANG" --version >> "$LOG" 2>&1
 say "clang = $CLANG"
-# Ubuntu 的 lld 包把 ld64.lld 放在 /usr/lib/llvm-*/bin 下，不一定会软链到 /usr/bin
-LD="$(command -v ld64.lld || true)"
-if [ -z "$LD" ]; then
-  for c in /usr/lib/llvm-*/bin/ld64.lld /usr/lib/llvm-*/bin/ld64; do
-    [ -x "$c" ] || continue
-    LD="$c"; break
+# cctools ld64 运行时需要自己找 libBlocksRuntime/libdispatch 替身
+if [ -d "$ROOT/stub" ]; then
+  export LD_LIBRARY_PATH="$ROOT/stub:${LD_LIBRARY_PATH:-}"
+fi
+LD="$ROOT/ct/install/bin/arm-apple-darwin-ld"
+if [ -x "$LD" ]; then
+  say "ld64 = cctools-port ($LD)"
+  "$LD" -v >> "$LOG" 2>&1 || true
+else
+  LD="$(command -v ld64.lld || true)"
+  for c in /usr/lib/llvm-*/bin/ld64.lld; do
+    [ -n "$LD" ] && break
+    [ -x "$c" ] && LD="$c"
   done
+  [ -n "$LD" ] || fail no-ld64
+  say "警告：没找到 cctools ld64，回退到 $LD（lld 对 ARM HALF/SECTDIFF 重定位不支持，预计失败）"
 fi
-if [ -z "$LD" ]; then
-  LLD_BIN="$(command -v lld || command -v lld-14 || true)"
-  [ -n "$LLD_BIN" ] || fail no-ld64-lld
-  mkdir -p "$ROOT/build/bin"
-  printf '#!/bin/sh\nexec %s -flavor darwin "$@"\n' "$LLD_BIN" > "$ROOT/build/bin/ld64.lld"
-  chmod +x "$ROOT/build/bin/ld64.lld"
-  LD="$ROOT/build/bin/ld64.lld"
-  say "用 lld -flavor darwin 包装成 ld64：$LLD_BIN"
-fi
-say "ld64 = $LD"
-"$LD" --version >> "$LOG" 2>&1 || true
 python3 -c "import PIL, sys; print('PIL', PIL.__version__)" >> "$LOG" 2>&1 || fail no-pillow
 
 # ---------- 3. 编译 ----------
@@ -105,19 +109,31 @@ try_link() {
 
 OK=0
 # shellcheck disable=SC2086
-try_link "ios_version_min+stub" "$LD" -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup \
-  -e _start -pie -o "$OUT" $OBJS "$SYSLIB" && OK=1
+try_link "platform_version+syslibroot" "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup \
+  -e _start -pie -syslibroot "$SDK" -L"$SDK/usr/lib" -L"$SDK/usr/lib/system" \
+  -o "$OUT" $OBJS "$SYSLIB" && OK=1
 if [ "$OK" = 0 ]; then
   # shellcheck disable=SC2086
-  try_link "platform_version+stub" "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup \
+  try_link "platform_version" "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup \
     -e _start -pie -o "$OUT" $OBJS "$SYSLIB" && OK=1
 fi
 if [ "$OK" = 0 ]; then
   # shellcheck disable=SC2086
-  try_link "ios_version_min+lSystem" "$LD" -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup \
-    -e _start -pie -syslibroot "$SDK" -L"$SDK/usr/lib" -lSystem -o "$OUT" $OBJS && OK=1
+  try_link "ios_version_min+syslibroot" "$LD" -arch armv7 -ios_version_min 6.1 -undefined dynamic_lookup \
+    -e _start -pie -syslibroot "$SDK" -L"$SDK/usr/lib" -L"$SDK/usr/lib/system" \
+    -o "$OUT" $OBJS "$SYSLIB" && OK=1
 fi
-[ "$OK" = 1 ] || fail link
+if [ "$OK" = 0 ]; then
+  # shellcheck disable=SC2086
+  try_link "platform_version+nopie" "$LD" -arch armv7 -platform_version ios 6.1 6.1 -undefined dynamic_lookup \
+    -e _start -no_pie -syslibroot "$SDK" -L"$SDK/usr/lib" \
+    -o "$OUT" $OBJS "$SYSLIB" && OK=1
+fi
+if [ "$OK" = 0 ]; then
+  say "--- 诊断：最后一次 ld 输出尾部 ---"
+  tail -40 "$LOG" >> "$LOG"
+  fail link
+fi
 
 python3 scripts/macho_inspect4.py "$OUT" > dist/macho-report.txt 2>&1
 python3 scripts/macho_inspect4.py "$OUT" --assert >> dist/macho-report.txt 2>&1 || fail macho-assert
