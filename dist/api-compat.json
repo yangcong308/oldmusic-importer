@@ -1,0 +1,28 @@
+{
+  "binary": "/home/runner/work/oldmusic-importer/oldmusic-importer/build/oldmusicimport4",
+  "sdk": "/home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk",
+  "target_ios": "6.1",
+  "dylibs": [
+    "/usr/lib/libSystem.B.dylib",
+    "/usr/lib/libobjc.A.dylib",
+    "/System/Library/Frameworks/Foundation.framework/Foundation",
+    "/System/Library/Frameworks/UIKit.framework/UIKit",
+    "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics"
+  ],
+  "nsyms": 357,
+  "undefined": 77,
+  "counters": {
+    "OK": 22,
+    "NO_ANNOT": 45,
+    "LATER": 0,
+    "NOT_FOUND": 1,
+    "INTRINSIC": 5
+  },
+  "selector": {
+    "ok_sdk": 153,
+    "ok_own": 29,
+    "later": [],
+    "unknown": []
+  },
+  "blocked_classes": []
+}

@@ -108,6 +108,7 @@ _objc_msgSendSuper2                            2       lazy     /usr/lib/libobjc
 _objc_msgSend_stret                            2       lazy     /usr/lib/libobjc.A.dylib
 _open                                          1       lazy     /usr/lib/libSystem.B.dylib
 _read                                          1       lazy     /usr/lib/libSystem.B.dylib
+_realpath$DARWIN_EXTSN                         1       lazy     /usr/lib/libSystem.B.dylib
 _rename                                        1       lazy     /usr/lib/libSystem.B.dylib
 _stat                                          1       lazy     /usr/lib/libSystem.B.dylib
 _statfs                                        1       lazy     /usr/lib/libSystem.B.dylib
@@ -185,6 +186,7 @@ _write                                         1       lazy     /usr/lib/libSyst
   _objc_msgSend_stret                          /usr/lib/libobjc.A.dylib
   _open                                        /usr/lib/libSystem.B.dylib
   _read                                        /usr/lib/libSystem.B.dylib
+  _realpath$DARWIN_EXTSN                       /usr/lib/libSystem.B.dylib
   _rename                                      /usr/lib/libSystem.B.dylib
   _stat                                        /usr/lib/libSystem.B.dylib
   _statfs                                      /usr/lib/libSystem.B.dylib
@@ -197,9 +199,9 @@ _write                                         1       lazy     /usr/lib/libSyst
 
 ## 摘要
 动态库数量: 5
-绑定记录数: 107
-涉及符号数: 76
-按类型: lazy=32, strong=75
+绑定记录数: 108
+涉及符号数: 77
+按类型: lazy=33, strong=75
 
 ## 期望依赖核对
   /usr/lib/libSystem.B.dylib                                 OK

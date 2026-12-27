@@ -1,0 +1,112 @@
+# /home/runner/work/oldmusic-importer/oldmusic-importer/build/oldmusicimport4
+# __objc_classlist: addr=0x15174 size=56 bytes / 4 bytes = 14 entries
+[ 0] addr=0x0169a8 name=OMSettings               super=外部绑定(文件内为0)            methods=8 ivars=3 protocols=0
+        - init
+        - setDestDir:
+        - setVerifyAfterCopy:
+        - setNameConflict:
+        - dealloc
+        - destDir
+        - verifyAfterCopy
+        - nameConflict
+        + shared
+        + conflictTitle:
+[ 1] addr=0x0169d0 name=OMRecord                 super=外部绑定(文件内为0)            methods=0 ivars=0 protocols=0
+        + all
+        + addRecord:
+        + clearAll
+[ 2] addr=0x0169f8 name=OMProbe                  super=外部绑定(文件内为0)            methods=0 ivars=0 protocols=0
+        + probeOne:
+        + run
+[ 3] addr=0x016a9c name=OMAppDelegate            super=外部绑定(文件内为0)            methods=4 ivars=1 protocols=1
+        - application:didFinishLaunchingWithOptions:
+        - applicationDidEnterBackground:
+        - applicationWillTerminate:
+        - dealloc
+[ 4] addr=0x016a88 name=OMRootViewController     super=外部绑定(文件内为0)            methods=8 ivars=0 protocols=1
+        - browser:didPickPath:isDirectory:
+        - viewDidLoad
+        - numberOfSectionsInTableView:
+        - tableView:numberOfRowsInSection:
+        - tableView:titleForHeaderInSection:
+        - tableView:titleForFooterInSection:
+        - tableView:cellForRowAtIndexPath:
+        - tableView:didSelectRowAtIndexPath:
+[ 5] addr=0x016ac4 name=OMRecordsViewController  super=外部绑定(文件内为0)            methods=6 ivars=1 protocols=0
+        - viewDidLoad
+        - reload
+        - tableView:numberOfRowsInSection:
+        - tableView:cellForRowAtIndexPath:
+        - tableView:didSelectRowAtIndexPath:
+        - dealloc
+[ 6] addr=0x016aec name=OMLogsViewController     super=外部绑定(文件内为0)            methods=6 ivars=1 protocols=0
+        - viewDidLoad
+        - reload
+        - tableView:numberOfRowsInSection:
+        - tableView:cellForRowAtIndexPath:
+        - tableView:didSelectRowAtIndexPath:
+        - dealloc
+[ 7] addr=0x016b28 name=OMTextViewController     super=外部绑定(文件内为0)            methods=3 ivars=3 protocols=0
+        - initWithTitle:text:
+        - viewDidLoad
+        - dealloc
+[ 8] addr=0x016b00 name=OMStatusViewController   super=外部绑定(文件内为0)            methods=6 ivars=1 protocols=0
+        - viewDidLoad
+        - numberOfSectionsInTableView:
+        - tableView:numberOfRowsInSection:
+        - tableView:titleForHeaderInSection:
+        - tableView:cellForRowAtIndexPath:
+        - dealloc
+[ 9] addr=0x016ad8 name=OMSettingsViewController super=外部绑定(文件内为0)            methods=11 ivars=1 protocols=1
+        - viewDidLoad
+        - numberOfSectionsInTableView:
+        - tableView:numberOfRowsInSection:
+        - tableView:titleForHeaderInSection:
+        - tableView:titleForFooterInSection:
+        - tableView:cellForRowAtIndexPath:
+        - verifyToggled:
+        - tableView:didSelectRowAtIndexPath:
+        - conflictPicked:
+        - browser:didPickPath:isDirectory:
+        - dealloc
+[10] addr=0x016b8c name=OMChoiceViewController   super=外部绑定(文件内为0)            methods=6 ivars=5 protocols=0
+        - initWithTitle:options:selected:target:action:
+        - viewDidLoad
+        - tableView:numberOfRowsInSection:
+        - tableView:cellForRowAtIndexPath:
+        - tableView:didSelectRowAtIndexPath:
+        - dealloc
+[11] addr=0x016bc8 name=OMBrowserViewController  super=外部绑定(文件内为0)            methods=11 ivars=6 protocols=0
+        - initWithPath:directoryMode:delegate:
+        - viewDidLoad
+        - loadDir
+        - goUp
+        - pickCurrentDir
+        - numberOfSectionsInTableView:
+        - tableView:titleForHeaderInSection:
+        - tableView:numberOfRowsInSection:
+        - tableView:cellForRowAtIndexPath:
+        - tableView:didSelectRowAtIndexPath:
+        - dealloc
+[12] addr=0x016bf0 name=OMCopyEngine             super=外部绑定(文件内为0)            methods=7 ivars=8 protocols=0
+        - initWithSource:destDir:verify:conflict:target:progress:done:
+        - start
+        - cancel
+        - postProgress:
+        - finish:
+        - run
+        - dealloc
+[13] addr=0x016c18 name=OMImportViewController   super=外部绑定(文件内为0)            methods=10 ivars=9 protocols=2
+        - initWithSourcePath:
+        - viewDidLoad
+        - pickSource
+        - browser:didPickPath:isDirectory:
+        - startOrCancel
+        - beginCopy
+        - alertView:clickedButtonAtIndex:
+        - engineProgress:
+        - engineDone:
+        - dealloc
+
+# 汇总：14 条 / 14 个唯一类名 / 重复：无
+# 唯一类名清单：OMAppDelegate、OMBrowserViewController、OMChoiceViewController、OMCopyEngine、OMImportViewController、OMLogsViewController、OMProbe、OMRecord、OMRecordsViewController、OMRootViewController、OMSettings、OMSettingsViewController、OMStatusViewController、OMTextViewController

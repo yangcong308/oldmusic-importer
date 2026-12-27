@@ -31,7 +31,7 @@
 
 /* ---------- 导入 ---------- */
 @class OMCopyEngine;
-@interface OMImportViewController : UIViewController <OMPathPickerDelegate> {
+@interface OMImportViewController : UIViewController <OMPathPickerDelegate, UIAlertViewDelegate> {
     NSString *_source;
     UILabel *_srcLabel;
     UILabel *_dstLabel;
@@ -43,6 +43,7 @@
     BOOL _running;
 }
 - (id)initWithSourcePath:(NSString *)src;
+- (void)beginCopy;
 @end
 
 /* ---------- 记录 / 日志 / 文本 / 状态 / 设置 ---------- */

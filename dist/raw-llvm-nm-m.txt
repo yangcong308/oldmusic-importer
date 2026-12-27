@@ -1,0 +1,357 @@
+000104d4 (__TEXT,__stub_helper) non-external (was a private external)  stub helpers
+00009888 (__TEXT,__text) non-external [Thumb] +[OMProbe probeOne:]
+00009bea (__TEXT,__text) non-external [Thumb] +[OMProbe run]
+00009294 (__TEXT,__text) non-external [Thumb] +[OMRecord addRecord:]
+00009224 (__TEXT,__text) non-external [Thumb] +[OMRecord all]
+00009428 (__TEXT,__text) non-external [Thumb] +[OMRecord clearAll]
+000091aa (__TEXT,__text) non-external [Thumb] +[OMSettings conflictTitle:]
+00008e7c (__TEXT,__text) non-external [Thumb] +[OMSettings shared]
+00009d24 (__TEXT,__text) non-external [Thumb] -[OMAppDelegate application:didFinishLaunchingWithOptions:]
+00009efe (__TEXT,__text) non-external [Thumb] -[OMAppDelegate applicationDidEnterBackground:]
+00009f0c (__TEXT,__text) non-external [Thumb] -[OMAppDelegate applicationWillTerminate:]
+00009f1a (__TEXT,__text) non-external [Thumb] -[OMAppDelegate dealloc]
+0000dc3c (__TEXT,__text) non-external [Thumb] -[OMBrowserViewController dealloc]
+0000d57a (__TEXT,__text) non-external [Thumb] -[OMBrowserViewController goUp]
+0000ce68 (__TEXT,__text) non-external [Thumb] -[OMBrowserViewController initWithPath:directoryMode:delegate:]
+0000d18c (__TEXT,__text) non-external [Thumb] -[OMBrowserViewController loadDir]
+0000d688 (__TEXT,__text) non-external [Thumb] -[OMBrowserViewController numberOfSectionsInTableView:]
+0000d630 (__TEXT,__text) non-external [Thumb] -[OMBrowserViewController pickCurrentDir]
+0000d720 (__TEXT,__text) non-external [Thumb] -[OMBrowserViewController tableView:cellForRowAtIndexPath:]
+0000da04 (__TEXT,__text) non-external [Thumb] -[OMBrowserViewController tableView:didSelectRowAtIndexPath:]
+0000d6dc (__TEXT,__text) non-external [Thumb] -[OMBrowserViewController tableView:numberOfRowsInSection:]
+0000d6a0 (__TEXT,__text) non-external [Thumb] -[OMBrowserViewController tableView:titleForHeaderInSection:]
+0000cf5a (__TEXT,__text) non-external [Thumb] -[OMBrowserViewController viewDidLoad]
+0000ce06 (__TEXT,__text) non-external [Thumb] -[OMChoiceViewController dealloc]
+0000caf6 (__TEXT,__text) non-external [Thumb] -[OMChoiceViewController initWithTitle:options:selected:target:action:]
+0000cc1a (__TEXT,__text) non-external [Thumb] -[OMChoiceViewController tableView:cellForRowAtIndexPath:]
+0000cd2a (__TEXT,__text) non-external [Thumb] -[OMChoiceViewController tableView:didSelectRowAtIndexPath:]
+0000cbfc (__TEXT,__text) non-external [Thumb] -[OMChoiceViewController tableView:numberOfRowsInSection:]
+0000cbae (__TEXT,__text) non-external [Thumb] -[OMChoiceViewController viewDidLoad]
+0000dd7a (__TEXT,__text) non-external [Thumb] -[OMCopyEngine cancel]
+0000eeb4 (__TEXT,__text) non-external [Thumb] -[OMCopyEngine dealloc]
+0000ddce (__TEXT,__text) non-external [Thumb] -[OMCopyEngine finish:]
+0000dcc8 (__TEXT,__text) non-external [Thumb] -[OMCopyEngine initWithSource:destDir:verify:conflict:target:progress:done:]
+0000dd8e (__TEXT,__text) non-external [Thumb] -[OMCopyEngine postProgress:]
+0000de0e (__TEXT,__text) non-external [Thumb] -[OMCopyEngine run]
+0000dd3e (__TEXT,__text) non-external [Thumb] -[OMCopyEngine start]
+0000fd00 (__TEXT,__text) non-external [Thumb] -[OMImportViewController alertView:clickedButtonAtIndex:]
+0000faa8 (__TEXT,__text) non-external [Thumb] -[OMImportViewController beginCopy]
+0000f73a (__TEXT,__text) non-external [Thumb] -[OMImportViewController browser:didPickPath:isDirectory:]
+000101d8 (__TEXT,__text) non-external [Thumb] -[OMImportViewController dealloc]
+0000fee8 (__TEXT,__text) non-external [Thumb] -[OMImportViewController engineDone:]
+0000fdb0 (__TEXT,__text) non-external [Thumb] -[OMImportViewController engineProgress:]
+0000eefe (__TEXT,__text) non-external [Thumb] -[OMImportViewController initWithSourcePath:]
+0000f648 (__TEXT,__text) non-external [Thumb] -[OMImportViewController pickSource]
+0000f814 (__TEXT,__text) non-external [Thumb] -[OMImportViewController startOrCancel]
+0000ef58 (__TEXT,__text) non-external [Thumb] -[OMImportViewController viewDidLoad]
+0000b068 (__TEXT,__text) non-external [Thumb] -[OMLogsViewController dealloc]
+0000acc4 (__TEXT,__text) non-external [Thumb] -[OMLogsViewController reload]
+0000ad5e (__TEXT,__text) non-external [Thumb] -[OMLogsViewController tableView:cellForRowAtIndexPath:]
+0000af36 (__TEXT,__text) non-external [Thumb] -[OMLogsViewController tableView:didSelectRowAtIndexPath:]
+0000ad40 (__TEXT,__text) non-external [Thumb] -[OMLogsViewController tableView:numberOfRowsInSection:]
+0000ab56 (__TEXT,__text) non-external [Thumb] -[OMLogsViewController viewDidLoad]
+0000ab0a (__TEXT,__text) non-external [Thumb] -[OMRecordsViewController dealloc]
+0000a5a6 (__TEXT,__text) non-external [Thumb] -[OMRecordsViewController reload]
+0000a63c (__TEXT,__text) non-external [Thumb] -[OMRecordsViewController tableView:cellForRowAtIndexPath:]
+0000a8d4 (__TEXT,__text) non-external [Thumb] -[OMRecordsViewController tableView:didSelectRowAtIndexPath:]
+0000a61e (__TEXT,__text) non-external [Thumb] -[OMRecordsViewController tableView:numberOfRowsInSection:]
+0000a48e (__TEXT,__text) non-external [Thumb] -[OMRecordsViewController viewDidLoad]
+0000a062 (__TEXT,__text) non-external [Thumb] -[OMRootViewController numberOfSectionsInTableView:]
+0000a148 (__TEXT,__text) non-external [Thumb] -[OMRootViewController tableView:cellForRowAtIndexPath:]
+0000a290 (__TEXT,__text) non-external [Thumb] -[OMRootViewController tableView:didSelectRowAtIndexPath:]
+0000a066 (__TEXT,__text) non-external [Thumb] -[OMRootViewController tableView:numberOfRowsInSection:]
+0000a076 (__TEXT,__text) non-external [Thumb] -[OMRootViewController tableView:titleForFooterInSection:]
+0000a06a (__TEXT,__text) non-external [Thumb] -[OMRootViewController tableView:titleForHeaderInSection:]
+00009f66 (__TEXT,__text) non-external [Thumb] -[OMRootViewController viewDidLoad]
+0000a402 (__TEXT,__text) non-external [Thumb] -[OMRootViewController(Picker) browser:didPickPath:isDirectory:]
+000091d6 (__TEXT,__text) non-external [Thumb] -[OMSettings dealloc]
+00009216 (__TEXT,__text) non-external [Thumb] -[OMSettings destDir]
+00008ec2 (__TEXT,__text) non-external [Thumb] -[OMSettings init]
+00009220 (__TEXT,__text) non-external [Thumb] -[OMSettings nameConflict]
+00008fec (__TEXT,__text) non-external [Thumb] -[OMSettings setDestDir:]
+0000911a (__TEXT,__text) non-external [Thumb] -[OMSettings setNameConflict:]
+00009092 (__TEXT,__text) non-external [Thumb] -[OMSettings setVerifyAfterCopy:]
+0000921a (__TEXT,__text) non-external [Thumb] -[OMSettings verifyAfterCopy]
+0000c898 (__TEXT,__text) non-external [Thumb] -[OMSettingsViewController browser:didPickPath:isDirectory:]
+0000c82a (__TEXT,__text) non-external [Thumb] -[OMSettingsViewController conflictPicked:]
+0000caaa (__TEXT,__text) non-external [Thumb] -[OMSettingsViewController dealloc]
+0000c1c0 (__TEXT,__text) non-external [Thumb] -[OMSettingsViewController numberOfSectionsInTableView:]
+0000c20c (__TEXT,__text) non-external [Thumb] -[OMSettingsViewController tableView:cellForRowAtIndexPath:]
+0000c670 (__TEXT,__text) non-external [Thumb] -[OMSettingsViewController tableView:didSelectRowAtIndexPath:]
+0000c1c4 (__TEXT,__text) non-external [Thumb] -[OMSettingsViewController tableView:numberOfRowsInSection:]
+0000c1fa (__TEXT,__text) non-external [Thumb] -[OMSettingsViewController tableView:titleForFooterInSection:]
+0000c1ce (__TEXT,__text) non-external [Thumb] -[OMSettingsViewController tableView:titleForHeaderInSection:]
+0000c61a (__TEXT,__text) non-external [Thumb] -[OMSettingsViewController verifyToggled:]
+0000c168 (__TEXT,__text) non-external [Thumb] -[OMSettingsViewController viewDidLoad]
+0000c11c (__TEXT,__text) non-external [Thumb] -[OMStatusViewController dealloc]
+0000bfa8 (__TEXT,__text) non-external [Thumb] -[OMStatusViewController numberOfSectionsInTableView:]
+0000bfd6 (__TEXT,__text) non-external [Thumb] -[OMStatusViewController tableView:cellForRowAtIndexPath:]
+0000bfac (__TEXT,__text) non-external [Thumb] -[OMStatusViewController tableView:numberOfRowsInSection:]
+0000bfca (__TEXT,__text) non-external [Thumb] -[OMStatusViewController tableView:titleForHeaderInSection:]
+0000b3b0 (__TEXT,__text) non-external [Thumb] -[OMStatusViewController viewDidLoad]
+0000b33a (__TEXT,__text) non-external [Thumb] -[OMTextViewController dealloc]
+0000b0b4 (__TEXT,__text) non-external [Thumb] -[OMTextViewController initWithTitle:text:]
+0000b12e (__TEXT,__text) non-external [Thumb] -[OMTextViewController viewDidLoad]
+         (undefined) external _CC_SHA256_Final (from libSystem)
+         (undefined) external _CC_SHA256_Init (from libSystem)
+         (undefined) external _CC_SHA256_Update (from libSystem)
+         (undefined) external _CGRectZero (from CoreGraphics)
+         (undefined) external _NSFileModificationDate (from Foundation)
+         (undefined) external _NSFileSize (from Foundation)
+         (undefined) external _NSHomeDirectory (from Foundation)
+000102ac (__TEXT,__text) non-external (was a private external) [Thumb] _NSHomeDirectory$shim
+         (undefined) external _NSStringFromCGRect (from UIKit)
+         (undefined) external _NSTemporaryDirectory (from Foundation)
+         (undefined) external _OBJC_CLASS_$_NSArray (from Foundation)
+         (undefined) external _OBJC_CLASS_$_NSAutoreleasePool (from Foundation)
+         (undefined) external _OBJC_CLASS_$_NSBundle (from Foundation)
+         (undefined) external _OBJC_CLASS_$_NSData (from Foundation)
+         (undefined) external _OBJC_CLASS_$_NSDate (from Foundation)
+         (undefined) external _OBJC_CLASS_$_NSDateFormatter (from Foundation)
+         (undefined) external _OBJC_CLASS_$_NSDictionary (from Foundation)
+         (undefined) external _OBJC_CLASS_$_NSFileManager (from Foundation)
+         (undefined) external _OBJC_CLASS_$_NSLock (from Foundation)
+         (undefined) external _OBJC_CLASS_$_NSMutableArray (from Foundation)
+         (undefined) external _OBJC_CLASS_$_NSMutableDictionary (from Foundation)
+         (undefined) external _OBJC_CLASS_$_NSMutableString (from Foundation)
+         (undefined) external _OBJC_CLASS_$_NSNumber (from Foundation)
+         (undefined) external _OBJC_CLASS_$_NSObject (from libobjc)
+         (undefined) external _OBJC_CLASS_$_NSProcessInfo (from Foundation)
+         (undefined) external _OBJC_CLASS_$_NSString (from Foundation)
+         (undefined) external _OBJC_CLASS_$_NSThread (from Foundation)
+         (undefined) external _OBJC_CLASS_$_NSUserDefaults (from Foundation)
+00016a9c (__DATA,__objc_data) external _OBJC_CLASS_$_OMAppDelegate
+00016bc8 (__DATA,__objc_data) external _OBJC_CLASS_$_OMBrowserViewController
+00016b8c (__DATA,__objc_data) external _OBJC_CLASS_$_OMChoiceViewController
+00016bf0 (__DATA,__objc_data) external _OBJC_CLASS_$_OMCopyEngine
+00016c18 (__DATA,__objc_data) external _OBJC_CLASS_$_OMImportViewController
+00016aec (__DATA,__objc_data) external _OBJC_CLASS_$_OMLogsViewController
+000169f8 (__DATA,__objc_data) external _OBJC_CLASS_$_OMProbe
+000169d0 (__DATA,__objc_data) external _OBJC_CLASS_$_OMRecord
+00016ac4 (__DATA,__objc_data) external _OBJC_CLASS_$_OMRecordsViewController
+00016a88 (__DATA,__objc_data) external _OBJC_CLASS_$_OMRootViewController
+000169a8 (__DATA,__objc_data) external _OBJC_CLASS_$_OMSettings
+00016ad8 (__DATA,__objc_data) external _OBJC_CLASS_$_OMSettingsViewController
+00016b00 (__DATA,__objc_data) external _OBJC_CLASS_$_OMStatusViewController
+00016b28 (__DATA,__objc_data) external _OBJC_CLASS_$_OMTextViewController
+         (undefined) external _OBJC_CLASS_$_UIAlertView (from UIKit)
+         (undefined) external _OBJC_CLASS_$_UIBarButtonItem (from UIKit)
+         (undefined) external _OBJC_CLASS_$_UIButton (from UIKit)
+         (undefined) external _OBJC_CLASS_$_UIColor (from UIKit)
+         (undefined) external _OBJC_CLASS_$_UIFont (from UIKit)
+         (undefined) external _OBJC_CLASS_$_UILabel (from UIKit)
+         (undefined) external _OBJC_CLASS_$_UINavigationController (from UIKit)
+         (undefined) external _OBJC_CLASS_$_UIProgressView (from UIKit)
+         (undefined) external _OBJC_CLASS_$_UIResponder (from UIKit)
+         (undefined) external _OBJC_CLASS_$_UIScreen (from UIKit)
+         (undefined) external _OBJC_CLASS_$_UISwitch (from UIKit)
+         (undefined) external _OBJC_CLASS_$_UITableViewCell (from UIKit)
+         (undefined) external _OBJC_CLASS_$_UITableViewController (from UIKit)
+         (undefined) external _OBJC_CLASS_$_UITextView (from UIKit)
+         (undefined) external _OBJC_CLASS_$_UIViewController (from UIKit)
+         (undefined) external _OBJC_CLASS_$_UIWindow (from UIKit)
+00016918 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMAppDelegate._window
+00016954 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMBrowserViewController._delegate
+0001694c (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMBrowserViewController._dir
+00016950 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMBrowserViewController._dirMode
+00016958 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMBrowserViewController._dirs
+0001695c (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMBrowserViewController._files
+00016960 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMBrowserViewController._loadError
+00016948 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMChoiceViewController._action
+00016938 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMChoiceViewController._navTitle
+0001693c (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMChoiceViewController._options
+00016940 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMChoiceViewController._selected
+00016944 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMChoiceViewController._target
+00016980 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMCopyEngine._cancel
+00016970 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMCopyEngine._conflict
+0001697c (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMCopyEngine._doneSel
+00016968 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMCopyEngine._dstDir
+00016978 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMCopyEngine._progressSel
+00016964 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMCopyEngine._src
+00016974 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMCopyEngine._target
+0001696c (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMCopyEngine._verify
+0001699c (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMImportViewController._actionButton
+00016990 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMImportViewController._bar
+0001698c (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMImportViewController._dstLabel
+000169a4 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMImportViewController._engine
+00016998 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMImportViewController._pickButton
+000169a0 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMImportViewController._running
+00016984 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMImportViewController._source
+00016988 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMImportViewController._srcLabel
+00016994 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMImportViewController._statusLabel
+00016920 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMLogsViewController._rows
+0001691c (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMRecordsViewController._rows
+00016910 (__DATA,__objc_ivar) non-external (was a private external) _OBJC_IVAR_$_OMSettings._destDir
+00016914 (__DATA,__objc_ivar) non-external (was a private external) _OBJC_IVAR_$_OMSettings._nameConflict
+0001690c (__DATA,__objc_ivar) non-external (was a private external) _OBJC_IVAR_$_OMSettings._verifyAfterCopy
+00016934 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMSettingsViewController._verifySwitch
+00016930 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMStatusViewController._rows
+00016924 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMTextViewController._navTitle
+00016928 (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMTextViewController._text
+0001692c (__DATA,__objc_ivar) external _OBJC_IVAR_$_OMTextViewController._tv
+         (undefined) external _OBJC_METACLASS_$_NSObject (from libobjc)
+00016ab0 (__DATA,__objc_data) external _OBJC_METACLASS_$_OMAppDelegate
+00016bdc (__DATA,__objc_data) external _OBJC_METACLASS_$_OMBrowserViewController
+00016bb4 (__DATA,__objc_data) external _OBJC_METACLASS_$_OMChoiceViewController
+00016c04 (__DATA,__objc_data) external _OBJC_METACLASS_$_OMCopyEngine
+00016c2c (__DATA,__objc_data) external _OBJC_METACLASS_$_OMImportViewController
+00016b50 (__DATA,__objc_data) external _OBJC_METACLASS_$_OMLogsViewController
+00016a0c (__DATA,__objc_data) external _OBJC_METACLASS_$_OMProbe
+000169e4 (__DATA,__objc_data) external _OBJC_METACLASS_$_OMRecord
+00016b3c (__DATA,__objc_data) external _OBJC_METACLASS_$_OMRecordsViewController
+00016b14 (__DATA,__objc_data) external _OBJC_METACLASS_$_OMRootViewController
+000169bc (__DATA,__objc_data) external _OBJC_METACLASS_$_OMSettings
+00016ba0 (__DATA,__objc_data) external _OBJC_METACLASS_$_OMSettingsViewController
+00016b78 (__DATA,__objc_data) external _OBJC_METACLASS_$_OMStatusViewController
+00016b64 (__DATA,__objc_data) external _OBJC_METACLASS_$_OMTextViewController
+         (undefined) external _OBJC_METACLASS_$_UIResponder (from UIKit)
+         (undefined) external _OBJC_METACLASS_$_UITableViewController (from UIKit)
+         (undefined) external _OBJC_METACLASS_$_UIViewController (from UIKit)
+00008150 (__TEXT,__text) external [Thumb] _OMAppHome
+0000ac72 (__TEXT,__text) non-external [Thumb] _OMCompareNamesDesc
+000082ee (__TEXT,__text) external [Thumb] _OMDataDir
+000089ac (__TEXT,__text) external [Thumb] _OMErrnoText
+0000edd2 (__TEXT,__text) non-external [Thumb] _OMFileSHA256
+00009498 (__TEXT,__text) external [Thumb] _OMFormatBytes
+000095a8 (__TEXT,__text) external [Thumb] _OMHexString
+0000882c (__TEXT,__text) external [Thumb] _OMLog
+000089ea (__TEXT,__text) external [Thumb] _OMLogCurrentPath
+0000834c (__TEXT,__text) external [Thumb] _OMLogDir
+000089f8 (__TEXT,__text) external [Thumb] _OMLogFiles
+00008384 (__TEXT,__text) external [Thumb] _OMLogStart
+00008d24 (__TEXT,__text) external [Thumb] _OMLogTail
+00008154 (__TEXT,__text) external [Thumb] _OMPathInsideContainer
+00008314 (__TEXT,__text) external [Thumb] _OMRecordsPath
+0000ec9a (__TEXT,__text) non-external [Thumb] _OMResolveDest
+000081d4 (__TEXT,__text) non-external [Thumb] _OMResolveRealAncestor
+00009606 (__TEXT,__text) external [Thumb] _OMWriteProbe
+         (undefined) external _UIApplicationMain (from UIKit)
+00015380 (__DATA,__objc_const) non-external __OBJC_$_CLASS_METHODS_OMProbe
+00015304 (__DATA,__objc_const) non-external __OBJC_$_CLASS_METHODS_OMRecord
+000151c8 (__DATA,__objc_const) non-external __OBJC_$_CLASS_METHODS_OMSettings
+000158b8 (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_METHODS_OMAppDelegate
+00015ef8 (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_METHODS_OMBrowserViewController
+00015dec (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_METHODS_OMChoiceViewController
+00016054 (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_METHODS_OMCopyEngine
+000163cc (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_METHODS_OMImportViewController
+00015ab0 (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_METHODS_OMLogsViewController
+000159f4 (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_METHODS_OMRecordsViewController
+00016a20 (__DATA,__objc_data) non-external __OBJC_$_INSTANCE_METHODS_OMRootViewController(Picker)
+00015210 (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_METHODS_OMSettings
+00015cf4 (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_METHODS_OMSettingsViewController
+00015c2c (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_METHODS_OMStatusViewController
+00015b6c (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_METHODS_OMTextViewController
+000158f0 (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_VARIABLES_OMAppDelegate
+00015f84 (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_VARIABLES_OMBrowserViewController
+00015e3c (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_VARIABLES_OMChoiceViewController
+000160b0 (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_VARIABLES_OMCopyEngine
+0001644c (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_VARIABLES_OMImportViewController
+00015b00 (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_VARIABLES_OMLogsViewController
+00015a44 (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_VARIABLES_OMRecordsViewController
+00015278 (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_VARIABLES_OMSettings
+00015d80 (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_VARIABLES_OMSettingsViewController
+00015c7c (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_VARIABLES_OMStatusViewController
+00015b98 (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_VARIABLES_OMTextViewController
+000154f8 (__DATA,__objc_const) non-external __OBJC_$_PROP_LIST_NSObject
+00016298 (__DATA,__objc_const) non-external __OBJC_$_PROP_LIST_NSObject
+0001590c (__DATA,__objc_const) non-external __OBJC_$_PROP_LIST_OMAppDelegate
+00016508 (__DATA,__objc_const) non-external __OBJC_$_PROP_LIST_OMImportViewController
+000152bc (__DATA,__objc_const) non-external __OBJC_$_PROP_LIST_OMSettings
+000157b8 (__DATA,__objc_const) non-external __OBJC_$_PROP_LIST_UIApplicationDelegate
+000153f8 (__DATA,__objc_const) non-external __OBJC_$_PROTOCOL_INSTANCE_METHODS_NSObject
+00016198 (__DATA,__objc_const) non-external __OBJC_$_PROTOCOL_INSTANCE_METHODS_NSObject
+000159b4 (__DATA,__objc_const) non-external __OBJC_$_PROTOCOL_INSTANCE_METHODS_OMPathPickerDelegate
+00016180 (__DATA,__objc_const) non-external __OBJC_$_PROTOCOL_INSTANCE_METHODS_OMPathPickerDelegate
+000154e4 (__DATA,__objc_const) non-external __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_NSObject
+00016284 (__DATA,__objc_const) non-external __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_NSObject
+0001631c (__DATA,__objc_const) non-external __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_UIAlertViewDelegate
+0001557c (__DATA,__objc_const) non-external __OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_UIApplicationDelegate
+00015520 (__DATA,__objc_const) non-external __OBJC_$_PROTOCOL_METHOD_TYPES_NSObject
+000162c0 (__DATA,__objc_const) non-external __OBJC_$_PROTOCOL_METHOD_TYPES_NSObject
+000159c8 (__DATA,__objc_const) non-external __OBJC_$_PROTOCOL_METHOD_TYPES_OMPathPickerDelegate
+00016194 (__DATA,__objc_const) non-external __OBJC_$_PROTOCOL_METHOD_TYPES_OMPathPickerDelegate
+00016378 (__DATA,__objc_const) non-external __OBJC_$_PROTOCOL_METHOD_TYPES_UIAlertViewDelegate
+000157c8 (__DATA,__objc_const) non-external __OBJC_$_PROTOCOL_METHOD_TYPES_UIApplicationDelegate
+00016310 (__DATA,__objc_const) non-external __OBJC_$_PROTOCOL_REFS_UIAlertViewDelegate
+00015570 (__DATA,__objc_const) non-external __OBJC_$_PROTOCOL_REFS_UIApplicationDelegate
+00015884 (__DATA,__objc_const) non-external __OBJC_CLASS_PROTOCOLS_$_OMAppDelegate
+00016394 (__DATA,__objc_const) non-external __OBJC_CLASS_PROTOCOLS_$_OMImportViewController
+000153f0 (__DATA,__objc_const) non-external (was a private external) __OBJC_CLASS_PROTOCOLS_$_OMRootViewController(Picker)
+00015cc0 (__DATA,__objc_const) non-external __OBJC_CLASS_PROTOCOLS_$_OMSettingsViewController
+0001593c (__DATA,__objc_const) non-external __OBJC_CLASS_RO_$_OMAppDelegate
+00016004 (__DATA,__objc_const) non-external __OBJC_CLASS_RO_$_OMBrowserViewController
+00015ea8 (__DATA,__objc_const) non-external __OBJC_CLASS_RO_$_OMChoiceViewController
+00016158 (__DATA,__objc_const) non-external __OBJC_CLASS_RO_$_OMCopyEngine
+00016530 (__DATA,__objc_const) non-external __OBJC_CLASS_RO_$_OMImportViewController
+00015b1c (__DATA,__objc_const) non-external __OBJC_CLASS_RO_$_OMLogsViewController
+000153c8 (__DATA,__objc_const) non-external __OBJC_CLASS_RO_$_OMProbe
+00015358 (__DATA,__objc_const) non-external __OBJC_CLASS_RO_$_OMRecord
+00015a60 (__DATA,__objc_const) non-external __OBJC_CLASS_RO_$_OMRecordsViewController
+0001598c (__DATA,__objc_const) non-external __OBJC_CLASS_RO_$_OMRootViewController
+000152dc (__DATA,__objc_const) non-external __OBJC_CLASS_RO_$_OMSettings
+00015d9c (__DATA,__objc_const) non-external __OBJC_CLASS_RO_$_OMSettingsViewController
+00015c98 (__DATA,__objc_const) non-external __OBJC_CLASS_RO_$_OMStatusViewController
+00015bdc (__DATA,__objc_const) non-external __OBJC_CLASS_RO_$_OMTextViewController
+000151ac (__DATA,__objc_protolist) non-external (was a private external) __OBJC_LABEL_PROTOCOL_$_NSObject
+000151b4 (__DATA,__objc_protolist) non-external (was a private external) __OBJC_LABEL_PROTOCOL_$_OMPathPickerDelegate
+000151b8 (__DATA,__objc_protolist) non-external (was a private external) __OBJC_LABEL_PROTOCOL_$_UIAlertViewDelegate
+000151b0 (__DATA,__objc_protolist) non-external (was a private external) __OBJC_LABEL_PROTOCOL_$_UIApplicationDelegate
+00015890 (__DATA,__objc_const) non-external __OBJC_METACLASS_RO_$_OMAppDelegate
+00015ed0 (__DATA,__objc_const) non-external __OBJC_METACLASS_RO_$_OMBrowserViewController
+00015dc4 (__DATA,__objc_const) non-external __OBJC_METACLASS_RO_$_OMChoiceViewController
+0001602c (__DATA,__objc_const) non-external __OBJC_METACLASS_RO_$_OMCopyEngine
+000163a4 (__DATA,__objc_const) non-external __OBJC_METACLASS_RO_$_OMImportViewController
+00015a88 (__DATA,__objc_const) non-external __OBJC_METACLASS_RO_$_OMLogsViewController
+000153a0 (__DATA,__objc_const) non-external __OBJC_METACLASS_RO_$_OMProbe
+00015330 (__DATA,__objc_const) non-external __OBJC_METACLASS_RO_$_OMRecord
+000159cc (__DATA,__objc_const) non-external __OBJC_METACLASS_RO_$_OMRecordsViewController
+00015964 (__DATA,__objc_const) non-external __OBJC_METACLASS_RO_$_OMRootViewController
+000151e8 (__DATA,__objc_const) non-external __OBJC_METACLASS_RO_$_OMSettings
+00015ccc (__DATA,__objc_const) non-external __OBJC_METACLASS_RO_$_OMSettingsViewController
+00015c04 (__DATA,__objc_const) non-external __OBJC_METACLASS_RO_$_OMStatusViewController
+00015b44 (__DATA,__objc_const) non-external __OBJC_METACLASS_RO_$_OMTextViewController
+00016c44 (__DATA,__data) non-external (was a private external) __OBJC_PROTOCOL_$_NSObject
+00016cac (__DATA,__data) non-external (was a private external) __OBJC_PROTOCOL_$_OMPathPickerDelegate
+00016ce0 (__DATA,__data) non-external (was a private external) __OBJC_PROTOCOL_$_UIAlertViewDelegate
+00016c78 (__DATA,__data) non-external (was a private external) __OBJC_PROTOCOL_$_UIApplicationDelegate
+         (undefined) external ___CFConstantStringClassReference (from Foundation)
+         (undefined) external ___error (from libSystem)
+         (undefined) external ___floatundidf (from libSystem)
+00016c40 (__DATA,__data) non-external __dyld_private
+00004000 (__TEXT,__text) [referenced dynamically] external __mh_execute_header
+         (undefined) external __objc_empty_cache (from libobjc)
+         (undefined) external _access (from libSystem)
+         (undefined) external _close (from libSystem)
+         (undefined) external _exit (from libSystem)
+         (undefined) external _fflush (from libSystem)
+         (undefined) external _fopen (from libSystem)
+         (undefined) external _fprintf (from libSystem)
+         (undefined) external _fsync (from libSystem)
+00016d28 (__DATA,__bss) non-external _gLogDateFmt
+00016d18 (__DATA,__bss) non-external _gLogDirUsed
+00016d20 (__DATA,__bss) non-external _gLogFile
+00016d14 (__DATA,__bss) non-external _gLogLock
+00016d1c (__DATA,__bss) non-external _gLogPath
+         (undefined) external _getpid (from libSystem)
+000080c0 (__TEXT,__text) external [Thumb] _main
+0001029c (__TEXT,__text) non-external (was a private external) _main$shim
+         (undefined) external _memset (from libSystem)
+         (undefined) external _objc_enumerationMutation (from libobjc)
+         (undefined) external _objc_msgSend (from libobjc)
+000102b8 (__TEXT,__text) non-external (was a private external) [Thumb] _objc_msgSend$shim
+         (undefined) external _objc_msgSendSuper2 (from libobjc)
+         (undefined) external _objc_msgSend_stret (from libobjc)
+         (undefined) external _open (from libSystem)
+         (undefined) external _read (from libSystem)
+         (undefined) external _realpath$DARWIN_EXTSN (from libSystem)
+         (undefined) external _rename (from libSystem)
+00016d24 (__DATA,__bss) non-external _shared.s
+000080a8 (__TEXT,__text) external _start
+         (undefined) external _stat (from libSystem)
+         (undefined) external _statfs (from libSystem)
+         (undefined) external _strerror (from libSystem)
+         (undefined) external _time (from libSystem)
+         (undefined) external _uname (from libSystem)
+         (undefined) external _unlink (from libSystem)
+         (undefined) external _write (from libSystem)
+         (undefined) external dyld_stub_binder (from libSystem)

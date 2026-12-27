@@ -10,6 +10,8 @@
 #import <sys/mount.h>
 #import <sys/utsname.h>
 #import <time.h>
+#import <stdlib.h>
+#import <limits.h>
 
 static FILE *gLogFile = NULL;
 static NSString *gLogPath = nil;
@@ -22,6 +24,40 @@ static NSDateFormatter *gLogDateFmt = nil;
 NSString *OMAppHome(void)
 {
     return NSHomeDirectory();
+}
+
+/* 把路径解析到"最深的已存在祖先"的真实路径，再接回剩余部分。
+ * 这样即使目标目录还不存在，也能判断它最终落在哪棵树下（防 ../ 与符号链接绕过）。 */
+static NSString *OMResolveRealAncestor(NSString *path)
+{
+    NSString *p = [path stringByStandardizingPath];
+    NSString *rest = @"";
+    int guard = 0;
+    while ([p length] > 1 && guard++ < 64) {
+        char buf[PATH_MAX];
+        if (realpath([p fileSystemRepresentation], buf) != NULL) {
+            NSString *real = [NSString stringWithUTF8String:buf];
+            return [rest length] > 0 ? [real stringByAppendingPathComponent:rest] : real;
+        }
+        rest = [rest length] > 0
+            ? [[p lastPathComponent] stringByAppendingPathComponent:rest]
+            : [p lastPathComponent];
+        p = [p stringByDeletingLastPathComponent];
+    }
+    return [path stringByStandardizingPath];
+}
+
+BOOL OMPathInsideContainer(NSString *path)
+{
+    if ([path length] == 0) {
+        return NO;
+    }
+    NSString *root = OMResolveRealAncestor(OMAppHome());
+    NSString *real = OMResolveRealAncestor(path);
+    if ([real isEqualToString:root]) {
+        return YES;
+    }
+    return [real hasPrefix:[root stringByAppendingString:@"/"]];
 }
 
 NSString *OMDataDir(void)
@@ -396,9 +432,16 @@ BOOL OMWriteProbe(NSString *dir, NSString **detail)
     NSString *writeDetail = @"未测试（不是目录）";
     BOOL writeOK = NO;
     if (isDir) {
-        NSString *d = nil;
-        writeOK = OMWriteProbe(path, &d);
-        writeDetail = d ? d : @"-";
+        if (OMPathInsideContainer(path)) {
+            /* 容器内：做真实读写测试（唯一临时文件名，测完立刻删除并记录清理结果） */
+            NSString *d = nil;
+            writeOK = OMWriteProbe(path, &d);
+            writeDetail = d ? d : @"-";
+        } else {
+            /* 容器外：只做只读检查，不尝试写入，避免越界写 */
+            writeDetail = @"只读检查（容器外不写入）";
+            writeOK = NO;
+        }
     }
 
     OMLog(@"probe: %@ exists=%@ dir=%@ R=%@ W=%@ open=%@ write=%@ [%@]",

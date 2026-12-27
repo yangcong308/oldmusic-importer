@@ -588,6 +588,17 @@ static NSComparisonResult OMCompareNamesDesc(id a, id b, void *ctx)
     if (!isDir) {
         return;
     }
+    if (!OMPathInsideContainer(path)) {
+        OMLog(@"settings: 拒绝容器外目标目录 %@", path);
+        UIAlertView *a = [[UIAlertView alloc] initWithTitle:@"只能选容器内目录"
+                                                    message:[NSString stringWithFormat:
+                                                             @"%@\n不在本 App 容器内。本轮导入只允许写入容器，越界目录一律拒绝。", path]
+                                                   delegate:nil cancelButtonTitle:@"知道了" otherButtonTitles:nil];
+        [a show];
+        [a release];
+        [self.tableView reloadData];
+        return;
+    }
     NSString *detail = nil;
     if (OMWriteProbe(path, &detail)) {
         [OMSettings shared].destDir = path;

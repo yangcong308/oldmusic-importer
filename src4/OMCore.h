@@ -13,6 +13,8 @@ NSString *OMLogTail(NSString *path, NSUInteger maxBytes);
 /* ---------- 路径 ---------- */
 NSString *OMAppHome(void);
 NSString *OMDataDir(void);
+/* 写入是否限定在本 App 容器内（本轮只允许容器内写入，越权目录一律拒绝） */
+BOOL OMPathInsideContainer(NSString *path);
 NSString *OMRecordsPath(void);
 
 /* ---------- 设置 ---------- */

@@ -1,0 +1,4 @@
+otool=
+nm=
+llvm-objdump=/usr/bin/llvm-objdump
+llvm-nm=/usr/bin/llvm-nm

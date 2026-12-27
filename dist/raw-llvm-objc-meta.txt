@@ -1,0 +1,1200 @@
+/home/runner/work/oldmusic-importer/oldmusic-importer/build/oldmusicimport4:
+Contents of (__DATA,__objc_classlist) section
+00015174 0x169a8 _OBJC_CLASS_$_OMSettings
+           isa 0x169bc _OBJC_METACLASS_$_OMSettings
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x152dc (struct class_ro_t *)
+                    flags 0x0
+            instanceStart 4
+             instanceSize 16
+               ivarLayout 0x0
+                     name 0x13550 OMSettings
+              baseMethods 0x15210 (struct method_list_t *)
+		   entsize 12
+		     count 8
+		      name 0x1165f init
+		     types 0x136a3 @8@0:4
+		       imp 0x8ec3
+		      name 0x11c2d setDestDir:
+		     types 0x136b4 v12@0:4@8
+		       imp 0x8fed
+		      name 0x11d3e setVerifyAfterCopy:
+		     types 0x136be v12@0:4c8
+		       imp 0x9093
+		      name 0x11c8e setNameConflict:
+		     types 0x136c8 v12@0:4i8
+		       imp 0x911b
+		      name 0x108a8 dealloc
+		     types 0x136d2 v8@0:4
+		       imp 0x91d7
+		      name 0x10734 destDir
+		     types 0x136a3 @8@0:4
+		       imp 0x9217
+		      name 0x10943 verifyAfterCopy
+		     types 0x136d9 c8@0:4
+		       imp 0x921b
+		      name 0x1194b nameConflict
+		     types 0x136e0 i8@0:4
+		       imp 0x9221
+            baseProtocols 0x0
+                    ivars 0x15278
+                    entsize 20
+                      count 3
+			   offset 0x1690c 4
+			     name 0x10953 _verifyAfterCopy
+			     type 0x136e7 c
+			alignment 0
+			     size 1
+			   offset 0x16910 8
+			     name 0x10886 _destDir
+			     type 0x136e9 @"NSString"
+			alignment 2
+			     size 4
+			   offset 0x16914 12
+			     name 0x108d8 _nameConflict
+			     type 0x136f5 i
+			alignment 2
+			     size 4
+           weakIvarLayout 0x0
+           baseProperties 0x152bc
+                    entsize 8
+                      count 3
+			     name 0x10734 destDir
+			attributes 0x1068c T@"NSString",&,N,V_destDir
+			     name 0x10943 verifyAfterCopy
+			attributes 0x106c8 Tc,N,V_verifyAfterCopy
+			     name 0x1194b nameConflict
+			attributes 0x10812 Ti,N,V_nameConflict
+Meta Class
+           isa 0x0
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x151e8 (struct class_ro_t *)
+                    flags 0x1 RO_META
+            instanceStart 20
+             instanceSize 20
+               ivarLayout 0x0
+                     name 0x13550 OMSettings
+              baseMethods 0x151c8 (struct method_list_t *)
+		   entsize 12
+		     count 2
+		      name 0x11d5d shared
+		     types 0x136a3 @8@0:4
+		       imp 0x8e7d
+		      name 0x113a5 conflictTitle:
+		     types 0x136aa @12@0:4i8
+		       imp 0x91ab
+            baseProtocols 0x0
+                    ivars 0x0
+           weakIvarLayout 0x0
+           baseProperties 0x0
+00015178 0x169d0 _OBJC_CLASS_$_OMRecord
+           isa 0x169e4 _OBJC_METACLASS_$_OMRecord
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x15358 (struct class_ro_t *)
+                    flags 0x0
+            instanceStart 4
+             instanceSize 4
+               ivarLayout 0x0
+                     name 0x1355b OMRecord
+              baseMethods 0x0 (struct method_list_t *)
+            baseProtocols 0x0
+                    ivars 0x0
+           weakIvarLayout 0x0
+           baseProperties 0x0
+Meta Class
+           isa 0x0
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x15330 (struct class_ro_t *)
+                    flags 0x1 RO_META
+            instanceStart 20
+             instanceSize 20
+               ivarLayout 0x0
+                     name 0x1355b OMRecord
+              baseMethods 0x15304 (struct method_list_t *)
+		   entsize 12
+		     count 3
+		      name 0x106fb all
+		     types 0x136a3 @8@0:4
+		       imp 0x9225
+		      name 0x1097d addRecord:
+		     types 0x136b4 v12@0:4@8
+		       imp 0x9295
+		      name 0x11388 clearAll
+		     types 0x136d2 v8@0:4
+		       imp 0x9429
+            baseProtocols 0x0
+                    ivars 0x0
+           weakIvarLayout 0x0
+           baseProperties 0x0
+0001517c 0x169f8 _OBJC_CLASS_$_OMProbe
+           isa 0x16a0c _OBJC_METACLASS_$_OMProbe
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x153c8 (struct class_ro_t *)
+                    flags 0x0
+            instanceStart 4
+             instanceSize 4
+               ivarLayout 0x0
+                     name 0x13564 OMProbe
+              baseMethods 0x0 (struct method_list_t *)
+            baseProtocols 0x0
+                    ivars 0x0
+           weakIvarLayout 0x0
+           baseProperties 0x0
+Meta Class
+           isa 0x0
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x153a0 (struct class_ro_t *)
+                    flags 0x1 RO_META
+            instanceStart 20
+             instanceSize 20
+               ivarLayout 0x0
+                     name 0x13564 OMProbe
+              baseMethods 0x15380 (struct method_list_t *)
+		   entsize 12
+		     count 2
+		      name 0x11b2a probeOne:
+		     types 0x136f7 @12@0:4@8
+		       imp 0x9889
+		      name 0x10787 run
+		     types 0x136a3 @8@0:4
+		       imp 0x9beb
+            baseProtocols 0x0
+                    ivars 0x0
+           weakIvarLayout 0x0
+           baseProperties 0x0
+00015180 0x16a9c _OBJC_CLASS_$_OMAppDelegate
+           isa 0x16ab0 _OBJC_METACLASS_$_OMAppDelegate
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x1593c (struct class_ro_t *)
+                    flags 0x0
+            instanceStart 4
+             instanceSize 8
+               ivarLayout 0x0
+                     name 0x1356c OMAppDelegate
+              baseMethods 0x158b8 (struct method_list_t *)
+		   entsize 12
+		     count 4
+		      name 0x10b79 application:didFinishLaunchingWithOptions:
+		     types 0x13792 c16@0:4@8@12
+		       imp 0x9d25
+		      name 0x1116d applicationDidEnterBackground:
+		     types 0x136b4 v12@0:4@8
+		       imp 0x9eff
+		      name 0x11296 applicationWillTerminate:
+		     types 0x136b4 v12@0:4@8
+		       imp 0x9f0d
+		      name 0x108a8 dealloc
+		     types 0x136d2 v8@0:4
+		       imp 0x9f1b
+            baseProtocols 0x15884
+                      count 1
+		      list[0] 0x16c78 (struct protocol_t *)
+			      isa 0x0
+			     name 0x1357a UIApplicationDelegate
+			protocols 0x15570
+		  instanceMethods 0x0 (struct method_list_t *)
+		     classMethods 0x0 (struct method_list_t *)
+	  optionalInstanceMethods 0x1557c
+	     optionalClassMethods 0x0
+	       instanceProperties 0x157b8
+                    ivars 0x158f0
+                    entsize 20
+                      count 1
+			   offset 0x16918 4
+			     name 0x106ee _window
+			     type 0x13e93 @"UIWindow"
+			alignment 2
+			     size 4
+           weakIvarLayout 0x0
+           baseProperties 0x1590c
+                    entsize 8
+                      count 5
+			     name 0x12002 window
+			attributes 0x106af T@"UIWindow",&,N
+			     name 0x1164b hash
+			attributes 0x10805 TI,R
+			     name 0x11eb6 superclass
+			attributes 0x107df T#,R
+			     name 0x114c3 description
+			attributes 0x107ec T@"NSString",R,C
+			     name 0x11480 debugDescription
+			attributes 0x107ec T@"NSString",R,C
+Meta Class
+           isa 0x0
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x15890 (struct class_ro_t *)
+                    flags 0x1 RO_META
+            instanceStart 20
+             instanceSize 20
+               ivarLayout 0x0
+                     name 0x1356c OMAppDelegate
+              baseMethods 0x0 (struct method_list_t *)
+            baseProtocols 0x15884
+                      count 1
+		      list[0] 0x16c78 (struct protocol_t *)
+			      isa 0x0
+			     name 0x1357a UIApplicationDelegate
+			protocols 0x15570
+		  instanceMethods 0x0 (struct method_list_t *)
+		     classMethods 0x0 (struct method_list_t *)
+	  optionalInstanceMethods 0x1557c
+	     optionalClassMethods 0x0
+	       instanceProperties 0x157b8
+                    ivars 0x0
+           weakIvarLayout 0x0
+           baseProperties 0x0
+00015184 0x16a88 _OBJC_CLASS_$_OMRootViewController
+           isa 0x16b14 _OBJC_METACLASS_$_OMRootViewController
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x1598c (struct class_ro_t *)
+                    flags 0x0
+            instanceStart 4
+             instanceSize 4
+               ivarLayout 0x0
+                     name 0x13599 OMRootViewController
+              baseMethods 0x16a20 (struct method_list_t *)
+		   entsize 12
+		     count 8
+		      name 0x1133e browser:didPickPath:isDirectory:
+		     types 0x13ed0 v20@0:4@8@12c16
+		       imp 0xa403
+		      name 0x11fd5 viewDidLoad
+		     types 0x136d2 v8@0:4
+		       imp 0x9f67
+		      name 0x1198a numberOfSectionsInTableView:
+		     types 0x13e9f i12@0:4@8
+		       imp 0xa063
+		      name 0x11f2d tableView:numberOfRowsInSection:
+		     types 0x13ea9 i16@0:4@8i12
+		       imp 0xa067
+		      name 0x11f71 tableView:titleForHeaderInSection:
+		     types 0x13eb6 @16@0:4@8i12
+		       imp 0xa06b
+		      name 0x11f4e tableView:titleForFooterInSection:
+		     types 0x13eb6 @16@0:4@8i12
+		       imp 0xa077
+		      name 0x11ee9 tableView:cellForRowAtIndexPath:
+		     types 0x13ec3 @16@0:4@8@12
+		       imp 0xa149
+		      name 0x11f0a tableView:didSelectRowAtIndexPath:
+		     types 0x1380b v16@0:4@8@12
+		       imp 0xa291
+            baseProtocols 0x153f0
+                      count 1
+		      list[0] 0x16cac (struct protocol_t *)
+			      isa 0x0
+			     name 0x135b5 OMPathPickerDelegate
+			protocols 0x0
+		  instanceMethods 0x159b4 (struct method_list_t *)
+			   entsize 12
+			     count 1
+			      name 0x1133e browser:didPickPath:isDirectory:
+			     types 0x13ed0 v20@0:4@8@12c16
+			       imp 0x0
+		     classMethods 0x0 (struct method_list_t *)
+	  optionalInstanceMethods 0x0
+	     optionalClassMethods 0x0
+	       instanceProperties 0x0
+                    ivars 0x0
+           weakIvarLayout 0x0
+           baseProperties 0x0
+Meta Class
+           isa 0x0
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x15964 (struct class_ro_t *)
+                    flags 0x1 RO_META
+            instanceStart 20
+             instanceSize 20
+               ivarLayout 0x0
+                     name 0x13599 OMRootViewController
+              baseMethods 0x0 (struct method_list_t *)
+            baseProtocols 0x153f0
+                      count 1
+		      list[0] 0x16cac (struct protocol_t *)
+			      isa 0x0
+			     name 0x135b5 OMPathPickerDelegate
+			protocols 0x0
+		  instanceMethods 0x159b4 (struct method_list_t *)
+			   entsize 12
+			     count 1
+			      name 0x1133e browser:didPickPath:isDirectory:
+			     types 0x13ed0 v20@0:4@8@12c16
+			       imp 0x0
+		     classMethods 0x0 (struct method_list_t *)
+	  optionalInstanceMethods 0x0
+	     optionalClassMethods 0x0
+	       instanceProperties 0x0
+                    ivars 0x0
+           weakIvarLayout 0x0
+           baseProperties 0x0
+00015188 0x16ac4 _OBJC_CLASS_$_OMRecordsViewController
+           isa 0x16b3c _OBJC_METACLASS_$_OMRecordsViewController
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x15a60 (struct class_ro_t *)
+                    flags 0x0
+            instanceStart 4
+             instanceSize 8
+               ivarLayout 0x0
+                     name 0x135ca OMRecordsViewController
+              baseMethods 0x159f4 (struct method_list_t *)
+		   entsize 12
+		     count 6
+		      name 0x11fd5 viewDidLoad
+		     types 0x136d2 v8@0:4
+		       imp 0xa48f
+		      name 0x11b5d reload
+		     types 0x136d2 v8@0:4
+		       imp 0xa5a7
+		      name 0x11f2d tableView:numberOfRowsInSection:
+		     types 0x13ea9 i16@0:4@8i12
+		       imp 0xa61f
+		      name 0x11ee9 tableView:cellForRowAtIndexPath:
+		     types 0x13ec3 @16@0:4@8@12
+		       imp 0xa63d
+		      name 0x11f0a tableView:didSelectRowAtIndexPath:
+		     types 0x1380b v16@0:4@8@12
+		       imp 0xa8d5
+		      name 0x108a8 dealloc
+		     types 0x136d2 v8@0:4
+		       imp 0xab0b
+            baseProtocols 0x0
+                    ivars 0x15a44
+                    entsize 20
+                      count 1
+			   offset 0x1691c 4
+			     name 0x1078b _rows
+			     type 0x13f13 @"NSArray"
+			alignment 2
+			     size 4
+           weakIvarLayout 0x0
+           baseProperties 0x0
+Meta Class
+           isa 0x0
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x159cc (struct class_ro_t *)
+                    flags 0x1 RO_META
+            instanceStart 20
+             instanceSize 20
+               ivarLayout 0x0
+                     name 0x135ca OMRecordsViewController
+              baseMethods 0x0 (struct method_list_t *)
+            baseProtocols 0x0
+                    ivars 0x0
+           weakIvarLayout 0x0
+           baseProperties 0x0
+0001518c 0x16aec _OBJC_CLASS_$_OMLogsViewController
+           isa 0x16b50 _OBJC_METACLASS_$_OMLogsViewController
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x15b1c (struct class_ro_t *)
+                    flags 0x0
+            instanceStart 4
+             instanceSize 8
+               ivarLayout 0x0
+                     name 0x135e2 OMLogsViewController
+              baseMethods 0x15ab0 (struct method_list_t *)
+		   entsize 12
+		     count 6
+		      name 0x11fd5 viewDidLoad
+		     types 0x136d2 v8@0:4
+		       imp 0xab57
+		      name 0x11b5d reload
+		     types 0x136d2 v8@0:4
+		       imp 0xacc5
+		      name 0x11f2d tableView:numberOfRowsInSection:
+		     types 0x13ea9 i16@0:4@8i12
+		       imp 0xad41
+		      name 0x11ee9 tableView:cellForRowAtIndexPath:
+		     types 0x13ec3 @16@0:4@8@12
+		       imp 0xad5f
+		      name 0x11f0a tableView:didSelectRowAtIndexPath:
+		     types 0x1380b v16@0:4@8@12
+		       imp 0xaf37
+		      name 0x108a8 dealloc
+		     types 0x136d2 v8@0:4
+		       imp 0xb069
+            baseProtocols 0x0
+                    ivars 0x15b00
+                    entsize 20
+                      count 1
+			   offset 0x16920 4
+			     name 0x1078b _rows
+			     type 0x13f13 @"NSArray"
+			alignment 2
+			     size 4
+           weakIvarLayout 0x0
+           baseProperties 0x0
+Meta Class
+           isa 0x0
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x15a88 (struct class_ro_t *)
+                    flags 0x1 RO_META
+            instanceStart 20
+             instanceSize 20
+               ivarLayout 0x0
+                     name 0x135e2 OMLogsViewController
+              baseMethods 0x0 (struct method_list_t *)
+            baseProtocols 0x0
+                    ivars 0x0
+           weakIvarLayout 0x0
+           baseProperties 0x0
+00015190 0x16b28 _OBJC_CLASS_$_OMTextViewController
+           isa 0x16b64 _OBJC_METACLASS_$_OMTextViewController
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x15bdc (struct class_ro_t *)
+                    flags 0x0
+            instanceStart 4
+             instanceSize 16
+               ivarLayout 0x0
+                     name 0x135f7 OMTextViewController
+              baseMethods 0x15b6c (struct method_list_t *)
+		   entsize 12
+		     count 3
+		      name 0x1183c initWithTitle:text:
+		     types 0x13ec3 @16@0:4@8@12
+		       imp 0xb0b5
+		      name 0x11fd5 viewDidLoad
+		     types 0x136d2 v8@0:4
+		       imp 0xb12f
+		      name 0x108a8 dealloc
+		     types 0x136d2 v8@0:4
+		       imp 0xb33b
+            baseProtocols 0x0
+                    ivars 0x15b98
+                    entsize 20
+                      count 3
+			   offset 0x1692c 4
+			     name 0x106df _tv
+			     type 0x13f1e @"UITextView"
+			alignment 2
+			     size 4
+			   offset 0x16928 8
+			     name 0x107d9 _text
+			     type 0x136e9 @"NSString"
+			alignment 2
+			     size 4
+			   offset 0x16924 12
+			     name 0x10769 _navTitle
+			     type 0x136e9 @"NSString"
+			alignment 2
+			     size 4
+           weakIvarLayout 0x0
+           baseProperties 0x0
+Meta Class
+           isa 0x0
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x15b44 (struct class_ro_t *)
+                    flags 0x1 RO_META
+            instanceStart 20
+             instanceSize 20
+               ivarLayout 0x0
+                     name 0x135f7 OMTextViewController
+              baseMethods 0x0 (struct method_list_t *)
+            baseProtocols 0x0
+                    ivars 0x0
+           weakIvarLayout 0x0
+           baseProperties 0x0
+00015194 0x16b00 _OBJC_CLASS_$_OMStatusViewController
+           isa 0x16b78 _OBJC_METACLASS_$_OMStatusViewController
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x15c98 (struct class_ro_t *)
+                    flags 0x0
+            instanceStart 4
+             instanceSize 8
+               ivarLayout 0x0
+                     name 0x1360c OMStatusViewController
+              baseMethods 0x15c2c (struct method_list_t *)
+		   entsize 12
+		     count 6
+		      name 0x11fd5 viewDidLoad
+		     types 0x136d2 v8@0:4
+		       imp 0xb3b1
+		      name 0x1198a numberOfSectionsInTableView:
+		     types 0x13e9f i12@0:4@8
+		       imp 0xbfa9
+		      name 0x11f2d tableView:numberOfRowsInSection:
+		     types 0x13ea9 i16@0:4@8i12
+		       imp 0xbfad
+		      name 0x11f71 tableView:titleForHeaderInSection:
+		     types 0x13eb6 @16@0:4@8i12
+		       imp 0xbfcb
+		      name 0x11ee9 tableView:cellForRowAtIndexPath:
+		     types 0x13ec3 @16@0:4@8@12
+		       imp 0xbfd7
+		      name 0x108a8 dealloc
+		     types 0x136d2 v8@0:4
+		       imp 0xc11d
+            baseProtocols 0x0
+                    ivars 0x15c7c
+                    entsize 20
+                      count 1
+			   offset 0x16930 4
+			     name 0x1078b _rows
+			     type 0x13f13 @"NSArray"
+			alignment 2
+			     size 4
+           weakIvarLayout 0x0
+           baseProperties 0x0
+Meta Class
+           isa 0x0
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x15c04 (struct class_ro_t *)
+                    flags 0x1 RO_META
+            instanceStart 20
+             instanceSize 20
+               ivarLayout 0x0
+                     name 0x1360c OMStatusViewController
+              baseMethods 0x0 (struct method_list_t *)
+            baseProtocols 0x0
+                    ivars 0x0
+           weakIvarLayout 0x0
+           baseProperties 0x0
+00015198 0x16ad8 _OBJC_CLASS_$_OMSettingsViewController
+           isa 0x16ba0 _OBJC_METACLASS_$_OMSettingsViewController
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x15d9c (struct class_ro_t *)
+                    flags 0x0
+            instanceStart 4
+             instanceSize 8
+               ivarLayout 0x0
+                     name 0x13623 OMSettingsViewController
+              baseMethods 0x15cf4 (struct method_list_t *)
+		   entsize 12
+		     count 11
+		      name 0x11fd5 viewDidLoad
+		     types 0x136d2 v8@0:4
+		       imp 0xc169
+		      name 0x1198a numberOfSectionsInTableView:
+		     types 0x13e9f i12@0:4@8
+		       imp 0xc1c1
+		      name 0x11f2d tableView:numberOfRowsInSection:
+		     types 0x13ea9 i16@0:4@8i12
+		       imp 0xc1c5
+		      name 0x11f71 tableView:titleForHeaderInSection:
+		     types 0x13eb6 @16@0:4@8i12
+		       imp 0xc1cf
+		      name 0x11f4e tableView:titleForFooterInSection:
+		     types 0x13eb6 @16@0:4@8i12
+		       imp 0xc1fb
+		      name 0x11ee9 tableView:cellForRowAtIndexPath:
+		     types 0x13ec3 @16@0:4@8@12
+		       imp 0xc20d
+		      name 0x11fc1 verifyToggled:
+		     types 0x136b4 v12@0:4@8
+		       imp 0xc61b
+		      name 0x11f0a tableView:didSelectRowAtIndexPath:
+		     types 0x1380b v16@0:4@8@12
+		       imp 0xc671
+		      name 0x1071e conflictPicked:
+		     types 0x136b4 v12@0:4@8
+		       imp 0xc82b
+		      name 0x1133e browser:didPickPath:isDirectory:
+		     types 0x13ed0 v20@0:4@8@12c16
+		       imp 0xc899
+		      name 0x108a8 dealloc
+		     types 0x136d2 v8@0:4
+		       imp 0xcaab
+            baseProtocols 0x15cc0
+                      count 1
+		      list[0] 0x16cac (struct protocol_t *)
+			      isa 0x0
+			     name 0x135b5 OMPathPickerDelegate
+			protocols 0x0
+		  instanceMethods 0x159b4 (struct method_list_t *)
+			   entsize 12
+			     count 1
+			      name 0x1133e browser:didPickPath:isDirectory:
+			     types 0x13ed0 v20@0:4@8@12c16
+			       imp 0x0
+		     classMethods 0x0 (struct method_list_t *)
+	  optionalInstanceMethods 0x0
+	     optionalClassMethods 0x0
+	       instanceProperties 0x0
+                    ivars 0x15d80
+                    entsize 20
+                      count 1
+			   offset 0x16934 4
+			     name 0x10964 _verifySwitch
+			     type 0x13f2c @"UISwitch"
+			alignment 2
+			     size 4
+           weakIvarLayout 0x0
+           baseProperties 0x0
+Meta Class
+           isa 0x0
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x15ccc (struct class_ro_t *)
+                    flags 0x1 RO_META
+            instanceStart 20
+             instanceSize 20
+               ivarLayout 0x0
+                     name 0x13623 OMSettingsViewController
+              baseMethods 0x0 (struct method_list_t *)
+            baseProtocols 0x15cc0
+                      count 1
+		      list[0] 0x16cac (struct protocol_t *)
+			      isa 0x0
+			     name 0x135b5 OMPathPickerDelegate
+			protocols 0x0
+		  instanceMethods 0x159b4 (struct method_list_t *)
+			   entsize 12
+			     count 1
+			      name 0x1133e browser:didPickPath:isDirectory:
+			     types 0x13ed0 v20@0:4@8@12c16
+			       imp 0x0
+		     classMethods 0x0 (struct method_list_t *)
+	  optionalInstanceMethods 0x0
+	     optionalClassMethods 0x0
+	       instanceProperties 0x0
+                    ivars 0x0
+           weakIvarLayout 0x0
+           baseProperties 0x0
+0001519c 0x16b8c _OBJC_CLASS_$_OMChoiceViewController
+           isa 0x16bb4 _OBJC_METACLASS_$_OMChoiceViewController
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x15ea8 (struct class_ro_t *)
+                    flags 0x0
+            instanceStart 4
+             instanceSize 24
+               ivarLayout 0x0
+                     name 0x1363c OMChoiceViewController
+              baseMethods 0x15dec (struct method_list_t *)
+		   entsize 12
+		     count 6
+		      name 0x117eb initWithTitle:options:selected:target:action:
+		     types 0x13f38 @28@0:4@8@12i16@20:24
+		       imp 0xcaf7
+		      name 0x11fd5 viewDidLoad
+		     types 0x136d2 v8@0:4
+		       imp 0xcbaf
+		      name 0x11f2d tableView:numberOfRowsInSection:
+		     types 0x13ea9 i16@0:4@8i12
+		       imp 0xcbfd
+		      name 0x11ee9 tableView:cellForRowAtIndexPath:
+		     types 0x13ec3 @16@0:4@8@12
+		       imp 0xcc1b
+		      name 0x11f0a tableView:didSelectRowAtIndexPath:
+		     types 0x1380b v16@0:4@8@12
+		       imp 0xcd2b
+		      name 0x108a8 dealloc
+		     types 0x136d2 v8@0:4
+		       imp 0xce07
+            baseProtocols 0x0
+                    ivars 0x15e3c
+                    entsize 20
+                      count 5
+			   offset 0x1693c 4
+			     name 0x108ee _options
+			     type 0x13f13 @"NSArray"
+			alignment 2
+			     size 4
+			   offset 0x16940 8
+			     name 0x107a1 _selected
+			     type 0x136f5 i
+			alignment 2
+			     size 4
+			   offset 0x16944 12
+			     name 0x1080a _target
+			     type 0x13f4e @
+			alignment 2
+			     size 4
+			   offset 0x16948 16
+			     name 0x10684 _action
+			     type 0x13f50 :
+			alignment 2
+			     size 4
+			   offset 0x16938 20
+			     name 0x10769 _navTitle
+			     type 0x136e9 @"NSString"
+			alignment 2
+			     size 4
+           weakIvarLayout 0x0
+           baseProperties 0x0
+Meta Class
+           isa 0x0
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x15dc4 (struct class_ro_t *)
+                    flags 0x1 RO_META
+            instanceStart 20
+             instanceSize 20
+               ivarLayout 0x0
+                     name 0x1363c OMChoiceViewController
+              baseMethods 0x0 (struct method_list_t *)
+            baseProtocols 0x0
+                    ivars 0x0
+           weakIvarLayout 0x0
+           baseProperties 0x0
+000151a0 0x16bc8 _OBJC_CLASS_$_OMBrowserViewController
+           isa 0x16bdc _OBJC_METACLASS_$_OMBrowserViewController
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x16004 (struct class_ro_t *)
+                    flags 0x0
+            instanceStart 4
+             instanceSize 28
+               ivarLayout 0x0
+                     name 0x13653 OMBrowserViewController
+              baseMethods 0x15ef8 (struct method_list_t *)
+		   entsize 12
+		     count 11
+		      name 0x116e7 initWithPath:directoryMode:delegate:
+		     types 0x13f52 @20@0:4@8c12@16
+		       imp 0xce69
+		      name 0x11fd5 viewDidLoad
+		     types 0x136d2 v8@0:4
+		       imp 0xcf5b
+		      name 0x108e6 loadDir
+		     types 0x136d2 v8@0:4
+		       imp 0xd18d
+		      name 0x11612 goUp
+		     types 0x136d2 v8@0:4
+		       imp 0xd57b
+		      name 0x11abc pickCurrentDir
+		     types 0x136d2 v8@0:4
+		       imp 0xd631
+		      name 0x1198a numberOfSectionsInTableView:
+		     types 0x13e9f i12@0:4@8
+		       imp 0xd689
+		      name 0x11f71 tableView:titleForHeaderInSection:
+		     types 0x13eb6 @16@0:4@8i12
+		       imp 0xd6a1
+		      name 0x11f2d tableView:numberOfRowsInSection:
+		     types 0x13ea9 i16@0:4@8i12
+		       imp 0xd6dd
+		      name 0x11ee9 tableView:cellForRowAtIndexPath:
+		     types 0x13ec3 @16@0:4@8@12
+		       imp 0xd721
+		      name 0x11f0a tableView:didSelectRowAtIndexPath:
+		     types 0x1380b v16@0:4@8@12
+		       imp 0xda05
+		      name 0x108a8 dealloc
+		     types 0x136d2 v8@0:4
+		       imp 0xdc3d
+            baseProtocols 0x0
+                    ivars 0x15f84
+                    entsize 20
+                      count 6
+			   offset 0x1694c 4
+			     name 0x10719 _dir
+			     type 0x136e9 @"NSString"
+			alignment 2
+			     size 4
+			   offset 0x16958 8
+			     name 0x1072e _dirs
+			     type 0x13f13 @"NSArray"
+			alignment 2
+			     size 4
+			   offset 0x1695c 12
+			     name 0x108c9 _files
+			     type 0x13f13 @"NSArray"
+			alignment 2
+			     size 4
+			   offset 0x16950 16
+			     name 0x1089f _dirMode
+			     type 0x136e7 c
+			alignment 0
+			     size 1
+			   offset 0x16954 20
+			     name 0x106ff _delegate
+			     type 0x13f4e @
+			alignment 2
+			     size 4
+			   offset 0x16960 24
+			     name 0x10756 _loadError
+			     type 0x136e9 @"NSString"
+			alignment 2
+			     size 4
+           weakIvarLayout 0x0
+           baseProperties 0x0
+Meta Class
+           isa 0x0
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x15ed0 (struct class_ro_t *)
+                    flags 0x1 RO_META
+            instanceStart 20
+             instanceSize 20
+               ivarLayout 0x0
+                     name 0x13653 OMBrowserViewController
+              baseMethods 0x0 (struct method_list_t *)
+            baseProtocols 0x0
+                    ivars 0x0
+           weakIvarLayout 0x0
+           baseProperties 0x0
+000151a4 0x16bf0 _OBJC_CLASS_$_OMCopyEngine
+           isa 0x16c04 _OBJC_METACLASS_$_OMCopyEngine
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x16158 (struct class_ro_t *)
+                    flags 0x0
+            instanceStart 4
+             instanceSize 36
+               ivarLayout 0x0
+                     name 0x1366b OMCopyEngine
+              baseMethods 0x16054 (struct method_list_t *)
+		   entsize 12
+		     count 7
+		      name 0x11728 initWithSource:destDir:verify:conflict:target:progress:done:
+		     types 0x13f62 @36@0:4@8@12c16i20@24:28:32
+		       imp 0xdcc9
+		      name 0x11dba start
+		     types 0x136d2 v8@0:4
+		       imp 0xdd3f
+		      name 0x1137b cancel
+		     types 0x136d2 v8@0:4
+		       imp 0xdd7b
+		      name 0x11af1 postProgress:
+		     types 0x136b4 v12@0:4@8
+		       imp 0xdd8f
+		      name 0x108d0 finish:
+		     types 0x136b4 v12@0:4@8
+		       imp 0xddcf
+		      name 0x10787 run
+		     types 0x136d2 v8@0:4
+		       imp 0xde0f
+		      name 0x108a8 dealloc
+		     types 0x136d2 v8@0:4
+		       imp 0xeeb5
+            baseProtocols 0x0
+                    ivars 0x160b0
+                    entsize 20
+                      count 8
+			   offset 0x16964 4
+			     name 0x10921 _src
+			     type 0x136e9 @"NSString"
+			alignment 2
+			     size 4
+			   offset 0x16968 8
+			     name 0x106a7 _dstDir
+			     type 0x136e9 @"NSString"
+			alignment 2
+			     size 4
+			   offset 0x1696c 12
+			     name 0x10826 _verify
+			     type 0x136e7 c
+			alignment 0
+			     size 1
+			   offset 0x16970 16
+			     name 0x1085c _conflict
+			     type 0x136f5 i
+			alignment 2
+			     size 4
+			   offset 0x16974 20
+			     name 0x1080a _target
+			     type 0x13f4e @
+			alignment 2
+			     size 4
+			   offset 0x16978 24
+			     name 0x108fb _progressSel
+			     type 0x13f50 :
+			alignment 2
+			     size 4
+			   offset 0x1697c 28
+			     name 0x108b0 _doneSel
+			     type 0x13f50 :
+			alignment 2
+			     size 4
+			   offset 0x16980 32
+			     name 0x107e4 _cancel
+			     type 0x136f5 i
+			alignment 2
+			     size 4
+           weakIvarLayout 0x0
+           baseProperties 0x0
+Meta Class
+           isa 0x0
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x1602c (struct class_ro_t *)
+                    flags 0x1 RO_META
+            instanceStart 20
+             instanceSize 20
+               ivarLayout 0x0
+                     name 0x1366b OMCopyEngine
+              baseMethods 0x0 (struct method_list_t *)
+            baseProtocols 0x0
+                    ivars 0x0
+           weakIvarLayout 0x0
+           baseProperties 0x0
+000151a8 0x16c18 _OBJC_CLASS_$_OMImportViewController
+           isa 0x16c2c _OBJC_METACLASS_$_OMImportViewController
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x16530 (struct class_ro_t *)
+                    flags 0x0
+            instanceStart 4
+             instanceSize 37
+               ivarLayout 0x0
+                     name 0x13678 OMImportViewController
+              baseMethods 0x163cc (struct method_list_t *)
+		   entsize 12
+		     count 10
+		      name 0x11765 initWithSourcePath:
+		     types 0x136f7 @12@0:4@8
+		       imp 0xeeff
+		      name 0x11fd5 viewDidLoad
+		     types 0x136d2 v8@0:4
+		       imp 0xef59
+		      name 0x11acb pickSource
+		     types 0x136d2 v8@0:4
+		       imp 0xf649
+		      name 0x1133e browser:didPickPath:isDirectory:
+		     types 0x13ed0 v20@0:4@8@12c16
+		       imp 0xf73b
+		      name 0x11dc0 startOrCancel
+		     types 0x136d2 v8@0:4
+		       imp 0xf815
+		      name 0x1130b beginCopy
+		     types 0x136d2 v8@0:4
+		       imp 0xfaa9
+		      name 0x1083c alertView:clickedButtonAtIndex:
+		     types 0x137d2 v16@0:4@8i12
+		       imp 0xfd01
+		      name 0x10746 engineProgress:
+		     types 0x136b4 v12@0:4@8
+		       imp 0xfdb1
+		      name 0x1159f engineDone:
+		     types 0x136b4 v12@0:4@8
+		       imp 0xfee9
+		      name 0x108a8 dealloc
+		     types 0x136d2 v8@0:4
+		       imp 0x101d9
+            baseProtocols 0x16394
+                      count 2
+		      list[0] 0x16cac (struct protocol_t *)
+			      isa 0x0
+			     name 0x135b5 OMPathPickerDelegate
+			protocols 0x0
+		  instanceMethods 0x159b4 (struct method_list_t *)
+			   entsize 12
+			     count 1
+			      name 0x1133e browser:didPickPath:isDirectory:
+			     types 0x13ed0 v20@0:4@8@12c16
+			       imp 0x0
+		     classMethods 0x0 (struct method_list_t *)
+	  optionalInstanceMethods 0x0
+	     optionalClassMethods 0x0
+	       instanceProperties 0x0
+		      list[1] 0x16ce0 (struct protocol_t *)
+			      isa 0x0
+			     name 0x1368f UIAlertViewDelegate
+			protocols 0x16310
+		  instanceMethods 0x0 (struct method_list_t *)
+		     classMethods 0x0 (struct method_list_t *)
+	  optionalInstanceMethods 0x1631c
+	     optionalClassMethods 0x0
+	       instanceProperties 0x0
+                    ivars 0x1644c
+                    entsize 20
+                      count 9
+			   offset 0x16984 4
+			     name 0x106c0 _source
+			     type 0x136e9 @"NSString"
+			alignment 2
+			     size 4
+			   offset 0x16988 8
+			     name 0x107cb _srcLabel
+			     type 0x13fc6 @"UILabel"
+			alignment 2
+			     size 4
+			   offset 0x1698c 12
+			     name 0x1073c _dstLabel
+			     type 0x13fc6 @"UILabel"
+			alignment 2
+			     size 4
+			   offset 0x16994 16
+			     name 0x10936 _statusLabel
+			     type 0x13fc6 @"UILabel"
+			alignment 2
+			     size 4
+			   offset 0x16990 20
+			     name 0x106f6 _bar
+			     type 0x13fd1 @"UIProgressView"
+			alignment 2
+			     size 4
+			   offset 0x16998 24
+			     name 0x1077b _pickButton
+			     type 0x13fe3 @"UIButton"
+			alignment 2
+			     size 4
+			   offset 0x1699c 28
+			     name 0x1082e _actionButton
+			     type 0x13fe3 @"UIButton"
+			alignment 2
+			     size 4
+			   offset 0x169a4 32
+			     name 0x107fd _engine
+			     type 0x13fef @"OMCopyEngine"
+			alignment 2
+			     size 4
+			   offset 0x169a0 36
+			     name 0x10910 _running
+			     type 0x136e7 c
+			alignment 0
+			     size 1
+           weakIvarLayout 0x0
+           baseProperties 0x16508
+                    entsize 8
+                      count 4
+			     name 0x1164b hash
+			attributes 0x10805 TI,R
+			     name 0x11eb6 superclass
+			attributes 0x107df T#,R
+			     name 0x114c3 description
+			attributes 0x107ec T@"NSString",R,C
+			     name 0x11480 debugDescription
+			attributes 0x107ec T@"NSString",R,C
+Meta Class
+           isa 0x0
+    superclass 0x0
+         cache 0x0
+        vtable 0x0
+          data 0x163a4 (struct class_ro_t *)
+                    flags 0x1 RO_META
+            instanceStart 20
+             instanceSize 20
+               ivarLayout 0x0
+                     name 0x13678 OMImportViewController
+              baseMethods 0x0 (struct method_list_t *)
+            baseProtocols 0x16394
+                      count 2
+		      list[0] 0x16cac (struct protocol_t *)
+			      isa 0x0
+			     name 0x135b5 OMPathPickerDelegate
+			protocols 0x0
+		  instanceMethods 0x159b4 (struct method_list_t *)
+			   entsize 12
+			     count 1
+			      name 0x1133e browser:didPickPath:isDirectory:
+			     types 0x13ed0 v20@0:4@8@12c16
+			       imp 0x0
+		     classMethods 0x0 (struct method_list_t *)
+	  optionalInstanceMethods 0x0
+	     optionalClassMethods 0x0
+	       instanceProperties 0x0
+		      list[1] 0x16ce0 (struct protocol_t *)
+			      isa 0x0
+			     name 0x1368f UIAlertViewDelegate
+			protocols 0x16310
+		  instanceMethods 0x0 (struct method_list_t *)
+		     classMethods 0x0 (struct method_list_t *)
+	  optionalInstanceMethods 0x1631c
+	     optionalClassMethods 0x0
+	       instanceProperties 0x0
+                    ivars 0x0
+           weakIvarLayout 0x0
+           baseProperties 0x0
+Contents of (__DATA,__objc_classrefs) section
+00016830 0x0
+00016834 0x0
+00016838 0x0
+0001683c 0x0
+00016840 0x0
+00016844 0x0
+00016848 0x0
+0001684c 0x0
+00016850 0x0
+00016854 0x0
+00016858 0x0
+0001685c 0x0
+00016860 0x169a8 _OBJC_CLASS_$_OMSettings
+00016864 0x0
+00016868 0x0
+0001686c 0x169d0 _OBJC_CLASS_$_OMRecord
+00016870 0x0
+00016874 0x169f8 _OBJC_CLASS_$_OMProbe
+00016878 0x0
+0001687c 0x0
+00016880 0x16a88 _OBJC_CLASS_$_OMRootViewController
+00016884 0x0
+00016888 0x0
+0001688c 0x16c18 _OBJC_CLASS_$_OMImportViewController
+00016890 0x16bc8 _OBJC_CLASS_$_OMBrowserViewController
+00016894 0x16ac4 _OBJC_CLASS_$_OMRecordsViewController
+00016898 0x16ad8 _OBJC_CLASS_$_OMSettingsViewController
+0001689c 0x16aec _OBJC_CLASS_$_OMLogsViewController
+000168a0 0x16b00 _OBJC_CLASS_$_OMStatusViewController
+000168a4 0x0
+000168a8 0x0
+000168ac 0x16b28 _OBJC_CLASS_$_OMTextViewController
+000168b0 0x0
+000168b4 0x0
+000168b8 0x0
+000168bc 0x16b8c _OBJC_CLASS_$_OMChoiceViewController
+000168c0 0x0
+000168c4 0x0
+000168c8 0x0
+000168cc 0x0
+000168d0 0x0
+000168d4 0x0
+000168d8 0x16bf0 _OBJC_CLASS_$_OMCopyEngine
+Contents of (__DATA,__objc_superrefs) section
+000168dc 0x169a8 _OBJC_CLASS_$_OMSettings
+000168e0 0x16a9c _OBJC_CLASS_$_OMAppDelegate
+000168e4 0x16a88 _OBJC_CLASS_$_OMRootViewController
+000168e8 0x16ac4 _OBJC_CLASS_$_OMRecordsViewController
+000168ec 0x16aec _OBJC_CLASS_$_OMLogsViewController
+000168f0 0x16b28 _OBJC_CLASS_$_OMTextViewController
+000168f4 0x16b00 _OBJC_CLASS_$_OMStatusViewController
+000168f8 0x16ad8 _OBJC_CLASS_$_OMSettingsViewController
+000168fc 0x16b8c _OBJC_CLASS_$_OMChoiceViewController
+00016900 0x16bc8 _OBJC_CLASS_$_OMBrowserViewController
+00016904 0x16bf0 _OBJC_CLASS_$_OMCopyEngine
+00016908 0x16c18 _OBJC_CLASS_$_OMImportViewController
+Contents of (__DATA,__objc_catlist) section
+Contents of (__DATA,__objc_protolist) section
+000151ac 0x16c44 __OBJC_PROTOCOL_$_NSObject
+000151b0 0x16c78 __OBJC_PROTOCOL_$_UIApplicationDelegate
+000151b4 0x16cac __OBJC_PROTOCOL_$_OMPathPickerDelegate
+000151b8 0x16ce0 __OBJC_PROTOCOL_$_UIAlertViewDelegate
+Contents of (__DATA,__objc_imageinfo) section
+  version 0
+    flags 0x40

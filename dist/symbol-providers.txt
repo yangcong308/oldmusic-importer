@@ -8,7 +8,7 @@ UIKit          ios            -         3512.60.12 1751        5835      /System
 Foundation     ios            -         1290       686         4737      /System/Library/Frameworks/Foundation.framework/Foundation
 CoreGraphics   ios            -         1033.4     1761        1761      /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
 
-## 总量：未定义符号 76 个
+## 总量：未定义符号 77 个
 
 ## 逐个符号的来源
 符号                                           提供者（.tbd 依据）
@@ -79,6 +79,7 @@ _objc_msgSendSuper2                          libobjc.A(libobjc.A.tbd),Foundation
 _objc_msgSend_stret                          libobjc.A(libobjc.A.tbd),Foundation(libobjc.A.tbd) [MULTI]
 _open                                        libSystem.B(libsystem_kernel.tbd)
 _read                                        libSystem.B(libsystem_kernel.tbd)
+_realpath$DARWIN_EXTSN                       libSystem.B(libsystem_c.tbd)
 _rename                                      libSystem.B(libsystem_kernel.tbd)
 _stat                                        libSystem.B(libsystem_kernel.tbd)
 _statfs                                      libSystem.B(libsystem_kernel.tbd)
@@ -90,7 +91,7 @@ _write                                       libSystem.B(libsystem_kernel.tbd)
 dyld_stub_binder                             libSystem.B(libdyld.tbd)
 
 ## 摘要
-未定义符号总数: 76
-唯一来源: 69
+未定义符号总数: 77
+唯一来源: 70
 多库同时导出: 7
 找不到来源: 0

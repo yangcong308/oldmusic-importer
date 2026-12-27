@@ -1,0 +1,26 @@
+
+Sections:
+Idx Name             Size     VMA      Type
+  0 __text           0000821c 000080a8 TEXT
+  1 __picsymbolstub4 00000210 000102c4 TEXT
+  2 __stub_helper    000001b0 000104d4 TEXT
+  3 __objc_methname  000019a2 00010684 DATA
+  4 __ustring        00000fb8 00012026 DATA
+  5 __cstring        00000572 00012fde DATA
+  6 __objc_classname 00000153 00013550 DATA
+  7 __objc_methtype  0000095c 000136a3 DATA
+  8 __nl_symbol_ptr  00000010 00014000 DATA
+  9 __la_symbol_ptr  00000084 00014010 DATA
+ 10 __cfstring       000010e0 00014094 DATA
+ 11 __objc_classlist 00000038 00015174 DATA
+ 12 __objc_catlist   00000000 000151ac DATA
+ 13 __objc_protolist 00000010 000151ac DATA
+ 14 __objc_imageinfo 00000008 000151bc DATA
+ 15 __objc_const     00001390 000151c8 DATA
+ 16 __objc_selrefs   000002d8 00016558 DATA
+ 17 __objc_classrefs 000000ac 00016830 DATA
+ 18 __objc_superrefs 00000030 000168dc DATA
+ 19 __objc_ivar      0000009c 0001690c DATA
+ 20 __objc_data      00000298 000169a8 DATA
+ 21 __data           000000d4 00016c40 DATA
+ 22 __bss            00000018 00016d14 BSS

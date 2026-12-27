@@ -1,0 +1,278 @@
+fix4 API 兼容性静态核验（api_audit4.py）
+二进制 : /home/runner/work/oldmusic-importer/oldmusic-importer/build/oldmusicimport4
+SDK    : /home/runner/work/oldmusic-importer/oldmusic-importer/sdks/iPhoneOS9.3.sdk
+扫描规模: 2540 个头文件 / 556645 行（只认声明行）
+符号表 : nsyms=357 symoff=0x152e0 未定义=77 已定义=280
+依赖   : /usr/lib/libSystem.B.dylib, /usr/lib/libobjc.A.dylib, /System/Library/Frameworks/Foundation.framework/Foundation, /System/Library/Frameworks/UIKit.framework/UIKit, /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
+selector: __objc_selrefs 引用 182 个唯一值（__objc_methname 段共 300 个字符串，含 ivar/属性串，不用它判定）
+
+⚠ 证据边界：引入版本取自 SDK 头文件可用性注解（Apple 官方记录），属静态证据；
+  NO_ANNOT / NOT_FOUND 一律按“未在 6.1 真机验证”对待，不得当成通过。
+
+类型    | 名称                                       | 提供库          | 声明位置                                                       | 可用性注解                                    | 引入     | 判定
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SYM   | _CC_SHA256_Final                         | libSystem.B  | usr/include/CommonCrypto/CommonDigest.h:199 [usr/include/CommonCrypto] | __OSX_AVAILABLE_STARTING(__MAC_10_4, __IPHONE_2_0) | 2.0    | OK
+SYM   | _CC_SHA256_Init                          | libSystem.B  | usr/include/CommonCrypto/CommonDigest.h:193 [usr/include/CommonCrypto] | __OSX_AVAILABLE_STARTING(__MAC_10_4, __IPHONE_2_0) | 2.0    | OK
+SYM   | _CC_SHA256_Update                        | libSystem.B  | usr/include/CommonCrypto/CommonDigest.h:196 [usr/include/CommonCrypto] | __OSX_AVAILABLE_STARTING(__MAC_10_4, __IPHONE_2_0) | 2.0    | OK
+SYM   | _CGRectZero                              | CoreGraphics | System/Library/Frameworks/CoreGraphics.framework/Headers/CGGeometry.h:70 [CoreGraphics] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _NSFileModificationDate                  | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSFileManager.h:414 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _NSFileSize                              | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSFileManager.h:413 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _NSHomeDirectory                         | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSPathUtilities.h:50 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _NSStringFromCGRect                      | UIKit        | System/Library/Frameworks/UIKit.framework/Headers/UIGeometry.h:64 [UIKit] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _NSTemporaryDirectory                    | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSPathUtilities.h:53 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _UIApplicationMain                       | UIKit        | System/Library/Frameworks/UIKit.framework/Headers/UIApplication.h:396 [UIKit] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | ___CFConstantStringClassReference        | Foundation   | -                                                          | CF 私有数据符号（常量字符串用，Foundation 转发，公开头文件无声明 → 未验证） | -      | INTRINSIC（非 API 调用，未验证）
+SYM   | ___error                                 | libSystem.B  | usr/include/sys/errno.h:79 [usr/include]                   | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | ___floatundidf                           | libSystem.B  | -                                                          | clang 软浮点内建（libSystem 提供，编译器自动生成调用）      | -      | INTRINSIC（非 API 调用，未验证）
+SYM   | __objc_empty_cache                       | libobjc.A    | -                                                          | objc 运行时缓存占位符（libobjc 私有数据符号）            | -      | INTRINSIC（非 API 调用，未验证）
+SYM   | _access                                  | libSystem.B  | usr/include/unistd.h:430 [usr/include]                     | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _close                                   | libSystem.B  | usr/include/unistd.h:436 [usr/include]                     | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _exit                                    | libSystem.B  | usr/include/stdlib.h:142 [usr/include]                     | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _fflush                                  | libSystem.B  | usr/include/stdio.h:235 [usr/include]                      | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _fopen                                   | libSystem.B  | usr/include/stdio.h:240 [usr/include]                      | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _fprintf                                 | libSystem.B  | usr/include/stdio.h:244 [usr/include]                      | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _fsync                                   | libSystem.B  | usr/include/unistd.h:608 [usr/include]                     | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _getpid                                  | libSystem.B  | usr/include/unistd.h:459 [usr/include]                     | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _memset                                  | usr/include  | usr/include/string.h:74 [usr/include]                      | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _objc_enumerationMutation                | libobjc.A    | usr/include/objc/runtime.h:1398 [usr/include/objc]         | __OSX_AVAILABLE_STARTING(__MAC_10_5, __IPHONE_2_0) | 2.0    | OK
+SYM   | _objc_msgSend                            | libobjc.A    | usr/include/objc/message.h:64 [usr/include/objc]           | __OSX_AVAILABLE_STARTING(__MAC_10_0, __IPHONE_2_0) | 2.0    | OK
+SYM   | _objc_msgSendSuper2                      | libobjc.A    | -                                                          | ObjC 私有 ABI 符号（clang 调 super 时生成，libobjc 提供，公开头文件无声明 → 未验证） | -      | INTRINSIC（非 API 调用，未验证）
+SYM   | _objc_msgSend_stret                      | libobjc.A    | usr/include/objc/message.h:116 [usr/include/objc]          | __OSX_AVAILABLE_STARTING(__MAC_10_0, __IPHONE_2_0) | 2.0    | OK
+SYM   | _open                                    | libSystem.B  | usr/include/sys/fcntl.h:477 [usr/include]                  | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _read                                    | libSystem.B  | usr/include/unistd.h:471 [usr/include]                     | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _realpath$DARWIN_EXTSN                   | libSystem.B  | -                                                          | -                                        | -      | NOT_FOUND（未验证）
+SYM   | _rename                                  | libSystem.B  | usr/include/stdio.h:264 [usr/include]                      | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _stat                                    | libSystem.B  | usr/include/sys/stat.h:358 [usr/include]                   | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _statfs                                  | libSystem.B  | usr/include/sys/mount.h:396 [usr/include]                  | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _strerror                                | libSystem.B  | usr/include/string.h:81 [usr/include]                      | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _time                                    | libSystem.B  | System/Library/Frameworks/CoreFoundation.framework/Headers/CFString.h:286 [CoreFoundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _uname                                   | libSystem.B  | usr/include/sys/utsname.h:82 [usr/include]                 | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _unlink                                  | libSystem.B  | usr/include/unistd.h:493 [usr/include]                     | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | _write                                   | libSystem.B  | usr/include/unistd.h:495 [usr/include]                     | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+SYM   | dyld_stub_binder                         | ?            | -                                                          | dyld 惰性绑定桩入口（链接器生成，非源码调用）                | -      | INTRINSIC（非 API 调用，未验证）
+CLASS | NSArray                                  | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSKeyValueObserving.h:94 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+CLASS | NSAutoreleasePool                        | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSAutoreleasePool.h:10 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+CLASS | NSBundle                                 | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSBundle.h:18 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+CLASS | NSData                                   | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSData.h:70 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+CLASS | NSDate                                   | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSDate.h:17 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+CLASS | NSDateFormatter                          | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSDateFormatter.h:19 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+CLASS | NSDictionary                             | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSKeyValueCoding.h:160 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+CLASS | NSFileManager                            | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSFileManager.h:78 [Foundation] | NS_AVAILABLE(10_8, 6_0)                  | 6.0    | OK
+CLASS | NSLock                                   | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSLock.h:18 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+CLASS | NSMutableArray                           | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSSortDescriptor.h:58 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+CLASS | NSMutableDictionary                      | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSKeyValueCoding.h:168 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+CLASS | NSMutableString                          | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSString.h:406 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+CLASS | NSNumber                                 | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSDecimalNumber.h:140 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+CLASS | NSObject                                 | libobjc.A    | usr/include/objc/NSObject.h:15 [usr/include/objc]          | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+CLASS | NSProcessInfo                            | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSProcessInfo.h:28 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+CLASS | NSString                                 | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSPathUtilities.h:10 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+CLASS | NSThread                                 | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSThread.h:12 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+CLASS | NSUserDefaults                           | Foundation   | System/Library/Frameworks/Foundation.framework/Headers/NSUserDefaults.h:48 [Foundation] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+CLASS | UIAlertView                              | UIKit        | System/Library/Frameworks/UIKit.framework/Headers/UIAlertView.h:26 [UIKit] | 无可用性注解                                   | -      | NO_ANNOT（仅知存在于 SDK）
+CLASS | UIBarButtonItem                          | UIKit        | System/Library/Frameworks/UIKit.framework/Headers/UIBarButtonItem.h:53 [UIKit] | NS_CLASS_AVAILABLE_IOS(2_0)              | 2.0    | OK
+CLASS | UIButton                                 | UIKit        | System/Library/Frameworks/UIKit.framework/Headers/UIButton.h:30 [UIKit] | NS_CLASS_AVAILABLE_IOS(2_0)              | 2.0    | OK
+CLASS | UIColor                                  | UIKit        | System/Library/Frameworks/UIKit.framework/Headers/UIColor.h:19 [UIKit] | NS_CLASS_AVAILABLE_IOS(2_0)              | 2.0    | OK
+CLASS | UIFont                                   | UIKit        | System/Library/Frameworks/UIKit.framework/Headers/UIFont.h:15 [UIKit] | NS_CLASS_AVAILABLE_IOS(2_0)              | 2.0    | OK
+CLASS | UILabel                                  | UIKit        | System/Library/Frameworks/UIKit.framework/Headers/UILabel.h:18 [UIKit] | NS_CLASS_AVAILABLE_IOS(2_0)              | 2.0    | OK
+CLASS | UINavigationController                   | UIKit        | System/Library/Frameworks/UIKit.framework/Headers/UINavigationController.h:44 [UIKit] | NS_CLASS_AVAILABLE_IOS(2_0)              | 2.0    | OK
+CLASS | UIProgressView                           | UIKit        | System/Library/Frameworks/UIKit.framework/Headers/UIProgressView.h:21 [UIKit] | NS_CLASS_AVAILABLE_IOS(2_0)              | 2.0    | OK
+CLASS | UIResponder                              | UIKit        | System/Library/Frameworks/UIKit.framework/Headers/UIResponder.h:17 [UIKit] | NS_CLASS_AVAILABLE_IOS(2_0)              | 2.0    | OK
+CLASS | UIScreen                                 | UIKit        | System/Library/Frameworks/UIKit.framework/Headers/UIScreen.h:35 [UIKit] | NS_CLASS_AVAILABLE_IOS(2_0)              | 2.0    | OK
+CLASS | UISwitch                                 | UIKit        | System/Library/Frameworks/UIKit.framework/Headers/UISwitch.h:15 [UIKit] | NS_CLASS_AVAILABLE_IOS(2_0)              | 2.0    | OK
+CLASS | UITableViewCell                          | UIKit        | System/Library/Frameworks/UIKit.framework/Headers/UITableViewCell.h:66 [UIKit] | NS_CLASS_AVAILABLE_IOS(2_0)              | 2.0    | OK
+CLASS | UITableViewController                    | UIKit        | System/Library/Frameworks/UIKit.framework/Headers/UITableViewController.h:19 [UIKit] | NS_CLASS_AVAILABLE_IOS(2_0)              | 2.0    | OK
+CLASS | UITextView                               | UIKit        | System/Library/Frameworks/UIKit.framework/Headers/UITextView.h:40 [UIKit] | NS_CLASS_AVAILABLE_IOS(2_0)              | 2.0    | OK
+CLASS | UIViewController                         | UIKit        | System/Library/Frameworks/UIKit.framework/Headers/UIViewController.h:93 [UIKit] | NS_CLASS_AVAILABLE_IOS(2_0)              | 2.0    | OK
+CLASS | UIWindow                                 | UIKit        | System/Library/Frameworks/UIKit.framework/Headers/UIWindow.h:20 [UIKit] | NS_CLASS_AVAILABLE_IOS(2_0)              | 2.0    | OK
+
+---------- selector 核验（__objc_selrefs） ----------
+selector                                             | 声明位置                                                       | 可用性注解                                    | 引入     | 判定
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+UTF8String                                           | System/Library/Frameworks/Foundation.framework/Headers/NSString.h:224 [Foundation] | 无可用性注解                                   | -      | OK
+addObject:                                           | System/Library/Frameworks/ModelIO.framework/Headers/MDLAsset.h:194 [ModelIO] | 无可用性注解                                   | -      | OK
+addRecord:                                           | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+addSubview:                                          | System/Library/Frameworks/UIKit.framework/Headers/UIView.h:199 [UIKit] | 无可用性注解                                   | -      | OK
+addTarget:action:forControlEvents:                   | System/Library/Frameworks/UIKit.framework/Headers/UIControl.h:90 [UIKit] | 无可用性注解                                   | -      | OK
+all                                                  | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+alloc                                                | usr/include/objc/NSObject.h:68 [usr/include/objc]          | 无可用性注解                                   | -      | OK
+appendFormat:                                        | System/Library/Frameworks/Foundation.framework/Headers/NSString.h:423 [Foundation] | 无可用性注解                                   | -      | OK
+array                                                | System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:88 [Foundation] | 无可用性注解                                   | -      | OK
+arrayWithArray:                                      | System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:92 [Foundation] | 无可用性注解                                   | -      | OK
+arrayWithContentsOfFile:                             | System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:98 [Foundation] | 无可用性注解                                   | -      | OK
+arrayWithObjects:                                    | System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:91 [Foundation] | 无可用性注解                                   | -      | OK
+attributesOfItemAtPath:error:                        | System/Library/Frameworks/Foundation.framework/Headers/NSFileManager.h:159 [Foundation] | NS_AVAILABLE(10_5, 2_0)                  | 2.0    | OK
+autorelease                                          | usr/include/objc/NSObject.h:38 [usr/include/objc]          | 无可用性注解                                   | -      | OK
+beginCopy                                            | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+boldSystemFontOfSize:                                | System/Library/Frameworks/UIKit.framework/Headers/UIFont.h:34 [UIKit] | 无可用性注解                                   | -      | OK
+boolForKey:                                          | System/Library/Frameworks/Foundation.framework/Headers/NSUserDefaults.h:109 [Foundation] | 无可用性注解                                   | -      | OK
+bounds                                               | System/Library/Frameworks/MediaPlayer.framework/Headers/MPMediaItem.h:169 [MediaPlayer] | 无可用性注解                                   | -      | OK
+browser:didPickPath:isDirectory:                     | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+bundleIdentifier                                     | System/Library/Frameworks/Foundation.framework/Headers/NSBundle.h:101 [Foundation] | 无可用性注解                                   | -      | OK
+bundlePath                                           | System/Library/Frameworks/Foundation.framework/Headers/NSBundle.h:65 [Foundation] | 无可用性注解                                   | -      | OK
+buttonWithType:                                      | System/Library/Frameworks/UIKit.framework/Headers/UIButton.h:32 [UIKit] | 无可用性注解                                   | -      | OK
+cancel                                               | System/Library/Frameworks/Foundation.framework/Headers/NSThread.h:56 [Foundation] | NS_AVAILABLE(10_5, 2_0)                  | 2.0    | OK
+clearColor                                           | System/Library/Frameworks/MetalKit.framework/Headers/MTKView.h:99 [MetalKit] | 无可用性注解                                   | -      | OK
+compare:                                             | System/Library/Frameworks/Foundation.framework/Headers/NSDecimalNumber.h:91 [Foundation] | 无可用性注解                                   | -      | OK
+conflictPicked:                                      | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+conflictTitle:                                       | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+contentsOfDirectoryAtPath:error:                     | System/Library/Frameworks/Foundation.framework/Headers/NSFileManager.h:147 [Foundation] | NS_AVAILABLE(10_5, 2_0)                  | 2.0    | OK
+copy                                                 | usr/include/objc/NSObject.h:73 [usr/include/objc]          | 无可用性注解                                   | -      | OK
+count                                                | System/Library/Frameworks/AudioUnit.framework/Headers/AUAudioUnit.h:878 [AudioUnit] | 无可用性注解                                   | -      | OK
+countByEnumeratingWithState:objects:count:           | System/Library/Frameworks/Foundation.framework/Headers/NSEnumerator.h:30 [Foundation] | 无可用性注解                                   | -      | OK
+createDirectoryAtPath:withIntermediateDirectories:attributes:error: | System/Library/Frameworks/Foundation.framework/Headers/NSFileManager.h:141 [Foundation] | NS_AVAILABLE(10_5, 2_0)                  | 2.0    | OK
+dataWithContentsOfFile:                              | System/Library/Frameworks/Foundation.framework/Headers/NSData.h:110 [Foundation] | 无可用性注解                                   | -      | OK
+date                                                 | System/Library/Frameworks/Foundation.framework/Headers/NSCalendar.h:428 [Foundation] | NS_AVAILABLE(10_7, 4_0)                  | 4.0    | OK
+dealloc                                              | usr/include/objc/NSObject.h:69 [usr/include/objc]          | 无可用性注解                                   | -      | OK
+defaultManager                                       | System/Library/Frameworks/Foundation.framework/Headers/NSFileManager.h:82 [Foundation] | 无可用性注解                                   | -      | OK
+dequeueReusableCellWithIdentifier:                   | System/Library/Frameworks/UIKit.framework/Headers/UITableView.h:273 [UIKit] | 无可用性注解                                   | -      | OK
+deselectRowAtIndexPath:animated:                     | System/Library/Frameworks/UIKit.framework/Headers/UITableView.h:255 [UIKit] | 无可用性注解                                   | -      | OK
+destDir                                              | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+detachNewThreadSelector:toTarget:withObject:         | System/Library/Frameworks/Foundation.framework/Headers/NSThread.h:20 [Foundation] | 无可用性注解                                   | -      | OK
+detailTextLabel                                      | System/Library/Frameworks/UIKit.framework/Headers/UITableViewCell.h:76 [UIKit] | NS_AVAILABLE_IOS(3_0)                    | 3.0    | OK
+dictionary                                           | System/Library/Frameworks/Foundation.framework/Headers/NSDictionary.h:68 [Foundation] | 无可用性注解                                   | -      | OK
+dictionaryWithDictionary:                            | System/Library/Frameworks/Foundation.framework/Headers/NSDictionary.h:78 [Foundation] | 无可用性注解                                   | -      | OK
+dictionaryWithObjectsAndKeys:                        | System/Library/Frameworks/Foundation.framework/Headers/NSDictionary.h:76 [Foundation] | 无可用性注解                                   | -      | OK
+dismissViewControllerAnimated:completion:            | System/Library/Frameworks/UIKit.framework/Headers/UIViewController.h:209 [UIKit] | NS_AVAILABLE_IOS(5_0)                    | 5.0    | OK
+engineDone:                                          | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+engineProgress:                                      | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+fileExistsAtPath:                                    | System/Library/Frameworks/Foundation.framework/Headers/NSFileManager.h:223 [Foundation] | 无可用性注解                                   | -      | OK
+fileExistsAtPath:isDirectory:                        | System/Library/Frameworks/Foundation.framework/Headers/NSFileManager.h:224 [Foundation] | 无可用性注解                                   | -      | OK
+fileSystemRepresentation                             | System/Library/Frameworks/Foundation.framework/Headers/NSPathUtilities.h:36 [Foundation] | 无可用性注解                                   | -      | OK
+finish:                                              | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+font                                                 | System/Library/Frameworks/UIKit.framework/Headers/UIButton.h:89 [UIKit] | NS_DEPRECATED_IOS(2_0, 3_0（引入版本取弃用宏首参数）  | 2.0    | OK
+fontWithName:size:                                   | System/Library/Frameworks/UIKit.framework/Headers/UIFont.h:21 [UIKit] | 无可用性注解                                   | -      | OK
+frame                                                | System/Library/Frameworks/QuartzCore.framework/Headers/CALayer.h:171 [QuartzCore] | 无可用性注解                                   | -      | OK
+goUp                                                 | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+groupTableViewBackgroundColor                        | System/Library/Frameworks/UIKit.framework/Headers/UIInterface.h:37 [UIKit] | 无可用性注解                                   | -      | OK
+hasPrefix:                                           | System/Library/Frameworks/Foundation.framework/Headers/NSString.h:125 [Foundation] | 无可用性注解                                   | -      | OK
+hasSuffix:                                           | System/Library/Frameworks/Foundation.framework/Headers/NSString.h:126 [Foundation] | 无可用性注解                                   | -      | OK
+infoDictionary                                       | System/Library/Frameworks/Foundation.framework/Headers/NSBundle.h:102 [Foundation] | 无可用性注解                                   | -      | OK
+init                                                 | System/Library/Frameworks/Foundation.framework/Headers/NSThread.h:49 [Foundation] | NS_AVAILABLE(10_5, 2_0)                  | 2.0    | OK
+initWithBarButtonSystemItem:target:action:           | System/Library/Frameworks/UIKit.framework/Headers/UIBarButtonItem.h:60 [UIKit] | 无可用性注解                                   | -      | OK
+initWithData:encoding:                               | System/Library/Frameworks/Foundation.framework/Headers/NSString.h:338 [Foundation] | 无可用性注解                                   | -      | OK
+initWithFormat:arguments:                            | System/Library/Frameworks/Foundation.framework/Headers/NSString.h:335 [Foundation] | 无可用性注解                                   | -      | OK
+initWithFrame:                                       | System/Library/Frameworks/UIKit.framework/Headers/UISearchBar.h:43 [UIKit] | 无可用性注解                                   | -      | OK
+initWithNibName:bundle:                              | System/Library/Frameworks/UIKit.framework/Headers/UIViewController.h:104 [UIKit] | 无可用性注解                                   | -      | OK
+initWithPath:directoryMode:delegate:                 | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+initWithRootViewController:                          | System/Library/Frameworks/UIKit.framework/Headers/UINavigationController.h:53 [UIKit] | 无可用性注解                                   | -      | OK
+initWithSource:destDir:verify:conflict:target:progress:done: | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+initWithSourcePath:                                  | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+initWithStyle:                                       | System/Library/Frameworks/UIKit.framework/Headers/UITableViewController.h:21 [UIKit] | 无可用性注解                                   | -      | OK
+initWithStyle:reuseIdentifier:                       | System/Library/Frameworks/UIKit.framework/Headers/UITableViewCell.h:69 [UIKit] | NS_AVAILABLE_IOS(3_0)                    | 3.0    | OK
+initWithTitle:message:delegate:cancelButtonTitle:otherButtonTitles: | System/Library/Frameworks/UIKit.framework/Headers/UIAlertView.h:28 [UIKit] | 无可用性注解                                   | -      | OK
+initWithTitle:options:selected:target:action:        | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+initWithTitle:style:target:action:                   | System/Library/Frameworks/UIKit.framework/Headers/UIBarButtonItem.h:59 [UIKit] | 无可用性注解                                   | -      | OK
+initWithTitle:text:                                  | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+insertObject:atIndex:                                | System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:118 [Foundation] | 无可用性注解                                   | -      | OK
+integerForKey:                                       | System/Library/Frameworks/Foundation.framework/Headers/NSUserDefaults.h:100 [Foundation] | 无可用性注解                                   | -      | OK
+integerValue                                         | System/Library/Frameworks/Foundation.framework/Headers/NSValue.h:72 [Foundation] | NS_AVAILABLE(10_5, 2_0)                  | 2.0    | OK
+isEqualToString:                                     | System/Library/Frameworks/Foundation.framework/Headers/NSString.h:118 [Foundation] | 无可用性注解                                   | -      | OK
+isOn                                                 | System/Library/Frameworks/UIKit.framework/Headers/UISwitch.h:24 [UIKit] | 无可用性注解                                   | -      | OK
+lastPathComponent                                    | System/Library/Frameworks/Foundation.framework/Headers/NSURL.h:540 [Foundation] | NS_AVAILABLE(10_6, 4_0)                  | 4.0    | OK
+length                                               | System/Library/Frameworks/MetalKit.framework/Headers/MTKModel.h:76 [MetalKit] | 无可用性注解                                   | -      | OK
+loadDir                                              | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+localizedCaseInsensitiveCompare:                     | System/Library/Frameworks/Foundation.framework/Headers/NSString.h:112 [Foundation] | 无可用性注解                                   | -      | OK
+localizedDescription                                 | System/Library/Frameworks/StoreKit.framework/Headers/SKProduct.h:18 [StoreKit] | NS_AVAILABLE_IOS(3_0)                    | 3.0    | OK
+lock                                                 | System/Library/Frameworks/CoreData.framework/Headers/NSPersistentStoreCoordinator.h:267 [CoreData] | 无可用性注解                                   | -      | OK
+longLongValue                                        | System/Library/Frameworks/Foundation.framework/Headers/NSString.h:170 [Foundation] | NS_AVAILABLE(10_5, 2_0)                  | 2.0    | OK
+mainBundle                                           | System/Library/Frameworks/Foundation.framework/Headers/NSBundle.h:31 [Foundation] | 无可用性注解                                   | -      | OK
+mainScreen                                           | System/Library/Frameworks/UIKit.framework/Headers/UIScreen.h:38 [UIKit] | 无可用性注解                                   | -      | OK
+makeKeyAndVisible                                    | System/Library/Frameworks/UIKit.framework/Headers/UIWindow.h:30 [UIKit] | 无可用性注解                                   | -      | OK
+nameConflict                                         | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+navigationBar                                        | System/Library/Frameworks/UIKit.framework/Headers/UINavigationController.h:70 [UIKit] | 无可用性注解                                   | -      | OK
+navigationController                                 | System/Library/Frameworks/UIKit.framework/Headers/UINavigationController.h:124 [UIKit] | 无可用性注解                                   | -      | OK
+navigationItem                                       | System/Library/Frameworks/UIKit.framework/Headers/UINavigationController.h:122 [UIKit] | 无可用性注解                                   | -      | OK
+numberWithInteger:                                   | System/Library/Frameworks/Foundation.framework/Headers/NSValue.h:100 [Foundation] | NS_AVAILABLE(10_5, 2_0)                  | 2.0    | OK
+numberWithLongLong:                                  | System/Library/Frameworks/Foundation.framework/Headers/NSValue.h:95 [Foundation] | 无可用性注解                                   | -      | OK
+numberWithUnsignedLongLong:                          | System/Library/Frameworks/Foundation.framework/Headers/NSValue.h:96 [Foundation] | 无可用性注解                                   | -      | OK
+objectAtIndex:                                       | System/Library/Frameworks/ModelIO.framework/Headers/MDLAsset.h:218 [ModelIO] | 无可用性注解                                   | -      | OK
+objectForKey:                                        | System/Library/Frameworks/UIKit.framework/Headers/UIFontDescriptor.h:63 [UIKit] | 无可用性注解                                   | -      | OK
+operatingSystemVersionString                         | System/Library/Frameworks/Foundation.framework/Headers/NSProcessInfo.h:51 [Foundation] | 无可用性注解                                   | -      | OK
+pathExtension                                        | System/Library/Frameworks/Foundation.framework/Headers/NSURL.h:541 [Foundation] | NS_AVAILABLE(10_6, 4_0)                  | 4.0    | OK
+performSelector:withObject:                          | usr/include/objc/NSObject.h:25 [usr/include/objc]          | 无可用性注解                                   | -      | OK
+performSelectorOnMainThread:withObject:waitUntilDone: | System/Library/Frameworks/Foundation.framework/Headers/NSThread.h:71 [Foundation] | 无可用性注解                                   | -      | OK
+pickCurrentDir                                       | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+pickSource                                           | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+popViewControllerAnimated:                           | System/Library/Frameworks/UIKit.framework/Headers/UINavigationController.h:57 [UIKit] | 无可用性注解                                   | -      | OK
+postProgress:                                        | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+presentViewController:animated:completion:           | System/Library/Frameworks/UIKit.framework/Headers/UIViewController.h:207 [UIKit] | NS_AVAILABLE_IOS(5_0)                    | 5.0    | OK
+probeOne:                                            | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+processInfo                                          | System/Library/Frameworks/Foundation.framework/Headers/NSProcessInfo.h:37 [Foundation] | 无可用性注解                                   | -      | OK
+pushViewController:animated:                         | System/Library/Frameworks/UIKit.framework/Headers/UINavigationController.h:55 [UIKit] | 无可用性注解                                   | -      | OK
+release                                              | usr/include/objc/NSObject.h:37 [usr/include/objc]          | 无可用性注解                                   | -      | OK
+reload                                               | System/Library/Frameworks/WebKit.framework/Headers/WKWebView.h:205 [WebKit] | 无可用性注解                                   | -      | OK
+reloadData                                           | System/Library/Frameworks/MediaPlayer.framework/Headers/MPPlayableContentManager.h:33 [MediaPlayer] | 无可用性注解                                   | -      | OK
+removeItemAtPath:error:                              | System/Library/Frameworks/Foundation.framework/Headers/NSFileManager.h:184 [Foundation] | NS_AVAILABLE(10_5, 2_0)                  | 2.0    | OK
+removeLastObject                                     | System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:119 [Foundation] | 无可用性注解                                   | -      | OK
+respondsToSelector:                                  | usr/include/objc/NSObject.h:34 [usr/include/objc]          | 无可用性注解                                   | -      | OK
+retain                                               | usr/include/objc/NSObject.h:36 [usr/include/objc]          | 无可用性注解                                   | -      | OK
+row                                                  | System/Library/Frameworks/UIKit.framework/Headers/UITableView.h:348 [UIKit] | 无可用性注解                                   | -      | OK
+run                                                  | System/Library/Frameworks/Foundation.framework/Headers/NSRunLoop.h:45 [Foundation] | 无可用性注解                                   | -      | OK
+section                                              | System/Library/Frameworks/UIKit.framework/Headers/UITableView.h:347 [UIKit] | 无可用性注解                                   | -      | OK
+setAccessoryType:                                    | System/Library/Frameworks/UIKit.framework/Headers/UITableViewCell.h:103 [UIKit] | 无可用性注解                                   | -      | OK
+setAccessoryView:                                    | System/Library/Frameworks/UIKit.framework/Headers/UITableViewCell.h:104 [UIKit] | 无可用性注解                                   | -      | OK
+setAutoresizingMask:                                 | System/Library/Frameworks/UIKit.framework/Headers/UIView.h:182 [UIKit] | 无可用性注解                                   | -      | OK
+setBackgroundColor:                                  | System/Library/Frameworks/QuartzCore.framework/Headers/CALayer.h:450 [QuartzCore] | 无可用性注解                                   | -      | OK
+setBarStyle:                                         | System/Library/Frameworks/UIKit.framework/Headers/UISearchBar.h:46 [UIKit] | 无可用性注解                                   | -      | OK
+setBool:forKey:                                      | System/Library/Frameworks/Foundation.framework/Headers/NSUserDefaults.h:122 [Foundation] | 无可用性注解                                   | -      | OK
+setDateFormat:                                       | System/Library/Frameworks/Foundation.framework/Headers/NSDateFormatter.h:78 [Foundation] | 无可用性注解                                   | -      | OK
+setDestDir:                                          | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+setEditable:                                         | System/Library/Frameworks/AssetsLibrary.framework/Headers/ALAssetsGroup.h:71 [AssetsLibrary] | NS_DEPRECATED_IOS(5_0, 9_0（引入版本取弃用宏首参数）  | 5.0    | OK
+setEnabled:                                          | System/Library/Frameworks/HomeKit.framework/Headers/HMTrigger.h:34 [HomeKit] | 无可用性注解                                   | -      | OK
+setFont:                                             | System/Library/Frameworks/UIKit.framework/Headers/UIButton.h:89 [UIKit] | NS_DEPRECATED_IOS(2_0, 3_0（引入版本取弃用宏首参数）  | 2.0    | OK
+setFrame:                                            | System/Library/Frameworks/QuartzCore.framework/Headers/CALayer.h:171 [QuartzCore] | 无可用性注解                                   | -      | OK
+setInteger:forKey:                                   | System/Library/Frameworks/Foundation.framework/Headers/NSUserDefaults.h:116 [Foundation] | 无可用性注解                                   | -      | OK
+setLeftBarButtonItem:                                | System/Library/Frameworks/UIKit.framework/Headers/UINavigationBar.h:148 [UIKit] | 无可用性注解                                   | -      | OK
+setNameConflict:                                     | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+setNumberOfLines:                                    | System/Library/Frameworks/UIKit.framework/Headers/UILabel.h:43 [UIKit] | 无可用性注解                                   | -      | OK
+setObject:forKey:                                    | System/Library/Frameworks/CloudKit.framework/Headers/CKRecord.h:71 [CloudKit] | 无可用性注解                                   | -      | OK
+setOn:                                               | System/Library/Frameworks/UIKit.framework/Headers/UISwitch.h:24 [UIKit] | 无可用性注解                                   | -      | OK
+setProgress:                                         | System/Library/Frameworks/StoreKit.framework/Headers/SKDownload.h:47 [StoreKit] | NS_AVAILABLE_IOS(6_0)                    | 6.0    | OK
+setRightBarButtonItem:                               | System/Library/Frameworks/UIKit.framework/Headers/UINavigationBar.h:149 [UIKit] | 无可用性注解                                   | -      | OK
+setRootViewController:                               | System/Library/Frameworks/UIKit.framework/Headers/UIWindow.h:32 [UIKit] | NS_AVAILABLE_IOS(4_0)                    | 4.0    | OK
+setSelectionStyle:                                   | System/Library/Frameworks/EventKitUI.framework/Headers/EKCalendarChooser.h:40 [EventKitUI] | 无可用性注解                                   | -      | OK
+setTag:                                              | System/Library/Frameworks/UIKit.framework/Headers/UIView.h:149 [UIKit] | 无可用性注解                                   | -      | OK
+setText:                                             | System/Library/Frameworks/UIKit.framework/Headers/UITableViewCell.h:134 [UIKit] | NS_DEPRECATED_IOS(2_0, 3_0（引入版本取弃用宏首参数）  | 2.0    | OK
+setTitle:                                            | System/Library/Frameworks/EventKit.framework/Headers/EKCalendarItem.h:61 [EventKit] | 无可用性注解                                   | -      | OK
+setTitle:forState:                                   | System/Library/Frameworks/UIKit.framework/Headers/UIButton.h:48 [UIKit] | 无可用性注解                                   | -      | OK
+setVerifyAfterCopy:                                  | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+shared                                               | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+show                                                 | System/Library/Frameworks/GameKit.framework/Headers/GKPeerPickerController.h:81 [GameKit] | 无可用性注解                                   | -      | OK
+sortedArrayUsingFunction:context:                    | System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:47 [Foundation] | 无可用性注解                                   | -      | OK
+sortedArrayUsingSelector:                            | System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:49 [Foundation] | 无可用性注解                                   | -      | OK
+standardUserDefaults                                 | System/Library/Frameworks/Foundation.framework/Headers/NSUserDefaults.h:59 [Foundation] | 无可用性注解                                   | -      | OK
+start                                                | System/Library/Frameworks/Foundation.framework/Headers/NSURLConnection.h:125 [Foundation] | NS_AVAILABLE(10_5, 2_0)                  | 2.0    | OK
+startOrCancel                                        | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+string                                               | System/Library/Frameworks/Foundation.framework/Headers/NSLinguisticTagger.h:89 [Foundation] | NS_AVAILABLE(10_7, 5_0)                  | 5.0    | OK
+stringByAppendingPathComponent:                      | System/Library/Frameworks/Foundation.framework/Headers/NSPathUtilities.h:19 [Foundation] | 无可用性注解                                   | -      | OK
+stringByAppendingString:                             | System/Library/Frameworks/Foundation.framework/Headers/NSString.h:158 [Foundation] | 无可用性注解                                   | -      | OK
+stringByDeletingLastPathComponent                    | System/Library/Frameworks/Foundation.framework/Headers/NSPathUtilities.h:18 [Foundation] | 无可用性注解                                   | -      | OK
+stringByDeletingPathExtension                        | System/Library/Frameworks/Foundation.framework/Headers/NSPathUtilities.h:22 [Foundation] | 无可用性注解                                   | -      | OK
+stringByStandardizingPath                            | System/Library/Frameworks/Foundation.framework/Headers/NSPathUtilities.h:28 [Foundation] | 无可用性注解                                   | -      | OK
+stringForKey:                                        | System/Library/Frameworks/Foundation.framework/Headers/NSUserDefaults.h:87 [Foundation] | 无可用性注解                                   | -      | OK
+stringFromDate:                                      | System/Library/Frameworks/Foundation.framework/Headers/NSDateFormatter.h:37 [Foundation] | 无可用性注解                                   | -      | OK
+stringWithCapacity:                                  | System/Library/Frameworks/Foundation.framework/Headers/NSString.h:437 [Foundation] | 无可用性注解                                   | -      | OK
+stringWithFormat:                                    | System/Library/Frameworks/Foundation.framework/Headers/NSString.h:346 [Foundation] | 无可用性注解                                   | -      | OK
+stringWithUTF8String:                                | System/Library/Frameworks/Foundation.framework/Headers/NSString.h:345 [Foundation] | 无可用性注解                                   | -      | OK
+subdataWithRange:                                    | System/Library/Frameworks/Foundation.framework/Headers/NSData.h:88 [Foundation] | 无可用性注解                                   | -      | OK
+substringToIndex:                                    | System/Library/Frameworks/Foundation.framework/Headers/NSString.h:96 [Foundation] | 无可用性注解                                   | -      | OK
+synchronize                                          | System/Library/Frameworks/Foundation.framework/Headers/NSUserDefaults.h:174 [Foundation] | 无可用性注解                                   | -      | OK
+systemFontOfSize:                                    | System/Library/Frameworks/UIKit.framework/Headers/UIFont.h:33 [UIKit] | 无可用性注解                                   | -      | OK
+tableView                                            | System/Library/Frameworks/UIKit.framework/Headers/UITableViewController.h:25 [UIKit] | 无可用性注解                                   | -      | OK
+tag                                                  | System/Library/Frameworks/UIKit.framework/Headers/UIView.h:149 [UIKit] | 无可用性注解                                   | -      | OK
+textLabel                                            | System/Library/Frameworks/UIKit.framework/Headers/UITableViewCell.h:75 [UIKit] | NS_AVAILABLE_IOS(3_0)                    | 3.0    | OK
+title                                                | System/Library/Frameworks/EventKit.framework/Headers/EKCalendarItem.h:61 [EventKit] | 无可用性注解                                   | -      | OK
+unlock                                               | System/Library/Frameworks/CoreData.framework/Headers/NSPersistentStoreCoordinator.h:268 [CoreData] | 无可用性注解                                   | -      | OK
+unsignedLongLongValue                                | System/Library/Frameworks/Foundation.framework/Headers/NSValue.h:68 [Foundation] | 无可用性注解                                   | -      | OK
+verifyAfterCopy                                      | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+verifyToggled:                                       | （本 App 源码）                                                 | 自有方法                                     | -      | OK_OWN
+view                                                 | System/Library/Frameworks/MediaPlayer.framework/Headers/MPMoviePlayerController.h:89 [MediaPlayer] | 无可用性注解                                   | -      | OK
+viewDidLoad                                          | System/Library/Frameworks/UIKit.framework/Headers/UIViewController.h:115 [UIKit] | 无可用性注解                                   | -      | OK
+whiteColor                                           | System/Library/Frameworks/UIKit.framework/Headers/UIColor.h:46 [UIKit] | 无可用性注解                                   | -      | OK
+writeToFile:atomically:                              | System/Library/Frameworks/Foundation.framework/Headers/NSArray.h:51 [Foundation] | 无可用性注解                                   | -      | OK
+
+---------- 汇总 ----------
+符号/类：OK=22  NO_ANNOT=45  INTRINSIC=5  LATER=0  NOT_FOUND=1
+selector：OK(SDK)=153  OK_OWN(自有)=29  LATER=0  UNKNOWN=0
+iOS7/8/9 黑名单类命中：无
+没有来源记录的符号（异常）：_memset, dyld_stub_binder

@@ -21,13 +21,22 @@ STUB_OK CoreGraphics.dylib install_name=/System/Library/Frameworks/CoreGraphics.
 [twolevel+stubs] 链接与关键检查通过
 link 策略 = twolevel+stubs
 bind 审计结论：## 结论：[OK] 所有绑定都指向具体 LC_LOAD_DYLIB 序号，无 FLAT_LOOKUP / SELF / 越界
-符号来源审计通过：未定义符号总数: 76
+符号来源审计通过：未定义符号总数: 77
+----- 4c. 原始工具输出
+otool= nm= llvm-objdump=/usr/bin/llvm-objdump llvm-nm=/usr/bin/llvm-nm 
+原始输出文件：dist/raw-llvm-h.txt dist/raw-llvm-l.txt dist/raw-llvm-nm-m.txt dist/raw-llvm-objc-meta.txt dist/raw-tools.txt 
+----- 4d. ObjC 类清单
+# 汇总：14 条 / 14 个唯一类名 / 重复：无
+----- 4e. API 兼容性
+API_AUDIT: sym OK=22 NO_ANNOT=45 INTRINSIC=5 LATER=0 NOT_FOUND=1 | sel OK=153 OWN=29 LATER=0 UNKNOWN=0 | blocked_cls=0
+----- 4f. 重复构建比对
+结论: REPRODUCIBLE（两次独立链接字节完全一致）
 ----- 5. 图标
 图标源图 SHA256 = df38156ff1021084dc445040c1e4670057e0b5f8dcb96ee380f5584541da6ebe
 图标已归位到 pkg4/icons（Icon-72.png Icon-72@2x.png Icon-Small.png Icon-Small@2x.png Icon.png Icon@2x.png ）
 ----- 6. 组装 .app
 ----- 7. 打包 deb
-binary = 102708 字节 sha256=82a6d1809ac7395161c9644e6070aa0ea3477c1e6f234f072e68eb6cf63d7b45
-deb    = 100028 字节 sha256=fb97722ee3349a0617883beaf22b299a9eedf792d6f01accaa876b30770ab31a
+binary = 103464 字节 sha256=eaae10ae6402c60b63a0493e057836bafa5fc2ce5c8004064d4aff9276926acc
+deb    = 101626 字节 sha256=a15cd30b215a0a759b88cca3ba6d993f7c83250612f0a9a2c46ec8bab50d3994
 完成
 CI_EXIT=0

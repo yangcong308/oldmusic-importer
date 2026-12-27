@@ -186,7 +186,14 @@ static NSString *OMResolveDest(NSString *dir, NSString *name, NSInteger mode, BO
             break;
         }
 
-        /* 2. 目标目录 */
+        /* 2. 目标目录：写入必须落在本 App 容器内，越界一律拒绝（不越权访问系统目录） */
+        if (!OMPathInsideContainer(_dstDir)) {
+            [res setObject:@"DEST_OUTSIDE_CONTAINER" forKey:@"code"];
+            [res setObject:[NSString stringWithFormat:
+                            @"目标目录不在本 App 容器内，已拒绝写入：%@\n请在设置里改回容器内目录。", _dstDir]
+                   forKey:@"message"];
+            break;
+        }
         NSFileManager *fm = [NSFileManager defaultManager];
         NSError *mkErr = nil;
         if (![fm createDirectoryAtPath:_dstDir withIntermediateDirectories:YES attributes:nil error:&mkErr]) {
@@ -221,7 +228,7 @@ static NSString *OMResolveDest(NSString *dir, NSString *name, NSInteger mode, BO
         BOOL skip = NO;
         finalPath = OMResolveDest(_dstDir, [_src lastPathComponent], _conflict, &skip);
         if (skip) {
-            [res setObject:@"OK" forKey:@"result"];
+            [res setObject:@"SKIPPED" forKey:@"result"];
             [res setObject:@"SKIPPED" forKey:@"code"];
             [res setObject:@"按“跳过重名”策略未复制（目标已存在）" forKey:@"message"];
             [res setObject:@"" forKey:@"dst"];
@@ -518,6 +525,29 @@ static NSString *OMResolveDest(NSString *dir, NSString *name, NSInteger mode, BO
     }
 
     OMSettings *s = [OMSettings shared];
+    /* 覆盖是唯一会毁掉已有文件的策略，必须先让用户确认 */
+    if (s.nameConflict == 2) {
+        NSString *cand = [s.destDir stringByAppendingPathComponent:[_source lastPathComponent]];
+        if ([[NSFileManager defaultManager] fileExistsAtPath:cand]) {
+            UIAlertView *a = [[UIAlertView alloc] initWithTitle:@"确认覆盖"
+                                                        message:[NSString stringWithFormat:
+                                                                 @"目标已存在同名文件：\n%@\n继续将覆盖它（原文件不可恢复）。", cand]
+                                                       delegate:self
+                                              cancelButtonTitle:@"取消"
+                                              otherButtonTitles:@"覆盖", nil];
+            a.tag = 1001;
+            [a show];
+            [a release];
+            OMLog(@"ui: 覆盖确认弹窗 %@", cand);
+            return;
+        }
+    }
+    [self beginCopy];
+}
+
+- (void)beginCopy
+{
+    OMSettings *s = [OMSettings shared];
     _dstLabel.text = s.destDir;
     _running = YES;
     _bar.progress = 0.0;
@@ -536,6 +566,17 @@ static NSString *OMResolveDest(NSString *dir, NSString *name, NSInteger mode, BO
     OMLog(@"ui: 开始导入 %@ -> %@ (校验=%@ 重名=%@)",
           _source, s.destDir, s.verifyAfterCopy ? @"YES" : @"NO", [OMSettings conflictTitle:s.nameConflict]);
     [_engine start];
+}
+
+- (void)alertView:(UIAlertView *)alert clickedButtonAtIndex:(NSInteger)buttonIndex
+{
+    if (alert.tag == 1001 && buttonIndex == 1) {
+        OMLog(@"ui: 用户确认覆盖，开始复制");
+        [self beginCopy];
+    } else if (alert.tag == 1001) {
+        OMLog(@"ui: 用户取消覆盖");
+        _statusLabel.text = @"已取消（未改动目标文件）。";
+    }
 }
 
 - (void)engineProgress:(NSArray *)pair
@@ -562,6 +603,9 @@ static NSString *OMResolveDest(NSString *dir, NSString *name, NSInteger mode, BO
         _bar.progress = 1.0;
         _statusLabel.text = [NSString stringWithFormat:@"%@\n目标：%@\n注意：文件已就位，但尚未登记到系统音乐库。",
                              msg, [res objectForKey:@"dst"]];
+    } else if ([result isEqualToString:@"SKIPPED"]) {
+        _bar.progress = 0.0;
+        _statusLabel.text = msg;
     } else if ([result isEqualToString:@"CANCELLED"]) {
         _statusLabel.text = msg;
     } else {

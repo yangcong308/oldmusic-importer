@@ -159,6 +159,90 @@ python3 scripts/tbd_audit.py --sdk "$SDK" --macho "$OUT" \
   || { tail -30 dist/symbol-providers.txt >> "$LOG" 2>&1; fail symbol-audit; }
 say "符号来源审计通过：$(grep '^未定义符号总数:' dist/symbol-providers.txt)"
 
+# ---------- 4c. 原始 Mach-O 工具输出（不加工，原样落盘） ----------
+sect "4c. 原始工具输出"
+OTOOL=""; CI_NM=""
+for c in "$ROOT/ct/install/bin/otool" /usr/bin/otool /usr/local/bin/otool; do
+  [ -x "$c" ] && { OTOOL="$c"; break; }
+done
+for c in "$ROOT/ct/install/bin/nm"; do
+  [ -x "$c" ] && { CI_NM="$c"; break; }
+done
+OBJDUMP="$(command -v llvm-objdump || command -v llvm-objdump-14 || command -v llvm-objdump-15 || true)"
+LLVMNM="$(command -v llvm-nm || command -v llvm-nm-14 || command -v llvm-nm-15 || true)"
+{
+  echo "otool=$OTOOL"
+  echo "nm=$CI_NM"
+  echo "llvm-objdump=$OBJDUMP"
+  echo "llvm-nm=$LLVMNM"
+} > dist/raw-tools.txt
+say "$(tr '\n' ' ' < dist/raw-tools.txt)"
+
+RAW_OK=0
+if [ -n "$OTOOL" ]; then
+  "$OTOOL" -hv "$OUT" > dist/raw-otool-hv.txt 2>&1 || say "otool -hv 返回非零（原始输出已保留）"
+  "$OTOOL" -l  "$OUT" > dist/raw-otool-l.txt  2>&1 || say "otool -l 返回非零（原始输出已保留）"
+  "$OTOOL" -ov "$OUT" > dist/raw-otool-ov.txt 2>&1 || say "otool -ov 返回非零（原始输出已保留）"
+  RAW_OK=1
+fi
+if [ -n "$CI_NM" ]; then
+  "$CI_NM" -m "$OUT" > dist/raw-nm-m.txt 2>&1 || say "nm -m 返回非零（原始输出已保留）"
+  RAW_OK=1
+fi
+if [ -n "$OBJDUMP" ]; then
+  "$OBJDUMP" --macho -h "$OUT" > dist/raw-llvm-h.txt 2>&1 || say "llvm-objdump -h 返回非零"
+  "$OBJDUMP" --macho -l "$OUT" > dist/raw-llvm-l.txt 2>&1 || say "llvm-objdump -l 返回非零"
+  "$OBJDUMP" --macho --objc-meta-data "$OUT" > dist/raw-llvm-objc-meta.txt 2>&1 || say "llvm-objdump --objc-meta-data 返回非零"
+  RAW_OK=1
+fi
+if [ -n "$LLVMNM" ]; then
+  "$LLVMNM" -m "$OUT" > dist/raw-llvm-nm-m.txt 2>&1 || say "llvm-nm -m 返回非零"
+  RAW_OK=1
+fi
+[ "$RAW_OK" = 1 ] || { say "没有任何 Mach-O 反汇编/符号工具可用"; fail no-macho-tool; }
+say "原始输出文件：$(ls dist/raw-*.txt 2>/dev/null | tr '\n' ' ')"
+
+# ---------- 4d. ObjC 类清单（从最终产物直接解析） ----------
+sect "4d. ObjC 类清单"
+python3 scripts/objc_inventory4.py --macho "$OUT" --methods --out dist/objc-inventory.txt > /dev/null 2>&1 \
+  || { tail -20 dist/objc-inventory.txt >> "$LOG" 2>&1; fail objc-inventory; }
+say "$(grep '^# 汇总' dist/objc-inventory.txt)"
+if grep -q '重复：[^无]' dist/objc-inventory.txt; then
+  fail "objc-duplicate-class"
+fi
+
+# ---------- 4e. iOS 6.1.3 API 兼容性核验（>6.1 或来源不明即失败） ----------
+sect "4e. API 兼容性"
+if ! python3 scripts/api_audit4.py --binary "$OUT" --sdk "$SDK" \
+    --providers dist/symbol-providers.txt --sources src4 \
+    --out dist/api-compat.txt --json dist/api-compat.json > dist/api-audit.log 2>&1; then
+  tail -5 dist/api-audit.log >> "$LOG" 2>&1
+  grep -E "LATER|UNKNOWN" dist/api-compat.txt >> "$LOG" 2>&1 || true
+  fail api-audit
+fi
+say "$(tail -2 dist/api-audit.log | head -1)"
+
+# ---------- 4f. 独立重复链接：同样的输入再链一次，比对哈希 ----------
+sect "4f. 重复构建比对"
+OUT2="$ROOT/build/relink/oldmusicimport4"
+mkdir -p "$ROOT/build/relink"
+# shellcheck disable=SC2086
+if "$LD" -arch armv7 -platform_version ios 6.1 6.1 -e _start -pie -o "$OUT2" $OBJS $STUBS >> "$LOG" 2>&1; then
+  H1="$(sha256sum "$OUT" | awk '{print $1}')"
+  H2="$(sha256sum "$OUT2" | awk '{print $1}')"
+  {
+    echo "第一次: $H1  $(stat -c %s "$OUT") bytes"
+    echo "第二次: $H2  $(stat -c %s "$OUT2") bytes"
+    if [ "$H1" = "$H2" ]; then echo "结论: REPRODUCIBLE（两次独立链接字节完全一致）"; else echo "结论: DIFFERS（两次链接不一致，需排查）"; fi
+  } > dist/rebuild-compare.txt
+  cat dist/rebuild-compare.txt >> "$LOG" 2>&1
+  [ "$H1" = "$H2" ] || fail rebuild-not-reproducible
+  say "$(tail -1 dist/rebuild-compare.txt)"
+else
+  say "第二次链接失败（原始日志已保留）"
+  fail relink
+fi
+
 # ---------- 5. 图标 ----------
 sect "5. 图标"
 SRCICON="$ROOT/dist/source-icon.png"

@@ -10,7 +10,7 @@ InstalledDir: /usr/bin
 === clang = /usr/bin/clang
 === ld64 = cctools-port (/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld)
 @(#)PROGRAM:ld  PROJECT:ld64-957.1
-BUILD 05:41:06 Dec 27 2026
+BUILD 07:22:11 Dec 27 2026
 configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em riscv32 (tvOS)
 LTO support using: LLVM version 14.0.0 (static support for 29, runtime is 29)
 PIL 9.0.1
@@ -19,7 +19,7 @@ PIL 9.0.1
 === cc src4/crt0.S -> build/crt0.o
 === cc src4/main.m -> build/main.o
 === cc src4/OMCore.m -> build/OMCore.o
-src4/OMCore.m:284:14: warning: variable 'err' set but not used [-Wunused-but-set-variable]
+src4/OMCore.m:320:14: warning: variable 'err' set but not used [-Wunused-but-set-variable]
     NSError *err = nil;
              ^
 1 warning generated.
@@ -39,7 +39,24 @@ ld: warning: directory not found for option '-F/System/Library/Frameworks/'
 === [twolevel+stubs] 链接与关键检查通过
 === link 策略 = twolevel+stubs
 === bind 审计结论：## 结论：[OK] 所有绑定都指向具体 LC_LOAD_DYLIB 序号，无 FLAT_LOOKUP / SELF / 越界
-=== 符号来源审计通过：未定义符号总数: 76
+=== 符号来源审计通过：未定义符号总数: 77
+
+########## 4c. 原始工具输出 ##########
+=== otool= nm= llvm-objdump=/usr/bin/llvm-objdump llvm-nm=/usr/bin/llvm-nm 
+=== 原始输出文件：dist/raw-llvm-h.txt dist/raw-llvm-l.txt dist/raw-llvm-nm-m.txt dist/raw-llvm-objc-meta.txt dist/raw-tools.txt 
+
+########## 4d. ObjC 类清单 ##########
+=== # 汇总：14 条 / 14 个唯一类名 / 重复：无
+
+########## 4e. API 兼容性 ##########
+=== API_AUDIT: sym OK=22 NO_ANNOT=45 INTRINSIC=5 LATER=0 NOT_FOUND=1 | sel OK=153 OWN=29 LATER=0 UNKNOWN=0 | blocked_cls=0
+
+########## 4f. 重复构建比对 ##########
+ld: warning: directory not found for option '-F/System/Library/Frameworks/'
+第一次: eaae10ae6402c60b63a0493e057836bafa5fc2ce5c8004064d4aff9276926acc  103464 bytes
+第二次: eaae10ae6402c60b63a0493e057836bafa5fc2ce5c8004064d4aff9276926acc  103464 bytes
+结论: REPRODUCIBLE（两次独立链接字节完全一致）
+=== 结论: REPRODUCIBLE（两次独立链接字节完全一致）
 
 ########## 5. 图标 ##########
 === 图标源图 SHA256 = df38156ff1021084dc445040c1e4670057e0b5f8dcb96ee380f5584541da6ebe
@@ -66,7 +83,7 @@ Icon-Small@2x.png          5823  644  580416849bafaf5a632270dfae8204b04eb3013faa
 Icon.png                   5715  644  b7b8d97bb4d2ec9713b1059896bb18cb37235ddce803933fa5899c0e21bd5519
 Icon@2x.png               16898  644  bf3842ec5068c76d44d5562870525c67d9c5ec8bee2a47065b5d46351991c8c2
 Info.plist                 1685  644  2d6a5e143762cb05b47fe0f2f0187c33b1dcbc4fe16e5c749af2ceb6a269c92e
-oldmusicimport4          102708  755  82a6d1809ac7395161c9644e6070aa0ea3477c1e6f234f072e68eb6cf63d7b45
+oldmusicimport4          103464  755  eaae10ae6402c60b63a0493e057836bafa5fc2ce5c8004064d4aff9276926acc
 APP_PLIST_OK
 
 ########## 7. 打包 deb ##########
@@ -106,9 +123,9 @@ APP_PLIST_OK
 
 47/47 项通过
 
-DEB 大小 : 100028 bytes
-DEB SHA256: fb97722ee3349a0617883beaf22b299a9eedf792d6f01accaa876b30770ab31a
+DEB 大小 : 101626 bytes
+DEB SHA256: a15cd30b215a0a759b88cca3ba6d993f7c83250612f0a9a2c46ec8bab50d3994
 
 RESULT: OK
-=== binary = 102708 字节 sha256=82a6d1809ac7395161c9644e6070aa0ea3477c1e6f234f072e68eb6cf63d7b45
-=== deb    = 100028 字节 sha256=fb97722ee3349a0617883beaf22b299a9eedf792d6f01accaa876b30770ab31a
+=== binary = 103464 字节 sha256=eaae10ae6402c60b63a0493e057836bafa5fc2ce5c8004064d4aff9276926acc
+=== deb    = 101626 字节 sha256=a15cd30b215a0a759b88cca3ba6d993f7c83250612f0a9a2c46ec8bab50d3994
