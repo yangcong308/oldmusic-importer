@@ -17,7 +17,10 @@ cc src4/OMImport.m -> build/OMImport.o
 link 策略 = platform_version+syslibroot
 ----- 5. 图标
 图标源图 SHA256 = df38156ff1021084dc445040c1e4670057e0b5f8dcb96ee380f5584541da6ebe
+图标已归位到 pkg4/icons（Icon-72.png Icon-72@2x.png Icon-Small.png Icon-Small@2x.png Icon.png Icon@2x.png ）
 ----- 6. 组装 .app
 ----- 7. 打包 deb
-失败：package(rc=3)
-CI_EXIT=1
+binary = 102696 字节 sha256=c9f8322f4932f8d7dd28ebd8c444dede0216e0c700b353e9f352b9bd9be0712a
+deb    = 99910 字节 sha256=6ad7900024c6913b592e494aa19bc901bcf9aa80c64ababdf1b0701601ee6a17
+完成
+CI_EXIT=0

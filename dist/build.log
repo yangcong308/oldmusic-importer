@@ -10,7 +10,7 @@ InstalledDir: /usr/bin
 === clang = /usr/bin/clang
 === ld64 = cctools-port (/home/runner/work/oldmusic-importer/oldmusic-importer/ct/install/bin/arm-apple-darwin-ld)
 @(#)PROGRAM:ld  PROJECT:ld64-957.1
-BUILD 04:31:57 Dec 27 2026
+BUILD 04:39:31 Dec 27 2026
 configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em riscv32 (tvOS)
 LTO support using: LLVM version 14.0.0 (static support for 29, runtime is 29)
 PIL 9.0.1
@@ -50,6 +50,7 @@ ICON_FILE Icon-72.png 72x72 mode=RGB bytes=8164 sha256=0c6145ed6f7a53a24d3f0487a
 ICON_FILE Icon-72@2x.png 144x144 mode=RGB bytes=24681 sha256=f69d6891c475d528ca417f38657e7fd9be6cd0cc0f6ea6cc67ad323c6089811d
 ICON_PREVIEW /home/runner/work/oldmusic-importer/oldmusic-importer/dist/icon-512.png bytes=143948 sha256=7570057a387b47dd33c6d1c5095fbbe01a82283a1c98052cd6bffa191fecc497
 ICON_OK
+=== 图标已归位到 pkg4/icons（Icon-72.png Icon-72@2x.png Icon-Small.png Icon-Small@2x.png Icon.png Icon@2x.png ）
 
 ########## 6. 组装 .app ##########
 Icon-72.png                8164  644  0c6145ed6f7a53a24d3f0487a9587f861b08939ca0c7cb5da4136b980c4d5365
@@ -63,18 +64,45 @@ oldmusicimport4          102696  755  c9f8322f4932f8d7dd28ebd8c444dede0216e0c700
 APP_PLIST_OK
 
 ########## 7. 打包 deb ##########
-=== OldMusic Importer 4 打包 ===
-版本   : 1.0-fix4
-包名   : com.oldmusic.importer4
-产物   : /home/runner/work/oldmusic-importer/oldmusic-importer/dist/oldmusicimport_1.0-fix4_iphoneos-arm.deb
-可执行 : /home/runner/work/oldmusic-importer/oldmusic-importer/build/OldMusicImporter4.app/oldmusicimport4  102696 bytes
-SHA256 : c9f8322f4932f8d7dd28ebd8c444dede0216e0c700b353e9f352b9bd9be0712a
+  [OK]   app 内含 oldmusicimport4
+  [OK]   不安装 /usr/bin 入口（与 fix3 隔离）
+  [OK]   不创建 ./usr（与 fix3 隔离）
+  [OK]   不含 fix3 的 app 路径
+  [OK]   app 内可执行 SHA256 与构建产物一致
+  [OK]   app 内可执行字节数
+  [OK]   app 内可执行权限 0755
+  [OK]   app 内 Info.plist
+  [OK]   Info.plist CFBundleExecutable
+  [OK]   Info.plist CFBundleIdentifier
+  [OK]   Info.plist PackageType
+  [OK]   Info.plist LSRequiresIPhoneOS
+  [OK]   Info.plist MinimumOSVersion=6.0
+  [OK]   Info.plist 图标条目 6 个
+  [OK]   Info.plist UIPrerenderedIcon=true（不叠加 iOS6 高光）
+  [OK]   图标 Icon.png 是 PNG
+  [OK]   图标 Icon.png 尺寸 57x57
+  [OK]   图标 Icon.png 无 alpha（RGB）
+  [OK]   图标 Icon@2x.png 是 PNG
+  [OK]   图标 Icon@2x.png 尺寸 114x114
+  [OK]   图标 Icon@2x.png 无 alpha（RGB）
+  [OK]   图标 Icon-Small.png 是 PNG
+  [OK]   图标 Icon-Small.png 尺寸 29x29
+  [OK]   图标 Icon-Small.png 无 alpha（RGB）
+  [OK]   图标 Icon-Small@2x.png 是 PNG
+  [OK]   图标 Icon-Small@2x.png 尺寸 58x58
+  [OK]   图标 Icon-Small@2x.png 无 alpha（RGB）
+  [OK]   图标 Icon-72.png 是 PNG
+  [OK]   图标 Icon-72.png 尺寸 72x72
+  [OK]   图标 Icon-72.png 无 alpha（RGB）
+  [OK]   图标 Icon-72@2x.png 是 PNG
+  [OK]   图标 Icon-72@2x.png 尺寸 144x144
+  [OK]   图标 Icon-72@2x.png 无 alpha（RGB）
 
-[输入检查失败]
-  - 图标缺失: Icon.png
-  - 图标缺失: Icon@2x.png
-  - 图标缺失: Icon-Small.png
-  - 图标缺失: Icon-Small@2x.png
-  - 图标缺失: Icon-72.png
-  - 图标缺失: Icon-72@2x.png
-=== 失败：package(rc=3)
+47/47 项通过
+
+DEB 大小 : 99910 bytes
+DEB SHA256: 6ad7900024c6913b592e494aa19bc901bcf9aa80c64ababdf1b0701601ee6a17
+
+RESULT: OK
+=== binary = 102696 字节 sha256=c9f8322f4932f8d7dd28ebd8c444dede0216e0c700b353e9f352b9bd9be0712a
+=== deb    = 99910 字节 sha256=6ad7900024c6913b592e494aa19bc901bcf9aa80c64ababdf1b0701601ee6a17

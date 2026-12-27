@@ -5,10 +5,70 @@
 可执行 : /home/runner/work/oldmusic-importer/oldmusic-importer/build/OldMusicImporter4.app/oldmusicimport4  102696 bytes
 SHA256 : c9f8322f4932f8d7dd28ebd8c444dede0216e0c700b353e9f352b9bd9be0712a
 
-[输入检查失败]
-  - 图标缺失: Icon.png
-  - 图标缺失: Icon@2x.png
-  - 图标缺失: Icon-Small.png
-  - 图标缺失: Icon-Small@2x.png
-  - 图标缺失: Icon-72.png
-  - 图标缺失: Icon-72@2x.png
+=== data.tar 条目 ===
+  DIR  755         0  ./Applications
+  DIR  755         0  ./Applications/OldMusicImporter4.app
+  REG  755    102696  ./Applications/OldMusicImporter4.app/oldmusicimport4
+  REG  644      1685  ./Applications/OldMusicImporter4.app/Info.plist
+  REG  644      5715  ./Applications/OldMusicImporter4.app/Icon.png
+  REG  644     16898  ./Applications/OldMusicImporter4.app/Icon@2x.png
+  REG  644      2020  ./Applications/OldMusicImporter4.app/Icon-Small.png
+  REG  644      5823  ./Applications/OldMusicImporter4.app/Icon-Small@2x.png
+  REG  644      8164  ./Applications/OldMusicImporter4.app/Icon-72.png
+  REG  644     24681  ./Applications/OldMusicImporter4.app/Icon-72@2x.png
+
+=== 自检 ===
+  [OK]   ar 成员顺序
+  [OK]   debian-binary 内容
+  [OK]   control.tar 含 ./control
+  [OK]   control.tar 含 ./postinst
+  [OK]   control 包名
+  [OK]   control 版本
+  [OK]   control 架构
+  [OK]   control 架构值
+  [OK]   postinst 可执行位
+  [OK]   postinst 不含 killall SpringBoard 动作
+  [OK]   postinst 检查本 app 的 bundle id
+  [OK]   data.tar 无 './' 根条目
+  [OK]   ./Applications 为目录
+  [OK]   OldMusicImporter4.app 为目录
+  [OK]   app 内含 oldmusicimport4
+  [OK]   不安装 /usr/bin 入口（与 fix3 隔离）
+  [OK]   不创建 ./usr（与 fix3 隔离）
+  [OK]   不含 fix3 的 app 路径
+  [OK]   app 内可执行 SHA256 与构建产物一致
+  [OK]   app 内可执行字节数
+  [OK]   app 内可执行权限 0755
+  [OK]   app 内 Info.plist
+  [OK]   Info.plist CFBundleExecutable
+  [OK]   Info.plist CFBundleIdentifier
+  [OK]   Info.plist PackageType
+  [OK]   Info.plist LSRequiresIPhoneOS
+  [OK]   Info.plist MinimumOSVersion=6.0
+  [OK]   Info.plist 图标条目 6 个
+  [OK]   Info.plist UIPrerenderedIcon=true（不叠加 iOS6 高光）
+  [OK]   图标 Icon.png 是 PNG
+  [OK]   图标 Icon.png 尺寸 57x57
+  [OK]   图标 Icon.png 无 alpha（RGB）
+  [OK]   图标 Icon@2x.png 是 PNG
+  [OK]   图标 Icon@2x.png 尺寸 114x114
+  [OK]   图标 Icon@2x.png 无 alpha（RGB）
+  [OK]   图标 Icon-Small.png 是 PNG
+  [OK]   图标 Icon-Small.png 尺寸 29x29
+  [OK]   图标 Icon-Small.png 无 alpha（RGB）
+  [OK]   图标 Icon-Small@2x.png 是 PNG
+  [OK]   图标 Icon-Small@2x.png 尺寸 58x58
+  [OK]   图标 Icon-Small@2x.png 无 alpha（RGB）
+  [OK]   图标 Icon-72.png 是 PNG
+  [OK]   图标 Icon-72.png 尺寸 72x72
+  [OK]   图标 Icon-72.png 无 alpha（RGB）
+  [OK]   图标 Icon-72@2x.png 是 PNG
+  [OK]   图标 Icon-72@2x.png 尺寸 144x144
+  [OK]   图标 Icon-72@2x.png 无 alpha（RGB）
+
+47/47 项通过
+
+DEB 大小 : 99910 bytes
+DEB SHA256: 6ad7900024c6913b592e494aa19bc901bcf9aa80c64ababdf1b0701601ee6a17
+
+RESULT: OK
